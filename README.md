@@ -1105,13 +1105,29 @@ Strato modulare plug-and-play sopra la policy Stage-2 (`real_dvrk_visual_tcc_mon
   - Video verificato (banner v2 pulito): [real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4) (SHA256 `a9f344be353fab8f504c32628e055fe5136395ed7d8778ea832c9aaddfcd0a1e`)
   - Report & Metadati SHA256: [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2_metadata.json)
 
-Per scaricare il PDF del paper, i video Stage-3, il confronto split-screen con HUD e il video di robustness multi-posizione dal Dell tramite SSH (dal terminale del Mac):
+- **Video comparativo split-screen a 3 colonne BC vs XIRL vs Expert-Safe con scie di forza e live HUD** (`1920×532`, 25 fps, `64,92 s` / 1.623 frame, H.264 `yuv420p`): mette affiancati **1. Baseline BC Specialist (`RLclassic.mp4`, `64,9 s`)**, **2. Stage-2 Real Visual XIRL/TCC (`35,2 s`, −45% più veloce)** e **3. Stage-3 Expert-Safe FT (`35,4 s`, `0/48` fallimenti, `dU` fluido)**:
+  - Video: [comparison_bc_vs_xirl_vs_expertsafe_20261218_01.mp4](logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_20261218_01.mp4) (SHA256 `076c51945001dcc57f8a4300f8377641c748a1033636f545f863feb767b292c3`)
+  - Metadati SHA256: [comparison_bc_vs_xirl_vs_expertsafe_20261218_01_metadata.json](logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_20261218_01_metadata.json)
+
+## Checkpoint High-DR Multi-Configurazione su 20 posizioni raggiungibili (`real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01`), 18 dicembre 2026
+
+Fine-tuning RL warm-started da `real_dvrk_visual_tcc_mono_rl_20261217_01` (`240k` interazioni su 12 env paralleli, critic-only warmup `200` update, reward visiva XIRL/TCC reale congelata + `--monotonic-phi`, `bc_policy_in_loop=false`) su **20 configurazioni verificate raggiungibili tramite audit CUDA IK (`L1, L3, L4, L5, L6 × R1, R2, R3, R4`, `err = 0,000 mm`)** con domain randomization aumentata a **3× XY (`±0,75 mm`) e 5× yaw (`±5,0°`)**. Restano attive le assistenze simulate e i 3 guard della baseline; non costituisce validazione sul robot fisico.
+
+- **Risultati multi-episodio verificati**:
+  - **Coppie incrociate `98751`** (`max_abs_error=0.0`): **`10/12` (`83,3%`)** (`L6->R2: 4/4`, `L5->R1: 3/4`, `L4->R2: 3/4`, 1 fail, 1 TO) — migliora Stage-2 (`9/12`) contro `0/12` BC.
+  - **Test vergine `98701`** (`max_abs_error=0.0`): **`8/12`** (`L5->R2: 4/4`, `L6->R1: 3/4`, `L4->R3: 1/4`, 1 fail, 3 TO).
+  - **Stress-test multi-posizione ad alta randomizzazione (`±0,75 mm` XY, `±5,0°` yaw, seed `98952`, 6 episodi su tutta la board)**: **`6/6` (`100,0%`), `0` fallimenti, `0` timeout, `Fmax ≤ 0,396 N`, errore foro `≤ 0,0021 mm`** (`L5->R2`, `L6->R1`, `L4->R3`, diagonale completa `L1->R4` con `yaw +4,86°`, `L3->R2` e `L4->R2`).
+- **Checkpoint archiviato e manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01/manifest.json) (`policy.pt` SHA256 `0e311534fe779487e96767ca6f8ec6c982917488f66f61f1cdf89ec9af82c31c`).
+- **Video frontale certificato 6/6 episodi multi-posizione High-DR** (`1280×806`, 25 fps, `273,68 s` / 6.842 frame, H.264 `yuv420p`, banner v2 verificato visivamente):
+  - Video: [real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4) (SHA256 `b8b882c54b1ff9d08db56c45befb33fdd7da6f4bfb12319bafa1512c2fa83132`)
+  - Report & Metadati SHA256: [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2_metadata.json)
+
+Per scaricare i nuovi video (BC vs XIRL vs Expert-Safe 3-colonne, High-DR 6/6 multi-posizione e PDF del paper) dal Dell tramite SSH (dal terminale del Mac):
 
 ```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_20261218_01.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/paper/main.pdf ~/Downloads/
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4 ~/Downloads/
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4 ~/Downloads/
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4 ~/Downloads/
 ```
 
 

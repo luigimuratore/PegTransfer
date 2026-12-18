@@ -1,0 +1,16 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_20261218_01.mp4",
+  "video_sha256": "076c51945001dcc57f8a4300f8377641c748a1033636f545f863feb767b292c3",
+  "width": 1920,
+  "height": 532,
+  "fps": 25,
+  "frames": 1623,
+  "duration_s": 64.92,
+  "decoded_full_video": true,
+  "panel1_bc_video": "/home/francesco/.gemini/antigravity-cli/brain/a36bfe3b-e914-4c7c-9adb-f38edfeb66cd/.user_uploaded/media_1797602589940_490f7b2b.mp4",
+  "panel1_bc_sha256": "cafe3d77726c351d2733c73517bbaa27dcd42b2165c73a12687ab0b7ca0b01d1",
+  "panel2_xirl_video": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/irl_real_vis96_mono_video_20261204base_20261218_01/runtime/inference_front.mp4",
+  "panel2_xirl_sha256": "1fedcc9676588a20eb905f117fcfd364b462dffcc198b41e7e42ee40183e1306",
+  "panel3_ft_video": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4",
+  "panel3_ft_sha256": "f34383e82264a50aac17b11b4727678b0e6785acf94b8656fe8693596dddfefc"
+}

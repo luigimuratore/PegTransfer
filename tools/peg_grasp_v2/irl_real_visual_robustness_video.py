@@ -105,8 +105,21 @@ def annotate_robustness_video(raw_mp4: Path, out_mp4: Path, cases: list, jitter_
         cv2.line(bar, (0, 0), (w, 0), (85, 85, 85), 2)
 
         # Row 1: Episode + Pair + Category badge + Live/Outcome status
-        cat_tag = f"[{cur['pair_category']}]"
-        cat_col = (120, 230, 150) if not is_unseen else (95, 200, 255)
+        if 'highdr' in ckpt_name.lower():
+            src_p, tgt_p = cur['reset']['source'], cur['reset']['target']
+            if (src_p, tgt_p) in KNOWN_TRAIN_PAIRS:
+                cat_label = 'CORE PAIR'
+                cat_col = (120, 230, 150)
+            elif src_p in ('L1', 'L3') or tgt_p == 'R4':
+                cat_label = 'FAR REACHABLE'
+                cat_col = (95, 200, 255)
+            else:
+                cat_label = 'CROSS PAIR'
+                cat_col = (120, 225, 245)
+        else:
+            cat_label = cur['pair_category']
+            cat_col = (120, 230, 150) if not is_unseen else (95, 200, 255)
+        cat_tag = f"[{cat_label}]"
         left1 = f"Ep {cur_i + 1}/{n_eps}  |  Pair {pair_str}  "
         cv2.putText(bar, left1, (18, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (245, 245, 245), 2, cv2.LINE_AA)
         (lw, _), _ = cv2.getTextSize(left1, cv2.FONT_HERSHEY_SIMPLEX, 0.72, 2)
@@ -123,10 +136,10 @@ def annotate_robustness_video(raw_mp4: Path, out_mp4: Path, cases: list, jitter_
             f"dx={dx:+.2f}mm, dy={dy:+.2f}mm, yaw={yaw:+.2f}deg  |  "
             f"Score: {succ_so_far}/{done_so_far}"
         )
-        cv2.putText(bar, left2, (18, 64), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (205, 210, 220), 1, cv2.LINE_AA)
-        right2 = f"Archived RL (no BC): {ckpt_name}"
-        (rw, _), _ = cv2.getTextSize(right2, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
-        cv2.putText(bar, right2, (max(18, w - rw - 18), 64), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (150, 155, 165), 1, cv2.LINE_AA)
+        cv2.putText(bar, left2, (18, 64), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (205, 210, 220), 1, cv2.LINE_AA)
+        right2 = f"RL (no BC): {ckpt_name}"
+        (rw, _), _ = cv2.getTextSize(right2, cv2.FONT_HERSHEY_SIMPLEX, 0.40, 1)
+        cv2.putText(bar, right2, (max(18, w - rw - 18), 64), cv2.FONT_HERSHEY_SIMPLEX, 0.40, (150, 155, 165), 1, cv2.LINE_AA)
 
         writer.write(np.vstack((fr, bar)))
         frame_idx += 1
