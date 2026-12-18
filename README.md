@@ -1100,11 +1100,16 @@ Strato modulare plug-and-play sopra la policy Stage-2 (`real_dvrk_visual_tcc_mon
 - **Video comparativo split-screen a 3 colonne con scie colorate di forza e live HUD (`phi_XIRL`, `Force(N)`, `dU(smooth)`)** (`1920×532`, 25 fps, 36,0 s / 900 frame, H.264 `yuv420p`): mette affiancati **1. Raw HD224 (empty-arm hack)**, **2. Stage-2 Real Visual XIRL/TCC** e **3. Stage-3 Expert-Safe FT** sugli stessi reset:
   - Video: [comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4](logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4) (SHA256 `66c82d70f4d8888901adb8c1a7c2f2de2b98c368ed46075cbb13b36aef0721dc`)
   - Metadati SHA256: [comparison_hd224_vs_xirl_vs_expertsafe_20261218_01_metadata.json](logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01_metadata.json)
-- **Bozza Paper IEEE & Figure (300 DPI PNG + PDF vettoriali)**: [paper/main.tex](paper/main.tex), [paper/references.bib](paper/references.bib), [paper/results_summary.json](paper/results_summary.json), [paper/figures/](paper/figures/).
+- **Bozza Paper IEEE & Figure (300 DPI PNG + PDF vettoriali + PDF compilato 6 pagine)**: [paper/main.pdf](paper/main.pdf) (SHA256 `9e3301e09cc526245cc88cfd67d6ce1526f25aa11c675243384d1f5213d6a682`), [paper/main.tex](paper/main.tex), [paper/references.bib](paper/references.bib), [paper/results_summary.json](paper/results_summary.json), [paper/figures/](paper/figures/).
+- **Video stress-test di robustness multi-posizione e randomizzato (6 episodi consecutivi, 2× XY `±0,50 mm`, 5× yaw `±5,0°`, seed `98951`)** eseguito esclusivamente dal checkpoint archiviato `real_dvrk_visual_tcc_mono_rl_20261217_01` (`bc_policy_in_loop=false`, `1280×806`, 25 fps, `338,04 s` / 8.451 frame, H.264 `yuv420p`): **4/6 successi completi, 5/6 handover, 6/6 prese e lift, 0/6 fallimenti fisici (`Fmax ≤ 0,416 N`)** — `L5->R2` (OK `34,5 s`), `L6->R1` (OK `34,6 s`), `L4->R3` (OK `44,9 s`, `yaw +3,67°`), `L5->R1` UNSEEN (OK `44,0 s`), `L4->R2` UNSEEN (timeout `90 s`, 0 fail), `L2->R4` OOD pioli mai visti (presa+lift+handover+deposito a `0,688 mm` su R4, timeout sul rilascio finale `90 s`, 0 fail):
+  - Video verificato (banner v2 pulito): [real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4) (SHA256 `a9f344be353fab8f504c32628e055fe5136395ed7d8778ea832c9aaddfcd0a1e`)
+  - Report & Metadati SHA256: [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2_metadata.json)
 
-Per scaricare i video Stage-3 e il confronto split-screen con HUD dal Dell tramite SSH (dal terminale del Mac):
+Per scaricare il PDF del paper, i video Stage-3, il confronto split-screen con HUD e il video di robustness multi-posizione dal Dell tramite SSH (dal terminale del Mac):
 
 ```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/paper/main.pdf ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4 ~/Downloads/
 ```

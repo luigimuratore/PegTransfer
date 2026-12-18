@@ -120,6 +120,7 @@ Ultimo aggiornamento: 2026-12-18 — **FASI 1 (`SIL2` SIM), 2 (REAL dVRK VISUAL 
   - [x] Video diagnostico timeout `98703` (`0` fail, `Fmax=0,565 N`): `logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01_seed98703_timeout.mp4` + metadata.
   - [x] Video sincronizzato Base Stage-2 + traccia 100 Hz su `irl_video_baseline_20261204_01` (`35,21 s`, `Fmax=0,373 N`, `cmdRms=0,0643`).
   - [x] Video comparativo split-screen 3-colonne con scie di forza colorate + live HUD (`1920×532`, 36,0 s, H.264 `yuv420p`, decodifica + 2 frame ispezionati): `logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4` + `_metadata.json`.
-- **Paper IEEE, Figure & GitHub**:
-  - [x] Bozza completa `paper/main.tex`, `paper/references.bib`, `paper/results_summary.json`, `paper/generate_figures.py`, `paper/make_comparison_video.py`, e tutte le 5 figure `paper/figures/fig1..fig5.{png,pdf}` ispezionate visivamente.
+- **Paper IEEE, Figure, Video Robustness & GitHub**:
+  - [x] Bozza completa `paper/main.tex`, PDF compilato 6 pagine `paper/main.pdf` (`paper/build_review_pdf.py`, tutte le 6 pagine ispezionate visivamente), `paper/references.bib`, `paper/results_summary.json`, e tutte le 5 figure `paper/figures/fig1..fig5.{png,pdf}`.
+  - [x] Video stress-test di robustness multi-posizione e randomizzato (6 episodi, `±0,50 mm` XY [2×], `±5,0°` yaw [5×], coppie note + unseen + OOD `L2->R4`, `4/6` successi, `5/6` handover, `6/6` prese, `0/6` fallimenti fisici): `logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_robustness_multipos_rand_v2.mp4` + `.evaluation.json` + `_metadata.json` (`tools/peg_grasp_v2/irl_real_visual_robustness_video.py`).
   - [x] Aggiornati `README.md`, `docs/POLICY_REALE_VISUAL_XIRL_20261216.md`, `TASK_PROGRESS.md` e pushati su `https://github.com/luigimuratore/PegTransfer.git` (`main`).

@@ -4,7 +4,10 @@ This directory organizes the LaTeX manuscript, bibliography, figure generator, s
 
 ## Contents
 - `main.tex` — IEEE ICRA / RA-L double-column LaTeX manuscript draft.
+- `main.pdf` — Compiled 6-page IEEE double-column review PDF (regenerated via `python3 paper/build_review_pdf.py`).
+- `build_review_pdf.py` — Builds `main.pdf` directly from the manuscript text and embedded 300 DPI figures via headless Chrome.
 - `references.bib` — BibTeX references (XIRL, TCC, Discrete SAC, SIL, dVRK, SPARC, LDLJ, GEARS, Isaac Lab, SurRoL, Safety Gym).
+- `results_summary.json` — Consolidated verified numerical metrics across all splits and checkpoints.
 - `generate_figures.py` — Regenerates all 5 publication-quality figures (`figures/*.png` at 300 DPI and vector `figures/*.pdf`) directly from verified JSON evaluation reports and 100 Hz physics traces.
 - `make_comparison_video.py` — Renders synchronized multi-column split-screen MP4 comparison videos with 3D→2D projected color-coded force trails and live mini-HUD (`phi_XIRL`, `Force`, `Command Smoothness`).
 - `figures/` — Generated publication figures (`fig1`..`fig5`).
