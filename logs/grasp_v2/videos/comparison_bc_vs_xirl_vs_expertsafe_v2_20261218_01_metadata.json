@@ -1,0 +1,17 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4",
+  "video_sha256": "30200b476e35843d25d98a0422f6f52bcc9817dab1a56e9e861839b41b375f17",
+  "width": 1920,
+  "height": 624,
+  "fps": 25,
+  "frames": 1594,
+  "duration_s": 63.76,
+  "decoded_full_video": true,
+  "all_three_columns_live_isaac_trails": true,
+  "panel1_bc_video": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/bc_specialist_video_20261204base_20261218_01/inference_front.mp4",
+  "panel1_bc_sha256": "a98b5151af3253c4991b8bd6578aecab74059ac8eed01e78ec0a830c097e8a61",
+  "panel2_xirl_video": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/irl_real_vis96_mono_video_20261204base_20261218_01/runtime/inference_front.mp4",
+  "panel2_xirl_sha256": "1fedcc9676588a20eb905f117fcfd364b462dffcc198b41e7e42ee40183e1306",
+  "panel3_ft_v2_video": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/irl_expert_safety_v2_video_20261204base_20261218_01/runtime/inference_front.mp4",
+  "panel3_ft_v2_sha256": "e01f5dc7ebe285c2060c984abe38c9fd34da3f41122eec87ea4435eedb5f9fb3"
+}

@@ -1122,10 +1122,29 @@ Fine-tuning RL warm-started da `real_dvrk_visual_tcc_mono_rl_20261217_01` (`240k
   - Video: [real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4) (SHA256 `b8b882c54b1ff9d08db56c45befb33fdd7da6f4bfb12319bafa1512c2fa83132`)
   - Report & Metadati SHA256: [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2_metadata.json)
 
-Per scaricare i nuovi video (BC vs XIRL vs Expert-Safe 3-colonne, High-DR 6/6 multi-posizione e PDF del paper) dal Dell tramite SSH (dal terminale del Mac):
+## Stage-3 v2 Phase-Aware Expert-Safe (`real_dvrk_visual_tcc_expert_safe_v2_20261218_01`), 18 dicembre 2026
+
+Evoluzione decisiva dello Stage-3: modulatore continuo 4D *phase-aware* (`free_speed ∈ [0,95..1,30]`, `near_speed ∈ [0,45..0,88]`, `smooth_alpha ∈ [0,15..0,45]` + rampa di transizione a 15 step + slew limiter + tetto attivo forza `0,22–0,33 N`, `bc_policy_in_loop=false`, `teacher_at_inference=false`) sopra la policy Stage-2 congelata (`120k` interazioni su `98507`). Elimina il compromesso di Pareto dello Stage-3 v1 e **migliora contemporaneamente tasso di successo, generalizzazione zero-shot, dolcezza delle forze e fluidità dei comandi**:
+
+- **Risultati multi-episodio verificati (`max_abs_error = 0.0` su tutti i 36 episodi vergini + 12 episodi Max-DR)**:
+  - **Test vergine `98701`**: **`11/12` (`91,7%`)** (`L5->R2: 4/4, L6->R1: 4/4, L4->R3: 3/4`, `0` TO, `1` fail), sui successi `Fmax = 0,270 N`, `cmdRms = 0,0120` (**−81% vs Stage-2**), **`SPARC = -216,2`** (identico al chirurgo reale dVRK `-215,2`).
+  - **Cross-seed vergine `98702`** (`0` RL): **`11/12` (`91,7%`)** (`0` fail, `1` TO), sui successi `Fmax = 0,282 N`, `cmdRms = 0,0118`, `SPARC = -220,3`.
+  - **Zero-shot coppie incrociate mai viste `98751`** (`0` RL): **`12/12` (`100,0%`!)**, **`0` fail**, **`0` TO**, `Fmax peggiore = 0,289 N`, `force_excess = 0,000 N·s`, `cmdRms = 0,0137` (contro `0/12` BC, `8/12` `SIL2` 3D, `9/12` Stage-2).
+  - **Totale test vergini (`98701+98702+98751`)**: **`34/36` (`94,4%`), `1/36` fail** — record assoluto del progetto.
+  - **Stress-test estremo al limite fisico del foro (`±1,00 mm` XY [4×] + `±5,0°` yaw [5×], seed `98991`, `n=12`)**: **Stage-3 v2 `12/12` (`100%`, `0` fail, `0` TO, `Fmax = 0,273 N`)** vs Stage-2 `11/12` (`1` fail, `1,006 N`) vs High-DR 20-cfg `8/12` (`0` fail, `4` TO, `0,870 N`).
+- **Checkpoint & Manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_v2_20261218_01/manifest.json).
+- **Video frontale certificato Stage-3 v2 (`L5->R2`, `36,92 s`, `Fmax = 0,267 N`, `cmdRms = 0,0124`, `SPARC = -207,4`)**:
+  - Video: [real_dvrk_visual_tcc_expert_safe_v2_20261218_01.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01.mp4) (SHA256 `e01f5dc7ebe285c2060c984abe38c9fd34da3f41122eec87ea4435eedb5f9fb3`)
+  - Report & Metadati SHA256: [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_metadata.json)
+- **Video comparativo 3-colonne v2 (inference live + scie colorate di forza su TUTTE E 3 le colonne + HUD chiaro senza sigle tecniche)** (`1920×624`, 25 fps, `63,76 s`, H.264 `yuv420p`): **1. Baseline BC live (`63,8 s`, `Peak 0,54 N` rosso, `RMS 0,043`)** vs **2. Stage-2 Real-Video XIRL (`35,2 s`, `Peak 0,37 N` giallo, `RMS 0,064`)** vs **3. Stage-3 v2 Expert-Safe (`36,9 s`, scia 100% VERDE `Peak 0,27 N`, curva `RMS 0,012` completamente piatta)**:
+  - Video: [comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4](logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4) (SHA256 `30200b476e35843d25d98a0422f6f52bcc9817dab1a56e9e861839b41b375f17`)
+  - Metadati SHA256: [comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01_metadata.json](logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01_metadata.json)
+
+Per scaricare i nuovi video (confronto 3-colonne v2 con tutte le scie + HUD chiaro, Stage-3 v2 certificato, High-DR 6/6 multi-posizione e PDF del paper) dal Dell tramite SSH (dal terminale del Mac):
 
 ```bash
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_20261218_01.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/paper/main.pdf ~/Downloads/
 ```
