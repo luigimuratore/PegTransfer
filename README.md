@@ -1,3 +1,17 @@
+Aggiornamento26 ottobre: pipeline di apprendimento ripresa sulla presa PSM2
+1mm più alta. Il pilota3/4 permette ora nuova raccolta senza promuovere il
+checkpoint. Aggiunto aiuto esplicito al rilascio; criteri fisici invariati.
+[Strategia, soglie e controlli](docs/CHECKPOINT14_CONTINUOUS_RECOVERY.md).
+
+<!-- checkpoint14-transfer-recovery-20261022 -->
+Aggiornamento checkpoint14 (23 ottobre): raccolta assistita10/12, BC addestrata;
+corretto lo stallo di apertura con vincolo temporaneo appreso dai TRAIN.
+Nuova policy: pilota4/4, valutazione estesa11/16 con5 timeout;
+aiuti temporanei dichiarati. Pipeline ferma alla soglia di avanzamento.
+Video e modello intermedio conservati il26 ottobre (vedi voce dedicata). Nessun checkpoint nuovo
+certificato. Stato: `bash peg_grasp_v2.sh checkpoint14-status` dalla cartella
+del progetto. [Dettagli del recupero](docs/CHECKPOINT14_RECOVERY_IK.md).
+
 # Dual-PSM peg transfer
 
 Progetto Isaac Sim / Isaac Lab per il peg transfer con due dVRK Patient Side Manipulators.
@@ -596,3 +610,477 @@ Dal16 ottobre2026 checkpoint13 resta il riferimento congelato. Nuova linea separ
 ### Board corrente: cilindri da 12 mm
 
 Dal16 ottobre2026 tutti i12 cilindri della scena corrente sono alti12mm, dalla superficie superiore della board alla punta: baseZ=10mm, centroZ=16mm, puntaZ=22mm. Raggio2mm e posizioniXY invariati; quote dei controlli geometrici aggiornate. Geometria USD verificata in Isaac/CUDA: [audit](logs/scene_audits/posts_12mm_20261016_102947_526048.json). Gli archivi dei checkpoint conservano la geometria originale: checkpoint13 resta riproducibile nella sua scena storica.
+
+
+## Checkpoint14 mixed-tool experiment (2026-10-21)
+
+**22 ottobre: recupero del deposito con IK vincolata e aiuti espliciti.**
+Le prove precedenti non hanno risolto il deposito. È in corso una nuova
+raccolta CUDA con apertura/ritiro del donatore, sollevamento preliminare,
+pose raggiungibili e controllo della quota lungo i percorsi. Seguiranno fitting
+BC e valutazioni prima della randomizzazione. Nessun nuovo checkpoint validato.
+[Piano del recupero](docs/CHECKPOINT14_RECOVERY_IK.md),
+[piano del curriculum](docs/CHECKPOINT14_CURRICULUM_V7.md).
+Stato: `bash peg_grasp_v2.sh checkpoint14-status` dalla directory del progetto.
+Job: `logs/grasp_v2/checkpoint14_curriculum_v7_guarded_ik_20261022_144654`.
+I risultati precedenti restano conservati nei rispettivi report.
+
+**Anteprima approvata il22 ottobre:** ripristinati i cilindri storici da **25mm**
+(erano12mm, aumento13mm), con Cadiere400049 a sinistra e needle driver420006 a destra.
+Scena: `data/checkpoint14/assets_v7_cadiere_posts25mm/manifest.json`.
+Geometria storica esatta: centroZ23mm, baseZ10,5mm, puntaZ35,5mm.
+Il video riuscito descritto sotto usa ancora i pioli da12mm: nessuna inferenza o
+nuovo training effettuati sulla board da25mm in attesa della verifica visiva.
+
+**Correzione del tool sinistro:** le scene v1–v5 riusavano un vecchio gripper
+NVIDIA erroneamente chiamato Cadiere. La scena corretta è
+`data/checkpoint14/assets_v6_cadiere400049/manifest.json`: **Cadiere400049 a sinistra,
+needle driver420006 a destra**, board con pioli12mm invariata.
+[Anteprima dei tool corretti](logs/grasp_v2/checkpoint14_cadiere_correction_20261021_212015/preview/tools_close.png).
+I risultati precedenti non costituiscono una valutazione del Cadiere.
+
+**Nuovo episodio sulla scena corretta: 1/1 riuscito, 64,29 s**, L5→R2, seed59003,
+con gli stessi pesi BCv15 e gli aiuti alla presa/deposito espliciti.
+[Video BC con Cadiere corretto](logs/grasp_v2/videos/checkpoint14_bc_v15_cadiere400049_20261021.mp4).
+Video completo e leggibile verificato su GPU; ultimo fotogramma con deposito
+completato. Report fisico e SHA256 di scena, video, pesi e sorgenti sono omonimi.
+Un episodio non sostituisce la valutazione estesa: nessuna promozione checkpoint14.
+
+Dal Mac, fuori da SSH:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_bc_v15_cadiere400049_20261021.mp4 ~/Downloads/
+```
+
+**Aggiornamento della ripresa:** il candidato v15 ha concluso il pilota 2/3,
+con timeout L4→R3 nella chiusura del ricevitore. La pipeline è ferma a quel
+controllo; SAC non è stato avviato e checkpoint14 non è promosso. Un episodio
+frontale L5→R2 dello stesso BC è stato registrato: **1/1 riuscito, 58,19 s**,
+con presa e deposito assistiti. [Video dei progressi](logs/grasp_v2/videos/checkpoint14_bc_v15_20261021_progress.mp4).
+Ricostruzione in [reconstruction.json](logs/grasp_v2/checkpoint14_resume_20261021/reconstruction.json).
+I paragrafi successivi includono aggiornamenti storici.
+
+
+Front camera: existing Cadiere-like gripper on image left (`robot_2`),
+420006 Large Needle Driver CAD on image right (`robot_1`). Checkpoint13 remains
+unchanged. Scene details, tests, limitations and SSH commands are in
+[docs/CHECKPOINT14_MIXED_TOOLS.md](docs/CHECKPOINT14_MIXED_TOOLS.md).
+
+From this repository with Conda `PegTransfer`, read the current job without
+starting another simulator:
+
+```bash
+python tools/peg_grasp_v2/checkpoint14_status.py
+```
+
+No checkpoint14 milestone has been promoted. The current pipeline first
+validates simulated demonstrations, then trains BC and residual SAC behind
+explicit gates. Candidate videos are created only after the relevant training
+stage; their existence or success must be checked in the reports.
+
+Future candidate videos for the current run, when present:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/checkpoint14_pipeline_verified_recoveries_20261021_154725_238325/bc_video/inference_front.mp4 ./checkpoint14_bc_candidate.mp4
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/checkpoint14_pipeline_verified_recoveries_20261021_154725_238325/sac_video/inference_front.mp4 ./checkpoint14_sac_candidate.mp4
+```
+
+
+Aggiornamento checkpoint14 del 21 ottobre ore 15:06: raccolta v5 12/12, primo BC 0/12 (11 timeout, 1 failure), SAC fermato al gate. Nuova pipeline `logs/grasp_v2/checkpoint14_pipeline_recovery_20261021_150637_429869` (PID controller iniziale 2370858): stessi dati e pose BC da zero, decoder strutturati TRAIN-only e boundary close/lift, pinze/router 12k; pilot3 prima di video e12eval. Pesi13 intatti. Nessuna equivalenza o promozione14 ancora dimostrata. Stato passivo: `python tools/peg_grasp_v2/checkpoint14_status.py`. Dettagli in docs/CHECKPOINT14_MIXED_TOOLS.md.
+
+
+Aggiornamento checkpoint14 ore 16:00: nuova scena v5, baseline teacher12/12 e recuperi10/12 (2timeoutL6 conservati). Nuovo BC completamente riaddestrato: pilota3/3, L5R2 50.99s, L6R1 47.69s, L4R3 59.86s, picco0.576N, media52.85s contro storico13 46.30s. Non dimostrata equivalenza estesa; nessuna promozione14. Pipeline corrente `logs/grasp_v2/checkpoint14_pipeline_verified_recoveries_20261021_154725_238325` PID iniziale2683996: video, BC12gate, poiSAC12k e12+12eval. Speedpilot separato t16 `logs/grasp_v2/checkpoint14_speed_t16_pilot_20261021_160015_656421` PID2782212. Stato: `python tools/peg_grasp_v2/checkpoint14_status.py`; rapporto completo `docs/CHECKPOINT14_MIXED_TOOLS.md`. Non duplicare training né modificare code dei run.
+
+
+### Checkpoint14 — ripresa del debug BC
+Il candidato con margine ha concluso 5/12 sulla conferma 12 ambienti, seed59002,
+jitter0,1mm/yaw0,5°: 6 timeout e 1 arresto forza. SAC non avviato; nessuna
+promozione checkpoint14. Il test libero ganasce 12 ambienti è passato.
+Esperimenti separati correnti: logs/grasp_v2/checkpoint14_invariant_pickup_v1
+(selettore istantaneo senza angoli ganasce) e
+logs/grasp_v2/checkpoint14_memory_pickup_v3 (GRU di contatto, 2000 update).
+Sono avviate le rispettive valutazioni fisiche complete su12 casi. Verificare
+processi e report prima di rilanciare. Fonti, dati e pesi archiviati separati;
+nessuna modifica a checkpoint13 o al robot reale. Dettagli aggiornati in
+docs/CHECKPOINT14_MIXED_TOOLS.md. Accuratezza holdout della GRU non equivale
+al successo del task. Proseguire debug BC, poi SAC e confronto finale.
+
+
+### Video dei progressi BC v15
+
+[Video frontale completo](logs/grasp_v2/videos/checkpoint14_bc_v15_20261021_progress.mp4):
+L5→R2, seed59003, **1/1 riuscito**, 58,19 s simulati (58,16 s di video),
+1280×720, 25 fps, H.264. Inferenza BC senza teacher, con aiuti alla presa e al deposito.
+Report fisico, manifest e SHA256 di video/pesi sono salvati accanto con lo stesso nome.
+Decodifica completa verificata su GPU e controlli visivi, incluso il deposito finale.
+Questo episodio documenta i progressi: il pilota resta 2/3, checkpoint14 non è promosso.
+
+Dal Mac, fuori da SSH, per scaricarlo nei Download:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_bc_v15_20261021_progress.mp4 ~/Downloads/
+```
+
+Screenshot board25mm: [checkpoint14_scene_cadiere_posts25mm_20261021.png](logs/grasp_v2/videos/checkpoint14_scene_cadiere_posts25mm_20261021.png).
+
+### checkpoint14_intermediate_68pct_20261026_101903
+
+Modello BC intermedio assistito:11/16 successi nella valutazione,5 timeout;
+nessun esperto all’inference. La pipeline si è fermata alla soglia di avanzamento
+del task fisso(16/16); il modello resta conservato come riferimento intermedio.
+[Video frontale di un episodio completo](logs/grasp_v2/videos/checkpoint14_intermediate_68pct_20261026_101903.mp4):
+1/1 riuscito,68,73s simulati,4,60MB,1280×720,H.264. Molla alla presa,
+guida al deposito e decoder temporaneo dichiarati; non è una policy nativa.
+Pesi, sorgenti, scena e configurazione archiviati in `logs/grasp_v2/checkpoints/checkpoint14_intermediate_68pct_20261026_101903`.
+Report fisico, valutazione16 episodi e metadati SHA256 accanto al video.
+Decodifica integrale e verifica visiva di inizio/scambio/finale completate.
+
+Dal Mac, per scaricarlo nei Download:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_intermediate_68pct_20261026_101903.mp4 ~/Downloads/
+```
+
+### checkpoint14_fixed_assisted_higher1mm_supported_release_20261026
+
+Classificazione: validated. Curriculum v7: fixed_assisted; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_fixed_assisted_higher1mm_supported_release_20261026.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito. Valutazione sul task fisso: 32/32 su due batch da 16, con aiuti temporanei dichiarati.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_fixed_assisted_higher1mm_supported_release_20261026.mp4 ~/Downloads/
+```
+
+### checkpoint14_local_0p25mm_1deg_higher1mm_supported_release_20261026
+
+Classificazione: validated. Curriculum v7: local_0.25mm_1deg; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_local_0p25mm_1deg_higher1mm_supported_release_20261026.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito. Report fisici delle valutazioni conservati nel checkpoint.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_local_0p25mm_1deg_higher1mm_supported_release_20261026.mp4 ~/Downloads/
+```
+
+### checkpoint14_local_0p5mm_2deg_higher1mm_contact_bc_20261026
+
+Classificazione: validated. Curriculum v7: local_0.5mm_2deg; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_local_0p5mm_2deg_higher1mm_contact_bc_20261026.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito e coerente con il report fisico.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_local_0p5mm_2deg_higher1mm_contact_bc_20261026.mp4 ~/Downloads/
+```
+
+### checkpoint14_local_0p75mm_3p5deg_higher1mm_contact_bc_20261026
+
+Classificazione: validated. Curriculum v7: local_0.75mm_3.5deg; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_local_0p75mm_3p5deg_higher1mm_contact_bc_20261026.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito e coerente con il report fisico.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_local_0p75mm_3p5deg_higher1mm_contact_bc_20261026.mp4 ~/Downloads/
+```
+
+### checkpoint14_local_1mm_5deg_higher1mm_contact_bc_20261026
+
+Classificazione: validated. Curriculum v7: local_1mm_5deg; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_local_1mm_5deg_higher1mm_contact_bc_20261026.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito e coerente con il report fisico.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_local_1mm_5deg_higher1mm_contact_bc_20261026.mp4 ~/Downloads/
+```
+
+### checkpoint14_two_pairs_higher1mm_contact_bc_20261026
+
+Classificazione: validated. Curriculum v7: two_pairs; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_two_pairs_higher1mm_contact_bc_20261026.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito e coerente con il report fisico.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_two_pairs_higher1mm_contact_bc_20261026.mp4 ~/Downloads/
+```
+
+### checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027
+
+Classificazione: validated. Curriculum v7: three_goal_specialists_jitter0p25_yaw1; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito e coerente con il report fisico.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027.mp4 ~/Downloads/
+```
+
+### checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes
+
+[Video di tre episodi](logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes.mp4),2/3 riusciti; report/SHA accanto al file. Verifica visiva ancora da completare.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes.mp4 ~/Downloads/
+```
+
+### checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes_2
+
+[Video di tre episodi](logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes_2.mp4),3/3 riusciti; report/SHA accanto al file. Verifica visiva ancora da completare.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes_2.mp4 ~/Downloads/
+```
+
+### Video verificato: checkpoint14, tre trasferimenti riusciti
+
+Tre episodi completi riusciti: L5 → R2, L6 → R1, L4 → R3; durata 3 min 33 s. Policy BC con vincoli temporanei attivi, validata separatamente su 69/72 episodi a ±0,25 mm e ±1°. Video e report collegati ai pesi tramite SHA256; decodifica completa e nove fotogrammi verificati. Il primo tentativo 2/3 resta conservato; questo file con suffisso `_2` contiene 3/3 successi.
+
+Video: `logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes_2.mp4`.
+
+Dal terminale del Mac:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_three_goal_specialists_jitter0p25_yaw1_goal_specialists_secure_release_20261027_three_episodes_2.mp4 ~/Downloads/checkpoint14_three_episodes.mp4
+```
+
+### Pipeline checkpoint14: BC congelato e SAC residuo
+
+[Strategia, parametri e criteri del confronto](docs/CHECKPOINT14_BC_SAC.md). Il riferimento BC69/72 resta conservato. Prima si verificano le correzioni dei timeout a±2°, poi SAC può apprendere piccole correzioni traslazionali mantenendo gli stessi vincoli. Confronto su episodi preallocati identici e metriche di forza, regolarità, tempo e uso degli aiuti. Job: `logs/grasp_v2/checkpoint14_bc_sac_20261028_080521`.
+
+```bash
+bash /home/francesco/Documents/GIGI/i4h-workflows/peg_grasp_v2.sh checkpoint14-status
+```
+
+### checkpoint14_three_goal_yaw2_arrival_recovery_temporary_waypoint_guard_20261028
+
+Classificazione: validated. Curriculum v7: three_goal_yaw2_arrival_recovery; report e SHA256 accanto al [video](logs/grasp_v2/videos/checkpoint14_three_goal_yaw2_arrival_recovery_temporary_waypoint_guard_20261028.mp4). Video 1/1; aiuto presa 1.0, guida deposito True. Decodifica completa e fotogrammi iniziale, centrale e finale verificati; episodio completo riuscito e coerente con il report fisico.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/checkpoint14_three_goal_yaw2_arrival_recovery_temporary_waypoint_guard_20261028.mp4 ~/Downloads/
+```
+# Video di inference BC pilota dVRK
+
+Il video frontale di un episodio sperimentale è in `logs/dvrk_bc_inference_pilot_20261030_01/videos/checkpoint_bc_pilot.mp4`. Pesi, sorgenti, configurazione, report e SHA-256 associati sono nella stessa cartella del pilot. L'episodio dura 10 s, termina per tempo e non ha una misura di successo: non sostituisce la valutazione su più episodi. La policy usa osservazioni simulate; mapping ganasce e obiettivi non sono ancora validati e il comportamento di PSM2 è anomalo.
+
+Per scaricare il video sul computer client via SSH:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_bc_inference_pilot_20261030_01/videos/checkpoint_bc_pilot.mp4 ~/Downloads/
+```
+
+L'[audit fisico della scena dVRK](docs/DVRK_FISICA_AUDIT_20261030.md) segnala una penetrazione del peg. Contatti rigidi e un passo ridotto migliorano i test statici, ma un replay con i robot in movimento mostra ancora una grave penetrazione e divergenza di PSM2. La scena richiede ulteriori correzioni prima di valutare una policy.
+
+Le [prove di isolamento PSM2 del 2 novembre](docs/DVRK_PSM2_ISOLAMENTO_20261102.md) collegano la divergenza all'interazione con la board nella posa sperimentale. Una variante che solleva PSM2 di 20 mm migliora la stabilità di alcuni replay, ma non è calibrata e non ha ancora dimostrato una presa o un trasferimento.
+
+### Inference BC con immagini originali dVRK
+
+Il [video frontale](logs/dvrk_bc_original_video_20261102_01/videos_2/checkpoint_bc_original_20261102_01.mp4) mostra un episodio diagnostico con la policy allenata sul dataset pilota derivato dalle immagini originali. L'episodio termina per superamento del limite articolare di PSM2 a 2,12 s; successo del task non misurato. Il video è stato decodificato per intero (53 fotogrammi a 25 fps); report, traccia, pesi, dataset, sorgenti e SHA256 sono nella cartella `logs/dvrk_bc_original_video_20261102_01/`. Un singolo episodio non è una valutazione multi-episodio.
+
+Per scaricare il video tramite SSH dal computer client:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_bc_original_video_20261102_01/videos_2/checkpoint_bc_original_20261102_01.mp4 ~/Downloads/
+```
+
+### Video di inferenza BC sulle registrazioni fisse 5 → 8
+
+Il [video frontale](logs/dvrk_fisso_video_20261104_01/videos/checkpoint_fisso_20261104_01.mp4) mostra la policy riaddestrata sul primo dataset fisso. L'episodio termina al superamento del limite di PSM2 a 2,44 s; il peg resta presso la posizione iniziale e il successo non è misurato. Decodificati tutti i 61 frame; report, correzione a una dicitura obsoleta del report, traccia, checkpoint, dataset, sorgenti e SHA256 sono nella [cartella della prova](logs/dvrk_fisso_video_20261104_01/). Una prova singola non è una valutazione su più episodi e la scena e le azioni non sono calibrate.
+
+Per scaricare il video tramite SSH:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_fisso_video_20261104_01/videos/checkpoint_fisso_20261104_01.mp4 ~/Downloads/
+```
+
+Con la stessa policy, una [seconda prova diagnostica](logs/dvrk_fisso_video_20261104_02/videos/checkpoint_fisso_20261104_01_raise20mm.mp4) solleva la base PSM2 di 20 mm. Raggiunge il limite di tempo di 10 s senza arresto sui limiti, ma il peg rimane presso la posizione iniziale e il successo non è misurato. Il rialzo è sperimentale, non una calibrazione. Tutti i 250 frame sono stati decodificati; [report, traccia, sorgenti e SHA256](logs/dvrk_fisso_video_20261104_02/) accompagnano la prova.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_fisso_video_20261104_02/videos/checkpoint_fisso_20261104_01_raise20mm.mp4 ~/Downloads/
+```
+
+La [prova della policy a variazioni](logs/dvrk_fisso_residual_video_20261104_01/videos/checkpoint_fisso_residual_20261104_01.mp4) usa la stessa variante con PSM2 rialzato. Dura 10 s, ma gli strumenti si allontanano dalla board e il peg resta fermo; il report registra 78 valori articolari e 50 valori ganascia limitati dal controller. Tutti i 250 frame sono stati decodificati; [pesi, report, sorgenti e SHA256](logs/dvrk_fisso_residual_video_20261104_01/) sono archiviati. L'errore offline più basso non dimostra un miglioramento del task.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_fisso_residual_video_20261104_01/videos/checkpoint_fisso_residual_20261104_01.mp4 ~/Downloads/
+```
+
+I [controlli su GAIL, differenza visiva reale–Isaac e baseline a orizzonte più lungo](docs/DVRK_GAIL_E_ALTERNATIVE_20261104.md) documentano gli esperimenti offline e i loro limiti.
+
+La [prova della policy con orizzonte di circa un secondo](logs/dvrk_fisso_horizon_video_20261104_01/videos/checkpoint_fisso_horizon_20261104_01.mp4) usa le immagini e gli stati Isaac, aggiorna il comando ogni secondo e impiega la variante sperimentale con PSM2 rialzato. L'episodio termina dopo 10 s: i bracci si allontanano dalla board e il peg rimane presso la posizione iniziale; il successo non è misurato. Tutti i 250 frame sono stati decodificati; [pesi, sorgenti, report e SHA256](logs/dvrk_fisso_horizon_video_20261104_01/) sono archiviati.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_fisso_horizon_video_20261104_01/videos/checkpoint_fisso_horizon_20261104_01.mp4 ~/Downloads/
+```
+
+Con gli stessi pesi sono disponibili due confronti aggiuntivi: [ganasce continue](logs/dvrk_horizon_jaw_continuous_20261104_01/videos/checkpoint_fisso_horizon_20261104_01_continuous_jaw.mp4) e [ganasce continue con posa iniziale registrata](logs/dvrk_horizon_real_init_20261104_01/videos/checkpoint_fisso_horizon_20261104_01_real_init.mp4). Entrambi durano 10 s e non trasferiscono il peg; l'adattatore delle ganasce e la scena sono sperimentali e non calibrati. Tutti i 250 frame di ciascun video sono stati decodificati e report, sorgenti, pesi e SHA256 sono nelle rispettive cartelle.
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_horizon_real_init_20261104_01/videos/checkpoint_fisso_horizon_20261104_01_real_init.mp4 ~/Downloads/
+```
+
+La [prova con immagini di training aumentate](logs/dvrk_fisso_augmented_20261104_01/videos/checkpoint_fisso_augmented_20261104_01.mp4)
+usa la stessa coppia candidata 5→8 (L5→R2). Il simulatore ha arrestato
+l'episodio a 4,15 s per un limite articolare del PSM2; il peg è rimasto sul
+piolo iniziale. Il [report fisico](logs/dvrk_fisso_augmented_20261104_01/videos/report.json)
+e il [manifest con SHA256, pesi, configurazione e sorgenti](logs/dvrk_fisso_augmented_20261104_01/manifest_completo.json)
+documentano la prova; un episodio non è una valutazione statistica. Video e
+report sono anche nel NAS del dVRK sotto
+`/mnt/mitic-nas/GIGI/dVRK_Isaac/video_inference_20261104/`.
+
+Per scaricare il video dal Dell via SSH:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_fisso_augmented_20261104_01/videos/checkpoint_fisso_augmented_20261104_01.mp4 ~/Downloads/
+```
+
+La [scena sperimentale con board ricostruita dallo schema e camera candidata](docs/DVRK_BOARD_E_CAMERA_CANDIDATE_20261104.md)
+è stata provata con due checkpoint esistenti, senza nuovo training. Entrambi
+gli episodi durano 10 s senza arresto sui limiti ma non trasferiscono il peg;
+la scena non è metricamente calibrata. Video e report sono anche in
+`/mnt/mitic-nas/GIGI/dVRK_Isaac/video_inference_20261104/` sul dVRK.
+Per scaricare dal Dell i video corrispondenti ai pesi archiviati:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_schema_scene_inference_20261104_01/videos/checkpoint_fisso_augmented_20261104_01_schema.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_schema_baseline_inference_20261104_01/videos/checkpoint_fisso_horizon_20261104_01_schema.mp4 ~/Downloads/
+```
+
+Con le distanze misurate 1–4=40 mm e 4–5=28 mm è disponibile una
+[nuova prova 5→8](logs/dvrk_measured_board_inference_20261104_01/videos/checkpoint_fisso_augmented_20261104_01_misurata.mp4):
+il peg resta sulla sorgente e PSM2 supera un limite a 9,30 s. Video, report e
+manifest sono anche sul NAS. Per scaricare il video dal Dell:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_measured_board_inference_20261104_01/videos/checkpoint_fisso_augmented_20261104_01_misurata.mp4 ~/Downloads/
+```
+
+Il 5 novembre sono stati acquisiti i [riferimenti delle basi PSM](docs/DVRK_RIFERIMENTI_PSM_20261105.md).
+La [prova statica Isaac](logs/dvrk_board_reference_live_20261105_01/isaac_pose_smoke/verifica_pose_riferimento.mp4)
+usa due pose tenute fuori dalla stima; non è inferenza di una policy né una
+dimostrazione di presa. Per scaricarla dal Dell:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_board_reference_live_20261105_01/isaac_pose_smoke/verifica_pose_riferimento.mp4 ~/Downloads/
+```
+
+Il [replay di sei secondi](logs/dvrk_board_reference_live_20261105_01/isaac_replay_candidate_02/replay_segmento_fisso.mp4)
+riusa riferimenti registrati, non una policy. La geometria campionata del peg
+scende fino a 10,16 mm sotto la board: il test fisico fallisce. Video e report
+sono anche in `/mnt/mitic-nas/GIGI/dVRK_Isaac/video_calibrazione_20261105/`.
+Download dal Dell:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_board_reference_live_20261105_01/isaac_replay_candidate_02/replay_segmento_fisso.mp4 ~/Downloads/
+```
+
+La [baseline BC con limiti articolari corretti](logs/dvrk_bc_wrist_board_20261105_01/videos/checkpoint_bc_wrist_board_20261105_01.mp4)
+è stata registrata sulla precedente scena con pioli da 12 mm. Nei 10 secondi
+il peg resta vicino alla partenza; il successo non è misurato. I pesi, le
+configurazioni, i sorgenti e le impronte sono nel
+[manifest](logs/dvrk_bc_wrist_board_20261105_01/manifest_completo.json).
+Per scaricare il video dal Dell:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_bc_wrist_board_20261105_01/videos/checkpoint_bc_wrist_board_20261105_01.mp4 ~/Downloads/
+```
+
+La prova della stessa policy sulla board da 22 mm, con la quota delle basi
+corretta e il materiale arancione, è archiviata in
+`logs/dvrk_bc_22mm_video_20261105_03/`. Per scaricare il video dal Mac:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/dvrk_bc_22mm_video_20261105_03/videos/checkpoint_bc_wrist_board_20261105_01_board22_arancione.mp4 ~/Downloads/
+```
+
+La scena separata `data/dvrk_scene_variant_20261105_board22mm_01/` usa pioli
+da 22 mm sopra una board spessa 5 mm, colori blu/bianco/arancione e una camera
+visivamente più bassa. Il [confronto con la vista reale](logs/dvrk_scene_22mm_preview_20261105_05/confronto_reale_isaac.png)
+è sperimentale: camera, contatti e base dei bracci non sono calibrati in modo
+indipendente. Questa scena non è la scena del checkpoint precedente.
+
+La variante `data/dvrk_scene_variant_20261105_board22mm_trim_01/` accorcia
+solo l'estremità sinistra della board: i margini lungo X dai centri dei pioli
+estremi sono entrambi 10 mm. Pioli, peg e PSM mantengono posizioni e dimensioni;
+anche il collider segue la sagoma. [Confronto prima/dopo](logs/dvrk_scene_22mm_trim_preview_20261105_01/confronto_prima_dopo.png).
+
+La variante successiva `data/dvrk_scene_variant_20261105_board22mm_extended_01/`
+allunga la board ridotta di 20 mm per estremità, con margini lungo X di 30 mm
+dai centri dei pioli estremi; pioli, PSM e camera non cambiano. Il collider usa
+la stessa mesh e l'[anteprima](logs/dvrk_scene_22mm_extended_preview_20261105_01/c_candidata.png)
+è stata verificata in Isaac; il controllo è statico e non valida la manipolazione.
+
+Le copie dei video si trovano anche nella cartella NAS `GIGI/dVRK_Isaac/video_inference_20261104/`.
+
+Il prototipo per usare i master dVRK come input dei PSM simulati e registrare
+osservazioni e azioni è descritto in [Master dVRK e Isaac](docs/DVRK_MASTER_ISAAC.md).
+È sperimentale: isolare e verificare la teleoperazione dei PSM fisici prima di
+usare i master; il programma non può verificare tale isolamento.
+
+# Video sperimentale TCC, 4 dicembre 2026
+
+L'episodio completo L5 → R2 è riuscito con gli specialisti BC checkpoint14,
+assistenze simulate e un residuo SAC addestrato con reward TCC e bonus fisici.
+Il video frontale dura 64,92 s; è un singolo episodio e non misura da solo
+generalizzazione o sicurezza. I pesi sperimentali non sono stati conservati.
+Report e provenienza sono in `logs/grasp_v2/irl_video_tcc_20261204_03/` e
+`docs/DIAGNOSI_REWARD_ESPLORAZIONE_20261203.md`.
+
+Per scaricare il video dal Dell tramite SSH:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/irl_video_tcc_20261204_03/fresh_evaluation/runtime/inference_front.mp4 ~/Downloads/
+```
+
+# Policy indipendente TCC/XIRL (`independent_tcc_skill_rl_20261209_01`), 16 dicembre 2026
+
+Nuova policy autonoma **senza richiamare la BC `checkpoint14` né un insegnante in inferenza** (`bc_policy_in_loop=false`, `teacher_at_inference=false`), addestrata con Discrete SAC + Self-Imitation Learning filtrato (configurazione bloccata `SIL2`), encoder TCC `object_12d` congelato e 7 skill motorie fittate da `K=3` dimostrazioni per destinazione (9 demo totali, 240.396 interazioni RL). Restano attive le assistenze simulate di presa/posizionamento e i tre guard della baseline; usa osservazioni privilegiate del simulatore Isaac e non costituisce una garanzia di safety.
+
+- **Risultati multi-episodio verificati** (tutti con `max_abs_error=0.0` rispetto alla baseline BC): `10/12` su test vergine `98701` (`seed 98831`, 0 timeout, mediana 34,02 s vs 65,35 s BC), `5/12` cross-seed su `98702`, `8/12` **zero-shot su coppie non viste** `98751` (`L5->R1: 4/4, L6->R2: 2/4, L4->R2: 2/4`, 0 timeout) contro `0/12` della BC specialista; un secondo seed indipendente (`98833`) raggiunge `11/12` su `98702`, mentre i seed `98832` e `98841` restano a `0/12` (forte sensibilità all'esplorazione iniziale). Documentazione scientifica completa e tutte le ablasioni in [POLICY_INDIPENDENTE_TCC_20261209.md](docs/POLICY_INDIPENDENTE_TCC_20261209.md).
+- **Checkpoint archiviato e manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/independent_tcc_skill_rl_20261209_01/manifest.json) (`policy.pt` SHA256 `b7a36be62516e1205b8e12e8450bd98615eeb7cbf8d33683c8cc7cb5d4b81a86`).
+- **Video frontale verificato** (eseguito esclusivamente dal checkpoint archiviato, seed vergine `98703`, coppia `L5->R2`, **successo completo** in 33,56 s / 3.356 step, 839 frame a 25 fps, 1280×720, errore foro 0,00091 mm, picco forza 0,357 N, 6 decisioni RL, decodifica integrale e 4 fotogrammi verificati):
+  - Video: [independent_tcc_skill_rl_20261209_01.mp4](logs/grasp_v2/videos/independent_tcc_skill_rl_20261209_01.mp4) (SHA256 `90f1038c8d8e50f984ac64604dfd694de5c4ada9828b769f8a439bc5b856e40f`)
+  - Report fisico dell'episodio: [independent_tcc_skill_rl_20261209_01.evaluation.json](logs/grasp_v2/videos/independent_tcc_skill_rl_20261209_01.evaluation.json)
+  - Metadati SHA256 (collegamento video, pesi, configurazione, sorgenti e dataset): [independent_tcc_skill_rl_20261209_01_metadata.json](logs/grasp_v2/videos/independent_tcc_skill_rl_20261209_01_metadata.json)
+
+Per scaricare il video dal Dell tramite SSH (dal terminale del Mac):
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/independent_tcc_skill_rl_20261209_01.mp4 ~/Downloads/
+```
+
+# Visual XIRL/TCC da registrazioni reali dVRK del chirurgo (`real_dvrk_visual_tcc_rl_20261217_01`), 17 dicembre 2026
+
+Policy autonoma addestrata in Isaac Sim con **reward visiva TCC/XIRL estratta esclusivamente da 8 video reali del chirurgo sul dVRK** (`ResNet18 + delta_init + aug6 + PCA(16)`, ensemble a 5 seed, **zero frame Isaac** nel training TCC, `bc_policy_in_loop=false`, `teacher_at_inference=false`) e camera frontale RTX live su `VisualAsyncOptionEnv` (Discrete SAC + SIL, 240k interazioni, sorgenti `SIL2` originali intatti). Restano attive le 7 skill motorie, le osservazioni 21D, le assistenze simulate e i tre guard della baseline; non costituisce una garanzia di safety né una validazione sul robot fisico.
+
+- **Risultati multi-episodio verificati (`98701`, seed `98831`, `max_abs_error=0.0`)**: `6/12` complessivi (`L5->R2: 4/4` [100%, mediana 32,93 s, foro 0,0006 mm, Fmax 0,416 N], `L6->R1: 2/4`, `L4->R3: 0/4`, 1 fallimento `1,028 N`, 5 timeout, `12/36` successi in training; run parallelo non archiviato `7/12` con 0 fallimenti). Un singolo video riuscito non sostituisce la valutazione su più episodi. Documentazione scientifica completa (incluse ablasioni `real_visual_tcc_pure` `0/12`, estrazione in sola lettura di 21 rosbag HD dal NAS e audit offline): [POLICY_REALE_VISUAL_XIRL_20261216.md](docs/POLICY_REALE_VISUAL_XIRL_20261216.md).
+- **Checkpoint archiviato e manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_rl_20261217_01/manifest.json) (`policy.pt` SHA256 `135e5e4cb1afd16f678d7b3abf16d37cedc14975dcc84917376fc288d50e6f26`, bundle TCC reale `real_dvrk_visual_tcc_ensemble5.pt` SHA256 `49f1e936db63e83c19f2936f4fcc14c7876aef38d8080ae19bee7e8944636e4b`).
+- **Video frontale verificato** (eseguito esclusivamente dal checkpoint archiviato, seed vergine `98703`, coppia `L5->R2`, **successo completo** in 31,92 s / 3.195 step, 798 frame a 25 fps, 1280×720, errore foro 0,00050 mm, picco forza 0,367 N, 6 decisioni RL, 7 query visive live, decodifica integrale e 5 fotogrammi ispezionati):
+  - Video: [real_dvrk_visual_tcc_rl_20261217_01.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_rl_20261217_01.mp4) (SHA256 `b31945b82611f2cc81b0b2fd1ea90fbc1537e0d258b4ee2dfc7025f5a03bd6f9`)
+  - Report fisico dell'episodio: [real_dvrk_visual_tcc_rl_20261217_01.evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_rl_20261217_01.evaluation.json)
+  - Metadati SHA256: [real_dvrk_visual_tcc_rl_20261217_01_metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_rl_20261217_01_metadata.json)
+
+Per scaricare il video dal Dell tramite SSH (dal terminale del Mac):
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_rl_20261217_01.mp4 ~/Downloads/
+```
+
+### Checkpoint diagnostico di fallimento NAS HD `224×224` (`real_dvrk_hd224_visual_tcc_rl_20261217_01`)
+
+Conservato esclusivamente a scopo diagnostico per documentare il fenomeno di **empty-arm visual reward hacking** a risoluzione nativa `224×224` (`0/12` su `98701`, 3 fallimenti `1,147 N`, 9 timeout, `GRASP_0=0` nonostante Spearman offline `+0,888` Reale e `+0,622` Isaac).
+
+- **Checkpoint archiviato**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_hd224_visual_tcc_rl_20261217_01/manifest.json) (`policy.pt` SHA256 `52a70f73eedd4dc3fca02e7591cef30eaafda49c0a15229c984888aa168ff5bf`, bundle `bundle_hd224_fixed8_ens5.pt` SHA256 `5a8f034d6378df13b9039f2719a02a834e8448deb3a899341c174759b2032bca`).
+- **Video frontale diagnostico verificato** (seed `98703`, `L5->R2`, **timeout 180,0 s**, 4.500 frame a 25 fps, 1280×720, `GRASP_0=0`, peg fermo su L5 mentre i due PSM si muovono a vuoto):
+  - Video: [real_dvrk_hd224_visual_tcc_rl_20261217_01.mp4](logs/grasp_v2/videos/real_dvrk_hd224_visual_tcc_rl_20261217_01.mp4) (SHA256 `33ede444b5311dee777791283add4dea3de1408e3a60e0108f5d079f091e3c94`)
+  - Report fisico: [real_dvrk_hd224_visual_tcc_rl_20261217_01.evaluation.json](logs/grasp_v2/videos/real_dvrk_hd224_visual_tcc_rl_20261217_01.evaluation.json)
+  - Metadati SHA256: [real_dvrk_hd224_visual_tcc_rl_20261217_01_metadata.json](logs/grasp_v2/videos/real_dvrk_hd224_visual_tcc_rl_20261217_01_metadata.json)
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_hd224_visual_tcc_rl_20261217_01.mp4 ~/Downloads/
+```
+
+## Policy definitiva Visual XIRL/TCC da video reali dVRK (`real_dvrk_visual_tcc_mono_rl_20261217_01`), 17 dicembre 2026
+
+Evoluzione con progresso visivo monotonico (`--monotonic-phi`, $\tilde{\phi}_t = \max_{\tau \le t}\phi(I_\tau)$) ed esplorazione anti-collasso (`--target-entropy-ratio 0.28`, `--learning-starts 240`, `360k` interazioni), validata prima su dev `98507` (`9/12`, 0 fallimenti) e poi bloccata senza tuning sui test vergini. Reward TCC visiva estratta esclusivamente da 8 video reali del chirurgo sul dVRK (zero frame Isaac nel training TCC, `bc_policy_in_loop=false`, `teacher_at_inference=false`, sorgenti bloccati `SIL2` intatti). Restano attive le 7 skill, le osservazioni 21D, le assistenze simulate e i tre guard della baseline; non costituisce una garanzia di safety né una validazione sul robot fisico.
+
+- **Risultati multi-episodio verificati (`max_abs_error=0.0` su tutti i 48 episodi)**:
+  - **Test vergine `98701`**: **`11/12` (`91,7%`)** — `L5->R2: 4/4`, `L6->R1: 3/4`, **`L4->R3: 4/4`**, **`0/12` fallimenti fisici**, mediana `35,90 s` vs `65,35 s` BC (**−45%**), foro `0,00135 mm`, `Fmax = 0,457 N` (< `0,591 N` BC).
+  - **Cross-seed vergine `98702`** (solo checkpoint archiviato, `0` RL): **`11/12` (`91,7%`)** — `L5->R2: 4/4`, `L6->R1: 3/4`, `L4->R3: 4/4`, **`0/12` fallimenti fisici**, mediana `35,82 s`, foro `0,00092 mm`, `Fmax = 0,564 N`.
+  - **Zero-shot coppie mai viste `98751`** (`L5->R1`, `L6->R2`, `L4->R2`, solo checkpoint archiviato, `0` RL): **`9/12` (`75,0%`)** (`3/4, 3/4, 3/4`, 1 fallimento `1,005 N`) contro **`0/12`** della BC specialista e `8/12` (4 fallimenti) di `SIL2` 3D simulato.
+  - **Totale test vergini (`98701+98702+98751`)**: **`31/36` (`86,1%`), `1/36` fallimento**. Documentazione completa: [POLICY_REALE_VISUAL_XIRL_20261216.md](docs/POLICY_REALE_VISUAL_XIRL_20261216.md).
+- **Checkpoint archiviato e manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_mono_rl_20261217_01/manifest.json) (`policy.pt` SHA256 `4fe3e6102e9bc83cb0a57f4c34df07ce899057715ac42aee377693c33b1ba5ee`, bundle TCC `real_dvrk_visual_tcc_ensemble5.pt` SHA256 `49f1e936db63e83c19f2936f4fcc14c7876aef38d8080ae19bee7e8944636e4b`).
+- **Video frontale verificato** (eseguito esclusivamente dal checkpoint archiviato, seed vergine `98703`, coppia `L5->R2`, **successo completo** in 36,48 s / 3.648 step, 912 frame a 25 fps, 1280×720, errore foro 0,049 mm, picco forza 0,367 N, 7 decisioni RL, 8 query visive live, decodifica integrale `ffmpeg` e 4 fotogrammi chiave ispezionati):
+  - Video: [real_dvrk_visual_tcc_mono_rl_20261217_01.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01.mp4) (SHA256 `eb9045e61d6a0d5e3f09d77a8f4483553cca54e2895352fd8b95d4130b9946de`)
+  - Report fisico dell'episodio: [real_dvrk_visual_tcc_mono_rl_20261217_01.evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01.evaluation.json)
+  - Metadati SHA256: [real_dvrk_visual_tcc_mono_rl_20261217_01_metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01_metadata.json)
+
+Per scaricare il video dal Dell tramite SSH (dal terminale del Mac):
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01.mp4 ~/Downloads/
+```
+
+
+

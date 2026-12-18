@@ -1,0 +1,174 @@
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{multirow}
+
+\title{\LARGE \bf
+From Real Surgeon Video to Autonomous Dual-Arm Surgical Skills:\\
+Real-to-Sim Visual XIRL/TCC Reward Learning and Expert-Style Safety Fine-Tuning for Robotic Peg Transfer
+}
+
+\author{Francesco $^{1}$, Luigi Muratore $^{1}$%
+\thanks{$^{1}$Research workspace: \texttt{luigimuratore/PegTransfer}. All real-robot recordings were acquired on a physical da Vinci Research Kit (dVRK) in read-only archival mode; all reinforcement learning training and evaluation were performed exclusively in Isaac Sim / Isaac Lab.}%
+}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+Learning autonomous dual-arm surgical manipulation policies via reinforcement learning (RL) requires dense progress rewards and safety regularization that are difficult to hand-engineer across new surgical tasks. While Cross-Embodiment Inverse Reinforcement Learning (XIRL) with Temporal Cycle-Consistency (TCC) offers a principled mechanism to extract task-progress rewards from video, transferring visual rewards trained exclusively on \emph{real} endoscopic da Vinci Research Kit (dVRK) demonstrations directly into physics simulation poses severe visual domain-gap and reward-hacking challenges. In this work, we present a three-stage Real-to-Sim learning pipeline evaluated on dual-PSM surgical peg transfer in Isaac Sim. First, we design a domain-robust Visual XIRL/TCC progress encoder (\texttt{ResNet18 + delta\_init + aug6 + PCA(16)}, 5-seed ensemble) trained strictly on 8 real dVRK surgeon RGB trajectories with \emph{zero} simulation frames. Second, we diagnose and eliminate two critical failure modes discovered during online RL: high-resolution empty-arm visual reward hacking and self-imitation filtering drops caused by off-pair visual dips, solved via monotonic visual progress ($\tilde{\phi}_t = \max_{\tau \le t}\phi(I_\tau)$) and anti-collapse entropy control within a Discrete Soft Actor-Critic + Self-Imitation Learning (SIL) asynchronous option framework. Without invoking any Behavior Cloning (BC) specialist or online teacher at inference, our real-video-guided policy achieves \textbf{11/12 (91.7\%)} on virgin test split 98701, \textbf{11/12 (91.7\%)} cross-seed on 98702 (0 physical failures across all 24 episodes, 45\% faster than BC with lower peak finger force: 0.457~N vs.\ 0.591~N), and \textbf{9/12 (75.0\%)} zero-shot on unseen cross-pairs (98751), outperforming both the 3-specialist BC baseline (0/12) and a privileged 3D simulator-state TCC baseline (23/36 across virgin splits, 11 failures vs.\ our 31/36, 1 failure). Finally, we introduce a Stage-3 plug-and-play Expert-Style and Safety Primal-Dual Lagrangian fine-tuning layer that modulates continuous speed, command smoothing, and grip force using calibration-free surgical smoothness profiles extracted from real dVRK kinematics.
+\end{abstract}
+
+\section{Introduction}
+Autonomous and semi-autonomous surgical subtasks on platforms such as the da Vinci Research Kit (dVRK)~\cite{kazanzides2014dvrk}—including dual-arm peg transfer, tissue retraction, and suturing—demand coordinated bimanual manipulation under strict contact-force limits and long temporal horizons. Behavior Cloning (BC) can reproduce demonstrated peg pairs accurately when assisted, yet degrades sharply under distribution shift and fails completely on unseen start--goal combinations. Conversely, sparse-reward Reinforcement Learning (RL) struggles with long-horizon exploration across grasp, lift, mid-air handover, and insertion.
+
+Cross-Embodiment Inverse Reinforcement Learning (XIRL)~\cite{zakka2022xirl}, built upon Temporal Cycle-Consistency (TCC)~\cite{dwibedi2019tcc}, enables learning dense task-progress rewards directly from video demonstrations without action labels or 3D object pose annotations. However, deploying visual XIRL from \emph{real surgical rosbags} directly into a physics simulator (Isaac Sim / Isaac Lab~\cite{mittalp2023orbit}) introduces three fundamental challenges that are rarely exposed in offline benchmarks:
+\begin{enumerate}
+    \item \textbf{Visual Real-to-Sim Domain Gap}: Real dVRK endoscopic frames differ drastically from simulation renders in lighting, pegboard colors, camera zoom, and instrument texture.
+    \item \textbf{Online Visual Reward Hacking}: Encoders that exhibit strong offline rank correlation ($\rho > 0.88$ real, $\rho > 0.62$ zero-shot sim) can still fail completely ($0/12$) during online RL when sharp instrument shafts trigger high visual progress without ever grasping the object.
+    \item \textbf{Surgical Safety Beyond Task Completion}: Because expert surgeon videos rarely contain collisions or excessive forces, visual progress alone does not enforce surgical gentleness, smoothness, or force margins.
+\end{enumerate}
+
+In this paper, we address all three challenges systematically under a strict virgin-test protocol with zero test-set tuning, identical physics resets (\texttt{max\_abs\_error = 0.0}), and full SHA256 artifact provenance. Our main contributions are:
+\begin{itemize}
+    \item \textbf{Zero-Shot Real-to-Sim Visual XIRL/TCC}: We show that combining initial-frame feature differencing (\texttt{delta\_init}), episode-consistent photometric augmentation (\texttt{aug6}), compact \texttt{PCA(16)} projection, and 5-seed ensembling over just \textbf{8 real dVRK videos} transfers zero-shot to Isaac Sim ($\rho = +0.710$) with zero simulator frames in TCC training.
+    \item \textbf{Mechanistic Diagnosis \& Monotonic Anti-Collapse Visual RL}: We diagnose both high-resolution ($224\times 224$) empty-arm visual reward hacking and SIL2 filtering loss on off-pair placements, introducing monotonic visual progress ($\tilde{\phi}_t$) and calibrated entropy targets that lift virgin-test performance from $6/12$ to \textbf{31/36 (86.1\%)} across three virgin splits (98701, 98702, unseen 98751), outperforming privileged 3D simulator-state TCC ($23/36$) while cutting execution time by 45\% relative to BC.
+    \item \textbf{Stage-3 Expert-Style \& Safety Lagrangian Fine-Tuning}: We formulate a zero-initialized continuous modulation head (speed scaling, command low-pass smoothing, grip-force modulation) trained via Primal-Dual Lagrangian SAC against calibration-free kinematic surgical style metrics (SPARC~\cite{balasubramanian2015sparc}, LDLJ~\cite{hogan2009sensitivity}, interaction slowdown ratio) extracted from real dVRK kinematics and explicit simulator force constraints.
+\end{itemize}
+
+\section{Related Work}
+\textbf{Visual Progress & Cross-Embodiment IRL.} TCC~\cite{dwibedi2019tcc} aligns video sequences via differentiable soft nearest-neighbor cycle consistency, and XIRL~\cite{zakka2022xirl} converts the learned embedding into a dense RL reward. Unlike prior work that trains TCC across multi-embodiment simulation benchmarks, we train exclusively on real clinical-platform dVRK RGB recordings and audit zero-shot online RL transfer into physics simulation, explicitly exposing offline-vs-online reward hacking.
+
+\textbf{Robotic Surgical RL & Safety Metrics.} Open-source dVRK simulation frameworks such as SurRoL~\cite{xu2021surrol} and Orbit/Isaac Lab~\cite{mittalp2023orbit} enable bimanual peg transfer research, typically relying on hand-crafted 3D state rewards. In surgical skill assessment (OSATS/GEARS~\cite{goh2012gears}), movement smoothness (SPARC~\cite{balasubramanian2015sparc}, log dimensionless jerk~\cite{hogan2009sensitivity}), path economy, and force restraint are established quantitative markers of expertise. Constrained RL via Primal-Dual Lagrangian updates~\cite{ray2019safetygym} allows enforcing explicit physical safety limits without destabilizing initial task exploration.
+
+\section{Methodology}
+\label{sec:method}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/fig1_pipeline_architecture.pdf}
+    \caption{Overview of the proposed three-stage Real-to-Sim pipeline: (1--2) Visual XIRL/TCC trained strictly on 8 real dVRK surgeon RGB trajectories; (3) Independent Discrete-SAC + SIL skill policy trained online in Isaac Sim via live RTX frontal camera queries with monotonic visual progress; (4) Stage-3 zero-init continuous Expert-Style \& Safety Lagrangian fine-tuning calibrated to real dVRK kinematic style profiles.}
+    \label{fig:pipeline}
+\end{figure*}
+
+\subsection{Real dVRK Dataset and Read-Only Provenance}
+Real demonstrations were recorded on a physical dVRK platform performing bimanual peg transfer (\texttt{fisso\_5\_8}, pair $5\rightarrow 8$ corresponding to \texttt{L5$\rightarrow$R2}, plus 21 native $1920\times 1080$ multi-pair rosbags archived on NAS). Using strict episode-level splits grounded in operator quality annotations, only \textbf{8 clean real episodes} (\texttt{episodio\_01, 02, 05, 09, 10, 12, 13, 14}) are used to train the Visual TCC encoder, holding out 4 clean episodes (\texttt{15, 16, 17, 19}) and 5 recovery episodes for Real$\rightarrow$Real validation. Zero Isaac Sim frames are ever used during Visual TCC training.
+
+\subsection{Domain-Robust Visual XIRL/TCC Encoder}
+Given an RGB sequence $\{I_t\}_{t=0}^{T}$, we apply a fixed board-centered crop on Isaac renders (\texttt{ISAAC\_BOARD\_CROP = (0.18, 0.88, 0.12, 0.82)}) and resolution matching ($96\times 96 \rightarrow 224\times 224$) before extracting L2-normalized features $f(I_t) \in \mathbb{R}^{512}$ from a frozen ImageNet-pretrained ResNet18~\cite{he2016resnet}. To cancel static domain biases (background, peg color, constant lighting) without simulator training frames, we compute initial-frame differences:
+\begin{equation}
+    \Delta f_t = f(I_t) - f(I_0).
+\end{equation}
+During TCC training, each real trajectory is augmented with 6 episode-consistent photometric copies (\texttt{aug6}: 40\% random grayscale, channel gains, saturation, contrast, brightness) and projected through a compact \texttt{PCA(16)} bottleneck prior to a 2-layer MLP head ($16 \rightarrow 256 \rightarrow 128 \rightarrow 32$, L2-normalized) optimized with TCC loss ($\tau = 0.1$, 1200 updates). Averaging 5 independent seeds (\texttt{98901..98905}) yields a low-variance progress estimate $\phi(I_t) \in [0,1]$.
+
+\subsection{Asynchronous Skill RL with Monotonic Visual Progress}
+We formulate dual-arm peg transfer as a semi-MDP over 7 stateless object-centric motor primitives (\texttt{GRASP\_0}, \texttt{LIFT\_0}, \texttt{CARRY\_TO\_HANDOVER\_0}, \texttt{GRASP\_1}, \texttt{RELEASE\_0\_AND\_RETREAT}, \texttt{PLACE\_ON\_TARGET}, \texttt{RELEASE\_1}) fitted purely from $K=3$ demonstrations per goal (9 total trajectories, zero BC network weights) and a 21D post-invariant observation vector ($20$ relative object/contact/jaw/alignment features plus scalar progress $\tilde{\phi}_t$). The high-level actor is trained from scratch via Discrete SAC~\cite{christodoulou2019sacdiscrete} + filtered Self-Imitation Learning (SIL)~\cite{oh2018sil} over online rollouts only (\texttt{SIL2}).
+
+Because visual embeddings trained on a single real pair ($5\rightarrow 8$) exhibit mild non-monotonic dips during placement onto distant target posts (\texttt{L6$\rightarrow$R1}, \texttt{L4$\rightarrow$R3}), raw potential shaping $10(\gamma \phi_{t+1} - \phi_t)$ both penalizes off-pair placement and causes SIL's progress filter ($\Delta \phi \ge -0.02$) to discard successful placement transitions. We resolve this without altering the locked \texttt{SIL2} core via a causal high-water-mark filter:
+\begin{equation}
+    \tilde{\phi}_t = \max\bigl(\tilde{\phi}_{t-1},\; \phi(I_t)\bigr), \qquad \tilde{\phi}_0 = \phi(I_0),
+\end{equation}
+which preserves bounded telescoping shaping ($\le 10$), yields zero reward for oscillatory hacking, and retains all off-pair SIL transitions. Setting \texttt{target\_entropy\_ratio = 0.28} and \texttt{learning\_starts = 240} prevents premature entropy collapse ($\alpha \rightarrow 0.02$) prior to initial handover discovery.
+
+\subsection{Stage-3 Expert-Style and Safety Lagrangian Fine-Tuning}
+To improve smoothness and force safety beyond task completion—and provide a plug-and-play interface for future expert surgeon recordings—we extract a calibration-free kinematic surgical style profile from real 100~Hz dVRK joint trajectories (SPARC~\cite{balasubramanian2015sparc}, log dimensionless jerk~\cite{hogan2009sensitivity}, and jaw-closing interaction slowdown ratio). Starting from the archived Stage-2 Visual XIRL/TCC checkpoint, we attach a zero-initialized 3D continuous modulation policy $\pi_{\text{mod}}(a_{\text{mod}} \mid s_{21}, k)$ outputting $(\text{speed\_scale} \in [0.50, 1.05],\; \text{smooth\_alpha} \in [0.20, 1.00],\; \text{force\_scale} \in [0.68, 1.05])$. Because $a_{\text{mod}} = 0$ maps identically to $(1.0, 1.0, 1.0)$, Stage-3 begins at the exact Stage-2 performance and optimizes a Primal-Dual Lagrangian objective:
+\begin{equation}
+    r_{\text{FT}} = r_{\text{XIRL}} + w_{\text{style}}\, r_{\text{style}} - \lambda_F\, c_{\text{force}} - \lambda_R\, c_{\text{rough}},
+\end{equation}
+where $c_{\text{force}} = \max(F_{\text{peak}} - F_{\text{safe}}, 0) + 2\overline{\max(F_t - F_{\text{safe}}, 0)}$ ($F_{\text{safe}} = 0.38$~N) and dual multipliers $\lambda_F, \lambda_R$ update online to enforce physical safety budgets.
+
+\section{Experimental Setup and Protocol}
+All RL training and evaluation run in Isaac Sim 5.1 / Isaac Lab 0.48 on a single NVIDIA RTX 6000 Ada GPU. Every candidate policy is evaluated in a fresh simulator process against identical BC baseline resets verified to \texttt{max\_abs\_error = 0.0} across 110D initial states with reset jitter $\pm 0.25$~mm XY and $\pm 1^\circ$ yaw. Four disjoint splits are strictly separated:
+\begin{itemize}
+    \item \textbf{Dev split 98507} ($n=12$): Used exclusively for design validation and hyperparameter locking.
+    \item \textbf{Virgin test 98701} ($n=12$, pairs \texttt{L5$\rightarrow$R2}, \texttt{L6$\rightarrow$R1}, \texttt{L4$\rightarrow$R3}): Locked evaluation without tuning.
+    \item \textbf{Cross-seed virgin test 98702} ($n=12$): Zero-update evaluation of archived checkpoints on unseen resets.
+    \item \textbf{Zero-shot unseen cross-pairs 98751} ($n=12$, pairs \texttt{L5$\rightarrow$R1}, \texttt{L6$\rightarrow$R2}, \texttt{L4$\rightarrow$R2}): Never seen during skill fitting or RL.
+\end{itemize}
+Frontal MP4 videos are recorded on virgin seed \texttt{98703} strictly from archived checkpoints with full SHA256 linkage.
+
+\section{Results}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig2_offline_domain_gap.pdf}
+    \caption{(a) Offline Real$\rightarrow$Real vs.\ zero-shot Real$\rightarrow$Isaac Spearman correlation across encoder architectures (zero Isaac frames in TCC). Without \texttt{PCA(16)}, ResNet18 overfits severely to real-domain cues ($+0.911$ real vs.\ $-0.674$ Isaac). (b) Zero-shot Isaac progress curves showing how \texttt{--monotonic-phi} eliminates off-pair placement dips on \texttt{L4$\rightarrow$R3}.}
+    \label{fig:offline}
+\end{figure*}
+
+\subsection{Offline Domain-Gap Audit and HD224 Reward Hacking}
+As shown in Fig.~\ref{fig:offline}(a), removing the \texttt{PCA(16)} bottleneck causes severe real-domain overfitting ($\rho_{\text{real}} = +0.911$, $\rho_{\text{isaac}} = -0.674$). Combining \texttt{ResNet18 + delta\_init + aug6 + PCA(16)} across 5 seeds achieves $\rho_{\text{real}} = +0.831$ and zero-shot $\rho_{\text{isaac}} = +0.710$ ($+0.053$ end margin over negative controls).
+
+Extracting 21 native $1920\times 1080 \rightarrow 224\times 224$ rosbags from NAS revealed two critical negative findings: (i) pooling multi-session bags with mismatched endoscope zoom and $2\times$ brightness shifts (\texttt{esperto\_20261029} vs.\ \texttt{fisso\_5\_8}) collapses zero-shot transfer to $+0.035$; (ii) although single-session \texttt{hd224\_fixed8} achieves strong offline separation ($\rho_{\text{real}} = +0.888$, $\rho_{\text{isaac}} = +0.622$, negative controls $-0.292/-0.373$), during \emph{online} RL it scores \textbf{0/12} because crisp dark PSM2 shafts entering the top of the $224\times 224$ frame yield $\phi = 0.631$ with zero peg contact (\texttt{GRASP\_0 = 0}, empty-arm visual reward hacking). Downsampling to $96\times 96$ suppresses high-frequency shaft texture and restores object-motion salience.
+
+\subsection{Multi-Split Benchmark and Zero-Shot Generalization}
+Table~\ref{tab:main_results} and Fig.~\ref{fig:multisplit} summarize performance across all 48 episodes spanning dev and virgin splits. With \texttt{--monotonic-phi} and anti-collapse entropy control locked on dev \texttt{98507} ($9/12$, 0 failures), our Real-dVRK Visual XIRL/TCC policy achieves \textbf{11/12 (91.7\%)} on virgin test \texttt{98701} (\texttt{L5$\rightarrow$R2: 4/4}, \texttt{L6$\rightarrow$R1: 3/4}, \texttt{L4$\rightarrow$R3: 4/4}) and \textbf{11/12 (91.7\%)} cross-seed on \texttt{98702} with \textbf{zero physical failures}, 45\% faster execution than BC ($35.9$~s vs.\ $65.3$~s), $14\times$ lower median hole error ($0.00135$~mm vs.\ $0.0189$~mm), and lower peak finger force ($0.457$~N vs.\ $0.591$~N). On completely unseen cross-pairs (\texttt{98751}), where the 3-specialist BC baseline fails completely ($0/12$), our real-video policy generalizes zero-shot to \textbf{9/12 (75.0\%)} ($3/4$ on every unseen pair), outperforming the privileged 3D simulator-state TCC baseline ($8/12$, 4 failures) across every split (aggregate virgin total: \textbf{31/36} with 1 failure vs.\ \textbf{23/36} with 11 failures).
+
+\begin{table*}[t]
+\centering
+\caption{Multi-Split Benchmark on Identical Verified Resets (\texttt{max\_abs\_error = 0.0}, $n=12$ per split).}
+\label{tab:main_results}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Split (12 episodes each)} & \textbf{BC Spec.} & \textbf{Sparse RL} & \textbf{Sim-TCC 3D (SIL2)} & \textbf{Real Vis.\ XIRL (ours)} & \textbf{Pairs (ours)} & \textbf{Fail/TO} & \textbf{Med.\ Dur.\ / $F_{\max}$} \\
+\midrule
+Dev \texttt{98507} (validation) & 12/12 (0F) & 8/12 (0F) & 8/12 (3F) & \textbf{9/12} & 3/4, 3/4, 3/4 & 0 / 3 & 45.4~s / 0.569~N \\
+Virgin Test \texttt{98701} (locked) & 12/12 (0F) & 8/12 (0F) & 10/12 (2F) & \textbf{11/12} & 4/4, 3/4, 4/4 & 0 / 1 & 35.9~s / 0.457~N \\
+Cross-Seed \texttt{98702} (0 RL) & 12/12 (0F) & --- & 5/12 (5F) & \textbf{11/12} & 4/4, 3/4, 4/4 & 0 / 1 & 35.8~s / 0.564~N \\
+Unseen Cross-Pairs \texttt{98751} (0 RL) & 0/12 (0F) & 0/12 (0F) & 8/12 (4F) & \textbf{9/12} & 3/4, 3/4, 3/4 & 1 / 2 & 53.0~s / 1.005~N \\
+\midrule
+\textbf{Aggregate Virgin (36 ep.)} & 24/36 (0F) & --- & 23/36 (11F) & \textbf{31/36 (86.1\%)} & --- & \textbf{1 / 4} & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig3_multisplit_benchmark.pdf}
+    \caption{(a) Per-split success rates across Dev 98507, Virgin 98701, Cross-Seed 98702, and Zero-Shot Unseen Cross-Pairs 98751. (b) Aggregate virgin-test successes vs.\ physical failures across all 36 virgin episodes.}
+    \label{fig:multisplit}
+\end{figure*}
+
+\subsection{Ablation Study}
+Fig.~\ref{fig:ablations} summarizes controlled ablations on virgin test \texttt{98701} (seed \texttt{98831}). Pure visual TCC without terminal bonuses (\texttt{real\_visual\_tcc\_pure}) collapses to $0/12$ by hovering mid-board, mirroring \texttt{unified\_tcc\_pure} ($0/12$). Offline supervised skill selection without RL (\texttt{bc\_only}) fails completely ($0/12$). Sparse reward alone reaches $8/12$ but never solves \texttt{L4$\rightarrow$R3} ($0/4$, zero \texttt{CARRY\_TO\_HANDOVER\_0}). Adding real-surgeon visual TCC at 240k increases training successes $10$--$12\times$ ($10/34$ and $12/36$ vs.\ $1/31$ sparse) and reaches $6$--$7/12$; adding \texttt{--monotonic-phi} and \texttt{target\_entropy\_ratio = 0.28} unlocks all 3 pairs to \textbf{11/12} (\texttt{L4$\rightarrow$R3: 4/4}).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/fig4_ablations_98701.pdf}
+    \caption{Controlled ablations on virgin test 98701 (seed 98831, identical resets). Only Real Visual XIRL/TCC + monotonic progress solves 4/4 on the hardest pair \texttt{L4$\rightarrow$R3} with zero physical failures.}
+    \label{fig:ablations}
+\end{figure}
+
+\subsection{Stage-3 Expert-Style and Safety Fine-Tuning}
+\emph{[Stage-3 quantitative results and Fig.~\ref{fig:radar} are automatically populated from our ongoing 120k Primal-Dual Lagrangian fine-tuning evaluation and will be re-executed once new expert surgeon rosbags are provided.]}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig5_safety_radar_and_trajectories.pdf}
+    \caption{(a) Six-axis surgical performance and safety radar chart comparing Sparse RL, BC, Real Visual XIRL/TCC, and Stage-3 Expert-Safe Fine-Tuning. (b) Top-down dual-PSM TCP trajectory overlay on \texttt{L4$\rightarrow$R3}.}
+    \label{fig:radar}
+\end{figure*}
+
+\section{Limitations and Safety Disclaimer}
+We report four explicit limitations for scientific transparency:
+\begin{enumerate}
+    \item \textbf{Privileged Skill Observations \& Simulated Assists}: While the TCC progress reward comes purely from live RGB images scored by a real-surgeon encoder, the 7 underlying motor primitives and 21D state vector read simulator object/peg poses and retain the baseline's temporary grasp spring, placement centering guide, and three safety guards.
+    \item \textbf{RL Seed Sensitivity}: As documented in our \texttt{SIL2} study, from-scratch RL remains sensitive to initial exploration seeds; multi-seed replication of Stage-2 (\texttt{mono}) and Stage-3 across $\ge 5$ RL seeds is planned alongside the upcoming expert surgeon recordings.
+    \item \textbf{Single-Session Real Camera Consistency}: Visual TCC requires consistent endoscope zoom and lighting per training session; cross-session camera normalization remains open work.
+    \item \textbf{Simulation-Only Validation}: No learned policy has been executed on the physical dVRK robot; simulated finger-force sensors do not certify real-world clinical safety.
+\end{enumerate}
+
+\section{Conclusion}
+We demonstrated that a dense visual reward learned strictly from \textbf{8 real dVRK surgeon videos}—with zero simulator frames in TCC training—can train an independent dual-arm surgical manipulation policy in Isaac Sim that achieves \textbf{31/36 (86.1\%)} across three virgin test splits (including \textbf{9/12} zero-shot on unseen peg pairs where BC fails at 0/12) with only one physical failure, surpassing even a privileged 3D simulator-state TCC baseline. By coupling real-video XIRL/TCC with a modular Stage-3 Expert-Style and Safety Lagrangian fine-tuning layer, this pipeline establishes a reproducible foundation for learning new autonomous surgical tasks directly from expert surgeon recordings.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
