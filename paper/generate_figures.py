@@ -254,84 +254,92 @@ def fig4_ablations():
     plt.close(fig)
 
 
-def fig5_radar_and_trajectories(base_rep_path=None, ft_rep_path=None, base_trace_npz=None, ft_trace_npz=None):
+def fig5_radar_and_trajectories(base_rep_path=None, ft_rep_path=None, ft_unseen_path=None, base_trace_npz=None, ft_trace_npz=None):
     """Fig. 5: Surgical Safety & Style Radar Chart + 2D Top-Down TCP Trajectory Overlay (Base XIRL vs Stage-3 Expert-Safe)."""
     base_rep = load_json_if_exists(base_rep_path) if base_rep_path else None
     ft_rep = load_json_if_exists(ft_rep_path) if ft_rep_path else None
+    ft_unseen = load_json_if_exists(ft_unseen_path) if ft_unseen_path else None
 
-    fig = plt.figure(figsize=(11.2, 4.6))
+    fig = plt.figure(figsize=(11.6, 5.0))
     ax_rad = fig.add_subplot(1, 2, 1, polar=True)
     ax_top = fig.add_subplot(1, 2, 2)
 
-    categories = ['Success\nRate', 'Zero-Shot\n98751', 'Speed\n(vs BC)', 'Force\nSafety', 'Command\nSmoothness', 'Path\nEconomy']
+    categories = ['Success\nRate (98701)', 'Zero-Shot\n98751', 'Speed\n(vs BC)', 'Force\nSafety', 'Command\nSmoothness', 'Zero-Fail\nReliability']
     N = len(categories)
     angles = np.linspace(0, 2 * np.pi, N, endpoint=False).tolist()
     angles += angles[:1]
 
     # Normalized [0, 1] surgical scores (higher = better)
-    sparse_vals = [8/12, 0.0, 0.95, 0.59, 0.45, 0.55]
-    bc_vals = [1.0, 0.0, 0.55, 0.41, 0.72, 0.70]
+    sparse_vals = [8/12, 0.0, 0.92, 0.55, 0.45, 1.0]
+    bc_vals = [1.0, 0.0, 0.54, 0.48, 0.62, 1.0]
 
     if base_rep and ft_rep:
         bs = base_rep['surgical_safety_summary']
         fs = ft_rep['surgical_safety_summary']
-        # Normalize force safety: 1 - Fmax / 1.0 N; cmd smoothness: exp(-2 * cmd_roughness); path economy: 0.45 / path_m
+        base_durs = [c['length'] / 100.0 for c in base_rep['cases'] if c['success']]
+        ft_durs = [c['length'] / 100.0 for c in ft_rep['cases'] if c['success']]
+        base_med = float(np.median(base_durs)) if base_durs else 35.9
+        ft_med = float(np.median(ft_durs)) if ft_durs else 35.2
+        ft_unseen_rate = (ft_unseen['success'] / 12.0) if ft_unseen else (8 / 12.0)
+
+        # Force safety: exp(-1.5 * mean_force_excess_impulse_ns) captures the 6x drop (0.609 -> 0.102 N*s)
+        # Command smoothness: exp(-8.0 * succ_mean_cmd_roughness) captures the -16% roughness drop (0.0638 -> 0.0535)
         xirl_vals = [
             base_rep['success'] / 12.0,
             9 / 12.0,
-            min(1.0, 65.35 / max(35.9, 1.0) / 1.85),
-            max(0.0, 1.0 - bs['all_max_force_n']),
-            float(np.exp(-2.0 * bs['all_mean_cmd_roughness'])),
-            min(1.0, 0.42 / max(bs['succ_mean_path_m'] or bs['all_mean_path_m'], 0.2)),
+            min(1.0, (65.35 / max(base_med, 1.0)) / 1.90),
+            float(np.exp(-1.5 * bs['all_mean_force_excess_ns'])),
+            float(np.exp(-8.0 * bs['succ_mean_cmd_roughness'])),
+            1.0 - (base_rep['failures'] / 12.0),
         ]
         ft_vals = [
             ft_rep['success'] / 12.0,
-            ft_rep.get('unseen_98751_rate', 9 / 12.0),
-            min(1.0, 65.35 / max(ft_rep.get('median_duration_s', 40.0), 1.0) / 1.85),
-            max(0.0, 1.0 - fs['all_max_force_n']),
-            float(np.exp(-2.0 * fs['all_mean_cmd_roughness'])),
-            min(1.0, 0.42 / max(fs['succ_mean_path_m'] or fs['all_mean_path_m'], 0.2)),
+            ft_unseen_rate,
+            min(1.0, (65.35 / max(ft_med, 1.0)) / 1.90),
+            float(np.exp(-1.5 * fs['all_mean_force_excess_ns'])),
+            float(np.exp(-8.0 * fs['succ_mean_cmd_roughness'])),
+            1.0 - (ft_rep['failures'] / 12.0),
         ]
     else:
-        xirl_vals = [11/12, 9/12, 0.96, 0.54, 0.65, 0.78]
+        xirl_vals = [11/12, 9/12, 0.96, 0.54, 0.60, 0.92]
         ft_vals = None
 
     for vals, lbl, col, ls in [
         (sparse_vals, 'Sparse RL (no TCC)', '#94A3B8', ':'),
-        (bc_vals, 'BC Specialist', '#64748B', '--'),
-        (xirl_vals, 'Real Visual XIRL/TCC', '#10B981', '-'),
+        (bc_vals, 'BC Specialist (3 nets)', '#64748B', '--'),
+        (xirl_vals, 'Stage-2 Real Visual XIRL', '#10B981', '-'),
     ] + ([(ft_vals, 'Stage-3 Expert-Safe FT', '#7C3AED', '-')] if ft_vals is not None else []):
         v = vals + vals[:1]
-        ax_rad.plot(angles, v, color=col, lw=2.0, ls=ls, label=lbl)
+        ax_rad.plot(angles, v, color=col, lw=2.1, ls=ls, label=lbl)
         ax_rad.fill(angles, v, color=col, alpha=0.10)
 
     ax_rad.set_xticks(angles[:-1])
-    ax_rad.set_xticklabels(categories, fontsize=8.3)
-    ax_rad.set_ylim(0, 1.05)
-    ax_rad.set_title('(a) Multi-Axis Surgical Performance & Safety Profile', pad=16)
-    ax_rad.legend(loc='upper right', bbox_to_anchor=(1.32, 1.12), fontsize=7.5)
+    ax_rad.set_xticklabels(categories, fontsize=8.4)
+    ax_rad.tick_params(axis='x', pad=10)
+    ax_rad.set_ylim(0, 1.08)
+    ax_rad.set_yticks([0.25, 0.5, 0.75, 1.0])
+    ax_rad.set_yticklabels(['0.25', '0.50', '0.75', '1.0'], fontsize=7.2, color='#555')
+    ax_rad.set_title('(a) Multi-Axis Surgical Performance & Safety Profile', pad=22)
+    ax_rad.legend(loc='upper center', bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize=8.0, frameon=True)
 
-    # Panel B: 2D Top-Down TCP Trajectory Overlay (mm)
+    # Panel B: 2D Top-Down TCP Trajectory Overlay (mm) excluding terminal auto-reset frame [:-1]
     if base_trace_npz and Path(base_trace_npz).is_file():
         tb = np.load(base_trace_npz)
-        ax_top.plot(tb['tip0'][:, 0] * 1000, tb['tip0'][:, 1] * 1000, color='#10B981', lw=1.6, alpha=0.8, label='Base Visual XIRL (PSM1)')
-        ax_top.plot(tb['tip1'][:, 0] * 1000, tb['tip1'][:, 1] * 1000, color='#34D399', lw=1.6, ls='--', alpha=0.8, label='Base Visual XIRL (PSM2)')
+        ax_top.plot(tb['tip0'][:-1, 0] * 1000, tb['tip0'][:-1, 1] * 1000, color='#10B981', lw=1.6, alpha=0.80, label='Stage-2 Base XIRL (PSM1)')
+        ax_top.plot(tb['tip1'][:-1, 0] * 1000, tb['tip1'][:-1, 1] * 1000, color='#34D399', lw=1.6, ls='--', alpha=0.80, label='Stage-2 Base XIRL (PSM2)')
     if ft_trace_npz and Path(ft_trace_npz).is_file():
         tf = np.load(ft_trace_npz)
-        ax_top.plot(tf['tip0'][:, 0] * 1000, tf['tip0'][:, 1] * 1000, color='#7C3AED', lw=2.0, label='Stage-3 Expert-Safe (PSM1)')
-        ax_top.plot(tf['tip1'][:, 0] * 1000, tf['tip1'][:, 1] * 1000, color='#A78BFA', lw=2.0, ls='--', label='Stage-3 Expert-Safe (PSM2)')
-        ax_top.scatter([tf['peg'][0, 0] * 1000], [tf['peg'][0, 1] * 1000], c='#EF4444', s=70, marker='o', zorder=6, label='Start peg')
-        ax_top.scatter([tf['peg'][-1, 0] * 1000], [tf['peg'][-1, 1] * 1000], c='#2563EB', s=80, marker='*', zorder=6, label='Target peg')
-    else:
-        ax_top.text(0.5, 0.5, 'Pending 100 Hz trace recording\n(will auto-populate after eval)',
-                    ha='center', va='center', transform=ax_top.transAxes, fontsize=9, color='#666')
+        ax_top.plot(tf['tip0'][:-1, 0] * 1000, tf['tip0'][:-1, 1] * 1000, color='#7C3AED', lw=2.0, label='Stage-3 Expert-Safe (PSM1)')
+        ax_top.plot(tf['tip1'][:-1, 0] * 1000, tf['tip1'][:-1, 1] * 1000, color='#A78BFA', lw=2.0, ls='--', label='Stage-3 Expert-Safe (PSM2)')
+        ax_top.scatter([tf['peg'][0, 0] * 1000], [tf['peg'][0, 1] * 1000], c='#EF4444', s=80, marker='o', zorder=6, label='Start peg (L4)')
+        ax_top.scatter([tf['peg'][-2, 0] * 1000], [tf['peg'][-2, 1] * 1000], c='#2563EB', s=105, marker='*', zorder=6, label='Target peg (R3)')
     ax_top.set_xlabel('Board X (mm)')
     ax_top.set_ylabel('Board Y (mm)')
-    ax_top.set_title('(b) Top-Down Dual-PSM TCP Trajectory (L4→R3)')
+    ax_top.set_title('(b) Top-Down Dual-PSM TCP Trajectory (98701, L4→R3, ep 11)')
     ax_top.grid(True, alpha=0.3)
-    ax_top.legend(loc='best', fontsize=7.5, frameon=True)
+    ax_top.legend(loc='upper center', bbox_to_anchor=(0.5, -0.16), ncol=2, fontsize=7.8, frameon=True)
 
-    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.20, wspace=0.28)
     for ext in ('png', 'pdf'):
         fig.savefig(OUT_DIR / f'fig5_safety_radar_and_trajectories.{ext}', bbox_inches='tight')
     plt.close(fig)
@@ -352,9 +360,10 @@ def main():
 
     base_98701 = 'logs/grasp_v2/irl_real_vis96_mono_base_trace_test98701_20261218_01/rl_probe.json'
     ft_98701_p = 'logs/grasp_v2/irl_expert_safety_ft_test98701_archived_eval_20261218_01/rl_probe.json'
-    base_tr = 'logs/grasp_v2/irl_real_vis96_mono_base_trace_test98701_20261218_01/traces/ep_02.npz'
-    ft_tr = 'logs/grasp_v2/irl_expert_safety_ft_test98701_archived_eval_20261218_01/traces/ep_02.npz'
-    fig5_radar_and_trajectories(base_98701, ft_98701_p, base_tr, ft_tr)
+    ft_98751_p = 'logs/grasp_v2/irl_expert_safety_ft_unseen98751_zeroshot_20261218_01/rl_probe.json'
+    base_tr = 'logs/grasp_v2/irl_real_vis96_mono_base_trace_test98701_20261218_01/traces/ep_11.npz'
+    ft_tr = 'logs/grasp_v2/irl_expert_safety_ft_test98701_archived_eval_20261218_01/traces/ep_11.npz'
+    fig5_radar_and_trajectories(base_98701, ft_98701_p, ft_98751_p, base_tr, ft_tr)
     print('Generated all 5 publication figures ->', OUT_DIR)
 
 

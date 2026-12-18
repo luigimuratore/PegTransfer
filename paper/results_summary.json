@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-18",
+  "protocol": {
+    "simulator": "Isaac Sim 5.1 / Isaac Lab 0.48",
+    "gpu": "NVIDIA RTX 6000 Ada (49 GiB)",
+    "identical_reset_max_abs_error": 0.0,
+    "real_tcc_training_episodes": 8,
+    "real_tcc_isaac_frames_used": 0,
+    "bc_or_teacher_at_inference": false
+  },
+  "offline_domain_gap_audit": {
+    "resnet18_sp2x2_no_pca": {"real_spearman": 0.911, "isaac_zero_shot_spearman": -0.674},
+    "dinov2_sp2x2_delta_gray": {"real_spearman": 0.635, "isaac_zero_shot_spearman": 0.622},
+    "nas_hd224_multipair14": {"real_spearman": 0.739, "isaac_zero_shot_spearman": 0.035},
+    "nas_hd224_fixed8_ens5": {"real_spearman": 0.888, "isaac_zero_shot_spearman": 0.622, "online_rl_98507": "0/12 (empty-arm shaft hack, phi=0.631, GRASP_0=0)"},
+    "real96_fixed8_ens5": {"real_spearman": 0.831, "isaac_zero_shot_spearman": 0.710, "end_margin_vs_neg": 0.053}
+  },
+  "real_dvrk_expert_style_profile": {
+    "source": "logs/dvrk_fisso_extract_20261104_02/episodio_{01,02,05,09,10,12,13,14}.npz",
+    "episodes": 8,
+    "median_duration_s": 25.2,
+    "median_sparc": -215.2,
+    "median_ldlj": -21.7,
+    "median_interaction_slowdown_ratio": 0.73
+  },
+  "multi_split_benchmark": {
+    "dev_98507": {
+      "bc_specialist": {"success": 12, "total": 12, "failures": 0, "timeouts": 0, "median_duration_s": 65.20, "peak_force_n": 0.586},
+      "sparse_rl": {"success": 8, "total": 12, "failures": 0, "timeouts": 4},
+      "sim_tcc_3d_sil2": {"success": 8, "total": 12, "failures": 3, "timeouts": 1},
+      "stage2_real_visual_xirl_mono": {"success": 9, "total": 12, "failures": 0, "timeouts": 3, "median_duration_s": 45.42, "peak_force_n": 0.569},
+      "stage3_expert_safe_ft": {"success": 12, "total": 12, "failures": 0, "timeouts": 0, "median_duration_s": 35.75, "median_hole_error_mm": 0.00152, "peak_force_n": 0.412, "force_excess_impulse_ns": 0.00055, "sparc": -218.26, "cmd_roughness": 0.05365}
+    },
+    "virgin_test_98701": {
+      "bc_specialist": {"success": 12, "total": 12, "failures": 0, "timeouts": 0, "median_duration_s": 65.35, "median_hole_error_mm": 0.0189, "peak_force_n": 0.591},
+      "sparse_rl": {"success": 8, "total": 12, "failures": 0, "timeouts": 4},
+      "sim_tcc_3d_sil2": {"success": 10, "total": 12, "failures": 2, "timeouts": 0},
+      "stage2_real_visual_xirl_mono_locked": {"success": 11, "total": 12, "failures": 0, "timeouts": 1, "median_duration_s": 35.90, "median_hole_error_mm": 0.00135, "peak_force_n": 0.457, "pairs": {"L5->R2": "4/4", "L6->R1": "3/4", "L4->R3": "4/4"}},
+      "stage2_base_100hz_trace_eval": {"success": 10, "total": 12, "failures": 1, "timeouts": 1, "median_duration_s": 35.69, "all_max_force_n": 1.129, "all_mean_force_excess_ns": 0.6089, "succ_mean_cmd_roughness": 0.06377, "all_mean_near_speed_m_s": 0.00440, "succ_mean_sparc": -209.40},
+      "stage3_expert_safe_ft": {"success": 9, "total": 12, "failures": 0, "timeouts": 3, "median_duration_s": 35.16, "median_hole_error_mm": 0.00081, "all_max_force_n": 0.859, "succ_max_force_n": 0.431, "all_mean_force_excess_ns": 0.1021, "succ_mean_cmd_roughness": 0.05352, "all_mean_near_speed_m_s": 0.00403, "succ_mean_sparc": -208.43}
+    },
+    "cross_seed_virgin_98702": {
+      "bc_specialist": {"success": 12, "total": 12, "failures": 0, "timeouts": 0},
+      "sim_tcc_3d_sil2": {"success": 5, "total": 12, "failures": 5, "timeouts": 2},
+      "stage2_real_visual_xirl_mono": {"success": 11, "total": 12, "failures": 0, "timeouts": 1, "median_duration_s": 35.82, "median_hole_error_mm": 0.00092, "peak_force_n": 0.564},
+      "stage3_expert_safe_ft": {"success": 7, "total": 12, "failures": 0, "timeouts": 5, "median_duration_s": 35.45, "median_hole_error_mm": 0.00114, "succ_max_force_n": 0.412, "succ_mean_sparc": -204.71, "succ_mean_cmd_roughness": 0.05503}
+    },
+    "unseen_cross_pairs_98751": {
+      "bc_specialist": {"success": 0, "total": 12, "failures": 0, "timeouts": 12},
+      "sparse_rl": {"success": 0, "total": 12, "failures": 0, "timeouts": 12},
+      "sim_tcc_3d_sil2": {"success": 8, "total": 12, "failures": 4, "timeouts": 0},
+      "stage2_real_visual_xirl_mono": {"success": 9, "total": 12, "failures": 1, "timeouts": 2, "median_duration_s": 53.0, "peak_force_n": 1.005},
+      "stage3_expert_safe_ft": {"success": 8, "total": 12, "failures": 0, "timeouts": 4, "median_duration_s": 35.29, "median_hole_error_mm": 0.00089, "succ_max_force_n": 0.421, "succ_mean_sparc": -215.09}
+    },
+    "aggregate_virgin_36": {
+      "bc_specialist": {"success": 24, "total": 36, "failures": 0},
+      "sim_tcc_3d_sil2": {"success": 23, "total": 36, "failures": 11},
+      "stage2_real_visual_xirl_mono": {"success": 31, "total": 36, "failures": 1, "timeouts": 4},
+      "stage3_expert_safe_ft": {"success": 24, "total": 36, "failures": 0, "timeouts": 12, "all_48_failures": 0}
+    }
+  },
+  "certified_checkpoints_and_videos": {
+    "sim_tcc_3d_sil2": {
+      "checkpoint": "logs/grasp_v2/checkpoints/independent_tcc_skill_rl_20261209_01",
+      "video": "logs/grasp_v2/videos/independent_tcc_skill_rl_20261209_01.mp4"
+    },
+    "stage2_real_visual_xirl_mono": {
+      "checkpoint": "logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_mono_rl_20261217_01",
+      "video": "logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01.mp4"
+    },
+    "stage3_expert_safe_ft": {
+      "checkpoint": "logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_20261218_01",
+      "video_success_98507": "logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4",
+      "video_timeout_98703": "logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01_seed98703_timeout.mp4"
+    },
+    "comparison_splitscreen_hud": {
+      "video": "logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4"
+    }
+  }
+}

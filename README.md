@@ -1082,5 +1082,33 @@ Per scaricare il video dal Dell tramite SSH (dal terminale del Mac):
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01.mp4 ~/Downloads/
 ```
 
+## Stage-3 Fine-Tuning Expert-Style & Safety (`real_dvrk_visual_tcc_expert_safe_20261218_01`), 18 dicembre 2026
+
+Strato modulare plug-and-play sopra la policy Stage-2 (`real_dvrk_visual_tcc_mono_rl_20261217_01` congelata): un modulatore continuo 3D inizializzato a zero (`speed_scale`, `smooth_alpha`, `force_scale`) addestrato con SAC Primal-Dual Lagrangiano (`120k` interazioni su dev `98507`, `bc_policy_in_loop=false`, `teacher_at_inference=false`) contro un profilo di stile chirurgico estratto dalla cinematica reale a 100 Hz del dVRK (`SPARC = -215,2`, `LDLJ = -21,7`, rapporto rallentamento interazione `0,73`) e vincoli espliciti di forza (`F_safe = 0,38 N`). Progettato per essere rilanciato con un solo comando appena saranno disponibili nuove rosbag di chirurghi esperti. Restano attive le assistenze simulate e i tre guard della baseline; non costituisce una validazione sul robot fisico.
+
+- **Risultati multi-episodio verificati (tutti i 48 episodi su 4 split, `max_abs_error=0.0`)**:
+  - **Dev `98507`**: **`12/12` (`100,0%`)**, **`0` fallimenti**, `0` timeout, mediana `35,75 s`, `Fmax = 0,412 N`, `SPARC = -218,3`, `cmdRms = 0,0537`.
+  - **Test vergine `98701`** (confronto diretto a 100 Hz vs Stage-2 Base): **`9/12`**, **`0/12` fallimenti** (vs `1/12` Base `1,129 N`), impulso forza oltre `0,38 N` ridotto di **−83,2%** (`0,609 → 0,102 N·s`), picco forza peggiore **−23,9%** (`1,129 → 0,859 N`), ruvidezza comandi sui successi **−16,1%** (`0,0638 → 0,0535`), velocità vicino al peg **−8,4%** (`4,40 → 4,03 mm/s`), `SPARC = -208,4`.
+  - **Cross-seed `98702`** (`0` RL): **`7/12`**, **`0` fallimenti**, `5` timeout (`Fmax succ = 0,412 N`, `SPARC = -204,7`).
+  - **Zero-shot coppie non viste `98751`** (`0` RL): **`8/12`**, **`0` fallimenti**, `4` timeout (`Fmax succ = 0,421 N`, `SPARC = -215,1`) contro `0/12` BC.
+  - **Totale 48 episodi**: **`0/48` fallimenti fisici (`0,0%`)** — chiaro compromesso di Pareto fra azzeramento dei fallimenti / riduzione forze (−83%) e maggior numero di timeout conservativi su geometrie mai viste (`24/36` vs `31/36` Stage-2).
+- **Checkpoint archiviato e manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_20261218_01/manifest.json) (`policy.pt` SHA256 `63d1ebef7e752e2f640a891ce512e1dac510c57a22d7731ad718d605d919ae65`, profilo stile reale SHA256 `0908d8d7fb8618b769514c0f0e3c8f7b66b9950e0747c11cf73e16e0e6e7c4b8`).
+- **Video frontale verificato di successo completo** (eseguito dal solo checkpoint archiviato, baseline `irl_video_baseline_20261204_01`, coppia `L5->R2`, **successo completo** in `35,38 s` / 884 frame a 25 fps, 1280×720, `Fmax = 0,374 N`, `force_excess = 0,000 N·s`, `SPARC = -201,8`, `cmdRms = 0,0556`, decodifica integrale e 4 frame ispezionati):
+  - Video: [real_dvrk_visual_tcc_expert_safe_20261218_01.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4) (SHA256 `f34383e82264a50aac17b11b4727678b0e6785acf94b8656fe8693596dddfefc`)
+  - Report & Metadati SHA256: [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01_metadata.json)
+  - Video diagnostico timeout conservativo su seed `98703` (`0` fallimenti, `Fmax = 0,565 N`): [seed98703_timeout.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01_seed98703_timeout.mp4) (SHA256 `b72ea06905251e42fb0c3f0b7c3b45967ad31dca156426409faea21c1245edce`), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01_seed98703_timeout_metadata.json)
+- **Video comparativo split-screen a 3 colonne con scie colorate di forza e live HUD (`phi_XIRL`, `Force(N)`, `dU(smooth)`)** (`1920×532`, 25 fps, 36,0 s / 900 frame, H.264 `yuv420p`): mette affiancati **1. Raw HD224 (empty-arm hack)**, **2. Stage-2 Real Visual XIRL/TCC** e **3. Stage-3 Expert-Safe FT** sugli stessi reset:
+  - Video: [comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4](logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4) (SHA256 `66c82d70f4d8888901adb8c1a7c2f2de2b98c368ed46075cbb13b36aef0721dc`)
+  - Metadati SHA256: [comparison_hd224_vs_xirl_vs_expertsafe_20261218_01_metadata.json](logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01_metadata.json)
+- **Bozza Paper IEEE & Figure (300 DPI PNG + PDF vettoriali)**: [paper/main.tex](paper/main.tex), [paper/references.bib](paper/references.bib), [paper/results_summary.json](paper/results_summary.json), [paper/figures/](paper/figures/).
+
+Per scaricare i video Stage-3 e il confronto split-screen con HUD dal Dell tramite SSH (dal terminale del Mac):
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4 ~/Downloads/
+```
+
+
 
 

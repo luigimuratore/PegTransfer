@@ -1,0 +1,36 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4",
+  "video_sha256": "66c82d70f4d8888901adb8c1a7c2f2de2b98c368ed46075cbb13b36aef0721dc",
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "width": 1920,
+  "height": 532,
+  "fps": 25,
+  "frames": 900,
+  "duration_s": 36.0,
+  "decoded_full_video": true,
+  "visual_frames_inspected": ["mid_18s.png", "end_35s.png"],
+  "panels": [
+    {
+      "title": "1. Raw HD224 (Empty-Arm Hack)",
+      "source_video": "logs/grasp_v2/videos/real_dvrk_hd224_visual_tcc_rl_20261217_01.mp4",
+      "source_video_sha256": "33ede444b5311dee777791283add4dea3de1408e3a60e0108f5d079f091e3c94",
+      "checkpoint_policy_sha256": "52a70f73eedd4dc3fca02e7591cef30eaafda49c0a15229c984888aa168ff5bf"
+    },
+    {
+      "title": "2. Stage-2 Real Visual XIRL/TCC",
+      "source_video": "logs/grasp_v2/irl_real_vis96_mono_video_20261204base_20261218_01/runtime/inference_front.mp4",
+      "trace_npz": "logs/grasp_v2/irl_real_vis96_mono_video_20261204base_20261218_01/traces/ep_00.npz",
+      "checkpoint_policy_sha256": "4fe3e6102e9bc83cb0a57f4c34df07ce899057715ac42aee377693c33b1ba5ee",
+      "episode_result": {"pair": "L5->R2", "success": true, "duration_s": 35.21, "peak_force_n": 0.373, "cmd_roughness_rms": 0.0643}
+    },
+    {
+      "title": "3. Stage-3 Expert-Safe FT",
+      "source_video": "logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4",
+      "source_video_sha256": "f34383e82264a50aac17b11b4727678b0e6785acf94b8656fe8693596dddfefc",
+      "trace_npz": "logs/grasp_v2/irl_expert_safety_ft_video_20261204base_20261218_01/traces/ep_00.npz",
+      "checkpoint_policy_sha256": "63d1ebef7e752e2f640a891ce512e1dac510c57a22d7731ad718d605d919ae65",
+      "episode_result": {"pair": "L5->R2", "success": true, "duration_s": 35.38, "peak_force_n": 0.374, "cmd_roughness_rms": 0.0556}
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "complete": true,
+  "method": "Stage-3 Expert-Style & Safety Fine-Tuned Real-dVRK Visual XIRL/TCC",
+  "bc_policy_in_loop": false,
+  "teacher_at_inference": false,
+  "evaluate_base_only": false,
+  "archived_checkpoint": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_20261218_01",
+  "base_checkpoint": null,
+  "expert_profile": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/irl_expert_style_profile_20261218_01.json",
+  "expert_profile_sha256": "0908d8d7fb8618b769514c0f0e3c8f7b66b9950e0747c11cf73e16e0e6e7c4b8",
+  "real_visual_tcc_bundle": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/irl_real_visual_tcc_seedcheck_20261216_01/real_dvrk_visual_tcc_ensemble5.pt",
+  "real_visual_tcc_bundle_sha256": "49f1e936db63e83c19f2936f4fcc14c7876aef38d8080ae19bee7e8944636e4b",
+  "heldout_pair": false,
+  "eval_seed": 98703,
+  "train_seed": 98831,
+  "finetune_interactions": 120300,
+  "training_interactions": 480324,
+  "baseline_dataset_sha256": "43d27c57f9f9d3389d9a6bf09bed9763b4f22840f530cf64dfc016fbccdc7e8e",
+  "baseline_report_sha256": "acc3b460c1432d76c7d9942451a39e548435c59a3aa2da97a516ce79406daf27",
+  "baseline_policy_sha256": "641198416e01d74060ae236b7c2608a48e53fdb67f6fe41333005db02a19ebce",
+  "scene_manifest_sha256": "5289543c52f070f719b202ee67a15693c0f991c69e7d27a5c7305bf21f81ef3a",
+  "reset_records_verified": true,
+  "reward_budget_per_goal": 3,
+  "baseline_initial_max_abs_error": 0.0,
+  "evaluation_initial_max_abs_error": 0.0,
+  "evaluation_rl_decisions": 31,
+  "evaluation_visual_queries": 32,
+  "evaluation_wall_s": 1115.1323168720119,
+  "skill_usage_counts": {
+    "GRASP_0": 1,
+    "LIFT_0": 1,
+    "CARRY_TO_HANDOVER_0": 2,
+    "GRASP_1": 1,
+    "RELEASE_0_AND_RETREAT": 3,
+    "PLACE_ON_TARGET": 0,
+    "RELEASE_1": 23
+  },
+  "surgical_safety_summary": {
+    "all_mean_path_m": 0.6736136391364258,
+    "all_mean_cmd_roughness": 0.03270288744768303,
+    "all_mean_jerk_rms": 99.52061316519303,
+    "all_mean_sparc": -913.9175651358319,
+    "all_mean_ldlj": -28.539085514605603,
+    "all_mean_near_speed": 0.0006575614495204467,
+    "all_max_force_n": 0.5650960803031921,
+    "all_mean_force_excess_ns": 0.11233322765827179,
+    "succ_mean_path_m": null,
+    "succ_mean_cmd_roughness": null,
+    "succ_mean_jerk_rms": null,
+    "succ_mean_sparc": null,
+    "succ_mean_ldlj": null,
+    "succ_mean_near_speed": null,
+    "succ_max_force_n": null,
+    "mean_modulation": {
+      "speed_scale": 1.011029839515686,
+      "smooth_alpha": 0.9925678372383118,
+      "force_scale": 1.0366393327713013
+    }
+  },
+  "baseline_success": 1,
+  "episodes": 1,
+  "success": 0,
+  "failures": 0,
+  "timeouts": 1,
+  "cases": [
+    {
+      "skill": "full",
+      "success": false,
+      "failure": false,
+      "timeout": true,
+      "length": 18000,
+      "return_": -18.79555320739746,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": false,
+      "handover": false,
+      "full_success": false,
+      "hole_error_mm": 45.732643127441406,
+      "peak_force_n": 0.5650960803031921,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 1,
+        "applied_physics_steps": 70184,
+        "acquisitions": 1,
+        "release_baseline_jaw_rad": 0.10839955508708954,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 0,
+        "force_peak_n": 0.40000006556510925,
+        "torque_peak_nm": 0.0040000006556510925,
+        "absolute_work_j": 1.9281834363937378,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 0,
+        "placement_force_peak_n": 0.0,
+        "placement_torque_peak_nm": 0.0,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L5",
+        "target": "R2",
+        "jitter_mm": [
+          0.1398123800754547,
+          0.15490956604480743
+        ],
+        "yaw_deg": -0.5010493993759155,
+        "source_post_center_m": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          0.0001398123858962208,
+          0.00015490956138819456,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          15030,
+          0
+        ],
+        "supported_release": 0,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 180.0,
+        "path_psm1_m": 0.4696750630213495,
+        "path_psm2_m": 0.20393857611507632,
+        "path_total_m": 0.6736136391364258,
+        "sparc_mean": -913.9175651358319,
+        "sparc_psm1": -675.3609706784824,
+        "sparc_psm2": -1152.4741595931814,
+        "ldlj_mean": -28.539085514605603,
+        "jerk_rms_m_s3": 99.52061316519303,
+        "cmd_roughness_rms": 0.03270288744768303,
+        "near_peg_speed_m_s": 0.0006575614495204467,
+        "free_speed_m_s": 0.055525453736852505,
+        "near_slowdown_ratio": 0.011842522757882841,
+        "force_peak_n": 0.5650960803031921,
+        "force_mean_contact_n": 0.2870601624202597,
+        "force_excess_impulse_ns": 0.11233322765827179,
+        "force_over_0p45_s": 0.54
+      }
+    }
+  ],
+  "source_hashes": {
+    "irl_expert_safety_finetune.py": "9d0db00d212180e5b05dacf08dce11cf5f22823339598e1b2e2f3fcafaa93834",
+    "irl_expert_safety_metrics.py": "06922d1d02618d574862347a93a5f60c870410e95db5f555934d027f69a47297",
+    "irl_real_visual_tcc_experiment.py": "f1295e65ef976b69c9870c27832376ac0744dcd2e8fff3af41d24c003c929a50",
+    "irl_real_visual_tcc.py": "45fdbff7759fb3b066c2da89326adc62d1d774aee4aa4da08ba91eff9bbfc2d0",
+    "irl_tcc_skill_library.py": "7732c21ac88fd5267d463cbc62d524516fd4ebfefc84d3c6aeb773552004cff4",
+    "irl_tcc_skill_rl.py": "1e616eb6cdd94c6c9325dab08aba4facc61dfe4a061b64cb85bb8cff15e8364d",
+    "irl_assisted_action_wrapper.py": "8fb14e3affd1f3cbaf35727134cd63313b2b5dcea9e6bd1e7c56a93d2671a647",
+    "irl_reset_verification.py": "658d19b1cfe50490974476cd0943841209100a1729f1bfaa327ab0c226c4d49e"
+  }
+}

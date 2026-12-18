@@ -185,3 +185,28 @@ Tutti i checkpoint conservati sono stati verificati sul seed vergine `98703` (co
 1. **Crop stretto sull'area di lavoro / masking della fascia alta degli steli**: per sfruttare la risoluzione nativa `224×224` delle rosbag NAS senza empty-arm hacking, ritagliare la fascia superiore (dove entrano gli steli metallici dei PSM) o applicare una maschera/crop centrato sugli oggetti del task.
 2. **Coerenza di zoom/camera per sessione**: prima di unire rosbag di giornate diverse (come `esperto_20261029` e `fisso_5_8`), normalizzare lo zoom della ROI sulla board/area chirurgica o fittare il centraggio per-sessione prima della PCA.
 3. **Audit offline + test di reward hacking a vuoto prima di ogni training RL**: aggiungere sempre un controllo negativo sintetico **"bracci in movimento senza toccare l'oggetto"** nell'audit offline per scartare subito encoder vulnerabili al reward hacking prima di spendere 26 minuti di RL.
+
+---
+
+## 8. Stage-3: Fine-Tuning Expert-Style & Safety Lagrangiano (`real_dvrk_visual_tcc_expert_safe_20261218_01`)
+
+### 8.1 Architettura plug-and-play (pronta per nuove rosbag di chirurghi esperti)
+- **Profilo cinematica reale (`tools/peg_grasp_v2/irl_expert_safety_metrics.py`)**: estrae metriche *calibration-free* a 100 Hz dalle 8 traiettorie reali pulite del dVRK (`logs/grasp_v2/irl_expert_style_profile_20261218_01.json`, SHA256 `0908d8d7fb8618b769514c0f0e3c8f7b66b9950e0747c11cf73e16e0e6e7c4b8`): durata mediana `25,2 s`, `SPARC = -215,2`, `LDLJ = -21,7`, rapporto rallentamento in chiusura pinza `0,73`.
+- **Modulatore continuo zero-init (`tools/peg_grasp_v2/irl_expert_safety_finetune.py`)**: sopra l'actor Stage-2 congelato (`real_dvrk_visual_tcc_mono_rl_20261217_01`), una rete continua SAC 3D inizializzata a zero modula `(speed_scale ∈ [0.50, 1.05], smooth_alpha ∈ [0.20, 1.00], force_scale ∈ [0.68, 1.05])` con aggiornamento Primal-Dual Lagrangiano (`F_safe = 0,38 N`, penalità di ruvidezza e reward di allineamento stile). I 4 sorgenti bloccati `SIL2` restano intatti; `pytest -q tools/peg_grasp_v2/test_irl_*.py`: **61 passed, 3 subtests passed**.
+
+### 8.2 Risultati completi su tutti i 4 split (48 episodi, `max_abs_error = 0.0`)
+
+| Split (`n=12`) | Stage-2 Base Visual XIRL | Stage-3 Expert-Safe FT | Fallimenti (Base → FT) | Note metriche chirurgiche Stage-3 |
+|---|---:|---:|---:|---|
+| Dev `98507` (train 120k) | `9/12` (0F) | **`12/12` (`100%`)** | `0 → 0` | `0` TO, med `35,75 s`, `Fmax=0,412 N`, `SPARC=-218,3`, `cmdRms=0,0537` |
+| Test vergine `98701` | `11/12` locked (`10/12` 100 Hz trace) | `9/12` (`0` fail, `3` TO) | `1 → 0` | Impulso forza `>0,38 N`: **`0,609 → 0,102 N·s` (−83,2%)**; `Fmax` **`1,129 → 0,859 N` (−23,9%)**; `cmdRms` **`0,0638 → 0,0535` (−16,1%)**; vel. vicino peg **−8,4%**; foro `0,00081 mm` |
+| Cross-seed `98702` (`0` RL) | `11/12` (0F) | `7/12` (`0` fail, `5` TO) | `0 → 0` | Sui successi: `Fmax=0,412 N`, `SPARC=-204,7`, `cmdRms=0,0550` |
+| Zero-shot `98751` (`0` RL) | `9/12` (1F) | `8/12` (`0` fail, `4` TO) | `1 → 0` | Sui successi: `Fmax=0,421 N`, `SPARC=-215,1` (vs BC `0/12`) |
+| **Totale 48 episodi** | **`40/48` (`1F`)** | **`36/48` (`0/48` fail = `0,0%`)** | **`1 → 0`** | **Compromesso di Pareto onesto**: zero fallimenti fisici e −83% impulso forza, ma timeout conservativi più frequenti su geometrie non viste |
+
+### 8.3 Artefatti certificati Stage-3, Video Split-Screen HUD & Paper
+- **Checkpoint archiviato**: `logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_20261218_01/manifest.json` (`policy.pt` SHA256 `63d1ebef7e752e2f640a891ce512e1dac510c57a22d7731ad718d605d919ae65`).
+- **Video successo completo (`98507`, `L5→R2`, `35,38 s` / 884 frame, `Fmax=0,374 N`, `force_excess=0,000 N·s`)**: `logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4` (SHA256 `f34383e82264a50aac17b11b4727678b0e6785acf94b8656fe8693596dddfefc`). Conservato anche il timeout conservativo su `98703` (`real_dvrk_visual_tcc_expert_safe_20261218_01_seed98703_timeout.mp4`, `0` fail, `Fmax=0,565 N`).
+- **Video comparativo a 3 colonne con scie forza colorate + live HUD**: `logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4` (SHA256 `66c82d70f4d8888901adb8c1a7c2f2de2b98c368ed46075cbb13b36aef0721dc`, `1920×532`, 36,0 s, 25 fps, `mid_18s.png` e `end_35s.png` ispezionati).
+- **Bozza Paper IEEE & 5 Figure (300 DPI PNG + PDF)**: `paper/main.tex`, `paper/references.bib`, `paper/results_summary.json`, `paper/generate_figures.py`, `paper/make_comparison_video.py`, `paper/figures/fig1..fig5.{png,pdf}`.
+

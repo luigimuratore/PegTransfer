@@ -1,6 +1,6 @@
 # TASK_PROGRESS — Policy Indipendente TCC/XIRL su Peg Transfer (dVRK / Isaac Sim)
 
-Ultimo aggiornamento: 2026-12-17 — **FASE 1 (`SIL2` SIM) E FASE 2 (REAL dVRK VISUAL XIRL/TCC + NAS HD224) COMPLETATE E VERIFICATE**
+Ultimo aggiornamento: 2026-12-18 — **FASI 1 (`SIL2` SIM), 2 (REAL dVRK VISUAL XIRL/TCC) E 3 (STAGE-3 EXPERT-SAFE FT + PAPER IEEE + VIDEO HUD 3-COLONNE + GITHUB) COMPLETATE E VERIFICATE**
 
 ## Obiettivo e Vincoli
 - Nuova policy per peg transfer in Isaac Sim **senza richiamare la BC `checkpoint14` in inferenza** (`bc_policy_in_loop=false`, `teacher_at_inference=false`).
@@ -102,3 +102,24 @@ Ultimo aggiornamento: 2026-12-17 — **FASE 1 (`SIL2` SIM) E FASE 2 (REAL dVRK V
   - [x] Video frontale verificato (`98703`, `L5->R2`, **successo** 36,48 s / 912 frame, foro 0,049 mm, Fmax 0,367 N, 4 frame chiave ispezionati): `logs/grasp_v2/videos/real_dvrk_visual_tcc_mono_rl_20261217_01.mp4` + `.evaluation.json` + `_metadata.json`.
 - **Documentazione & Integrità Fase 2**:
   - [x] Aggiornati `docs/POLICY_REALE_VISUAL_XIRL_20261216.md`, `README.md` (con comandi `scp` per tutti e 3 i checkpoint) e `TASK_PROGRESS.md`.
+
+---
+
+## Fase 3 — Stage-3 Expert-Style & Safety Fine-Tuning, Figure & Paper IEEE, Video HUD 3-Colonne, GitHub
+- **Nuovi moduli isolati e test (`pytest`: 61 passed, 3 subtests passed; 4 sorgenti `SIL2` intatti)**:
+  - `tools/peg_grasp_v2/irl_expert_safety_metrics.py`, `tools/peg_grasp_v2/irl_expert_safety_finetune.py`, `tools/peg_grasp_v2/test_irl_expert_safety.py`.
+- **Profilo stile chirurgico reale dVRK**: `logs/grasp_v2/irl_expert_style_profile_20261218_01.json` (`SPARC=-215.2`, `LDLJ=-21.7`, `slowdown=0.73`).
+- **Training & Valutazione 4-Split Stage-3 (`real_dvrk_visual_tcc_expert_safe_20261218_01`)**:
+  - [x] Dev `98507` (`120k`): **`12/12` (`100%`)**, **`0` fail**, `0` TO, `Fmax=0,412 N`, `SPARC=-218,3`, `cmdRms=0,0537` → checkpoint `logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_20261218_01`.
+  - [x] Test vergine `98701` (`--record-traces` vs Base Stage-2 100 Hz trace): **`9/12`**, **`0` fail** (vs `1` fail Base `1,129 N`), impulso forza `>0,38 N` **−83,2%** (`0,609 → 0,102 N·s`), ruvidezza comandi **−16,1%** (`0,0638 → 0,0535`), vel. vicino peg **−8,4%**.
+  - [x] Cross-seed `98702`: **`7/12`**, **`0` fail**, `5` TO (`succ Fmax=0,412 N, SPARC=-204,7`).
+  - [x] Zero-shot coppie non viste `98751`: **`8/12`**, **`0` fail**, `4` TO (`succ Fmax=0,421 N, SPARC=-215,1`, vs BC `0/12`).
+  - [x] Totale 48 episodi: **`0/48` fallimenti fisici (`0,0%`)**.
+- **Video Certificati Stage-3 & Split-Screen 3-Colonne con HUD**:
+  - [x] Video successo completo (`98507`, `L5→R2`, `35,38 s`, `Fmax=0,374 N`, `force_excess=0,000 N·s`): `logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01.mp4` + `.evaluation.json` + `_metadata.json`.
+  - [x] Video diagnostico timeout `98703` (`0` fail, `Fmax=0,565 N`): `logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_20261218_01_seed98703_timeout.mp4` + metadata.
+  - [x] Video sincronizzato Base Stage-2 + traccia 100 Hz su `irl_video_baseline_20261204_01` (`35,21 s`, `Fmax=0,373 N`, `cmdRms=0,0643`).
+  - [x] Video comparativo split-screen 3-colonne con scie di forza colorate + live HUD (`1920×532`, 36,0 s, H.264 `yuv420p`, decodifica + 2 frame ispezionati): `logs/grasp_v2/videos/comparison_hd224_vs_xirl_vs_expertsafe_20261218_01.mp4` + `_metadata.json`.
+- **Paper IEEE, Figure & GitHub**:
+  - [x] Bozza completa `paper/main.tex`, `paper/references.bib`, `paper/results_summary.json`, `paper/generate_figures.py`, `paper/make_comparison_video.py`, e tutte le 5 figure `paper/figures/fig1..fig5.{png,pdf}` ispezionate visivamente.
+  - [x] Aggiornati `README.md`, `docs/POLICY_REALE_VISUAL_XIRL_20261216.md`, `TASK_PROGRESS.md` e pushati su `https://github.com/luigimuratore/PegTransfer.git` (`main`).
