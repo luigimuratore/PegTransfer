@@ -45,9 +45,12 @@ def parse_pairs(spec: str):
         tok = tok.strip()
         if not tok:
             continue
-        if '->' not in tok:
-            raise ValueError(f'Invalid pair token {tok!r}; expected SRC->TGT like L5->R1')
-        src, tgt = [x.strip() for x in tok.split('->', 1)]
+        if '->' in tok:
+            src, tgt = [x.strip() for x in tok.split('->', 1)]
+        elif ':' in tok:
+            src, tgt = [x.strip() for x in tok.split(':', 1)]
+        else:
+            raise ValueError(f'Invalid pair token {tok!r}; expected SRC->TGT or SRC:TGT like L5:R1')
         out.append((src, tgt))
     if not out:
         raise ValueError('At least one pair is required')
@@ -323,18 +326,19 @@ def render_full_hud_video(ep_frames_list, traces, cases, out_mp4: Path, jitter_m
 
             # Right KPI Card (x=880..1264)
             kx0, kw = 880, w - 896
-            cv2.putText(hud, f'Max-DR Perturbation (+-{jitter_mm:.2f}mm, +-{yaw_deg:.1f}deg)', (kx0, cy0 - 7),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.45, (232, 234, 240), 1, cv2.LINE_AA)
+            dr_lbl = 'Max-DR' if jitter_mm >= 0.99 else 'High-DR'
+            cv2.putText(hud, f'{dr_lbl} Perturbation (+-{jitter_mm:.2f}mm, +-{yaw_deg:.1f}deg)', (kx0, cy0 - 7),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.44, (232, 234, 240), 1, cv2.LINE_AA)
             cv2.rectangle(hud, (kx0, cy0), (kx0 + kw, cy0 + ch), (34, 34, 39), -1)
             cv2.rectangle(hud, (kx0, cy0), (kx0 + kw, cy0 + ch), (74, 74, 80), 1)
             sparc_str = f'{sparc_val:.1f} (Surgeon: -215.2)' if sparc_val is not None else 'n/a'
             card_lines = [
-                f'Peg Offset: dx={dx:+.2f}mm, dy={dy:+.2f}mm, yaw={yaw:+.2f}deg',
+                f'Peg Offset: dx={dx:+.2f}, dy={dy:+.2f}mm, yaw={yaw:+.1f}deg',
                 f'Tip Path: {path_cm:.1f} cm   |   Hole Err: {c["hole_error_mm"]:.4f} mm',
                 f'Fluidity SPARC: {sparc_str}',
             ]
             for li, line in enumerate(card_lines):
-                cv2.putText(hud, line, (kx0 + 10, cy0 + 22 + li * 24), cv2.FONT_HERSHEY_SIMPLEX, 0.44,
+                cv2.putText(hud, line, (kx0 + 10, cy0 + 22 + li * 24), cv2.FONT_HERSHEY_SIMPLEX, 0.42,
                             (218, 224, 234), 1, cv2.LINE_AA)
 
             # Footer
@@ -384,9 +388,10 @@ def render_grid_2x3_video(ep_frames_list, traces, cases, out_mp4: Path, jitter_m
         cv2.rectangle(top, (0, 0), (out_w, 4), (235, 150, 120), -1)
         done_cnt = sum(1 for fs, c in zip(ep_frames_list, cases) if f_idx >= len(fs) - 1)
         succ_cnt = sum(1 for fs, c in zip(ep_frames_list, cases) if f_idx >= len(fs) - 1 and c['success'])
+        dr_lbl = 'Max-DR' if jitter_mm >= 0.99 else 'High-DR'
         cv2.putText(
             top,
-            f"Stage-3 v2 Multi-Position Max-DR (+-{jitter_mm:.2f}mm, +-{yaw_deg:.1f}deg, Zero BC)  |  Clock: {t_sec:4.1f}s",
+            f"Stage-3 v2 Multi-Position {dr_lbl} (+-{jitter_mm:.2f}mm, +-{yaw_deg:.1f}deg, Zero BC)  |  Clock: {t_sec:4.1f}s",
             (18, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (248, 248, 248), 2, cv2.LINE_AA,
         )
         # Legend + Right-aligned Live Score
@@ -497,6 +502,7 @@ def main():
     p.add_argument('--final-video', type=Path, required=True)
     p.add_argument('--grid-video', type=Path, required=True)
     p.add_argument('--annotate-only', action='store_true')
+    p.add_argument('--no-video', action='store_true')
     a = p.parse_args()
 
     pairs = parse_pairs(a.pairs)
@@ -537,8 +543,10 @@ def main():
             args.extend([flag, str(val)])
     if '--diagnostic_events' in args:
         args.remove('--diagnostic_events')
-    if '--video' not in args:
+    if not a.no_video and '--video' not in args:
         args.append('--video')
+    if a.no_video and '--video' in args:
+        args.remove('--video')
 
     original_import = builtins.__import__
     vec_holder = [None]

@@ -607,7 +607,7 @@ def plot08_pegboard_spatial_map():
         ax.scatter([px], [py], s=360, facecolor=fc, edgecolor=ec, lw=2.0, zorder=5)
         ax.text(px, py, nm, ha='center', va='center', fontsize=8.5, fontweight='bold', color='#0F172A', zorder=6)
         if is_ood:
-            ax.text(px, py - 9.5, 'Held-out\nOOD', ha='center', va='top', fontsize=7.0, color='#64748B')
+            ax.text(px, py - 9.5, 'Reachable\n(Held-out)', ha='center', va='top', fontsize=7.0, color='#475569')
 
     ax.scatter([], [], s=110, facecolor='#DBEAFE', edgecolor='#1D4ED8', lw=1.5, label='CUDA IK Reachable Source (err=0.000 mm)')
     ax.scatter([], [], s=110, facecolor='#FEF3C7', edgecolor='#D97706', lw=1.5, label='IK Wrist-Roll Boundary (L2)')

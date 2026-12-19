@@ -1,0 +1,20 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_6of6_grid2x3.mp4",
+  "video_sha256": "47e614bd6b82d5768fe36aa3f769aa03141c49d5e8573414c205cb0f17115421",
+  "source_full_video_sha256": "f01e278510e6d699354ac699944cd30d813cfeabe6d884d774843748ddb723a6",
+  "raw_video_sha256": "5170934b5215f81c8358c9270c1101401df5364b93d2f35c60dc08055b675b0d",
+  "report_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_6of6.evaluation.json",
+  "report_sha256": "e2031f8d48338f7dbedd97c7ab71c9042f71edb2d658fd7388ca2ce2ef7fc11f",
+  "frames": 1350,
+  "duration_s": 54.0,
+  "decoded_full_video": true,
+  "layout": "2x3 synchronized multi-position grid",
+  "checkpoint_name": "real_dvrk_visual_tcc_expert_safe_v2_20261218_01",
+  "policy_sha256": "155eb6eb805e69c8c9544e093e7153e6efd24d27bb8c10c142ee6995cfa3ed58",
+  "bc_policy_in_loop": false,
+  "teacher_at_inference": false,
+  "episodes": 6,
+  "success": 6,
+  "failures": 0,
+  "timeouts": 0
+}
