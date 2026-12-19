@@ -34,7 +34,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def save_both(fig, stem):
-    for ext in ('png', 'pdf'):
+    plt.rcParams['svg.fonttype'] = 'none'
+    for ext in ('png', 'pdf', 'svg'):
         fig.savefig(OUT_DIR / f'{stem}.{ext}', bbox_inches='tight', facecolor='white')
     plt.close(fig)
 

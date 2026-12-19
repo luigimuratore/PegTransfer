@@ -9,41 +9,44 @@ PLOTS = BASE / 'plots'
 
 SLIDES = [
     ('00_pipeline_infographic_modern.jpg',
-     'Slide 1 / 12 — Modern Illustrated Pipeline Infographic (Presentation / Keynote Style)',
+     'Slide 1 / 13 — Modern Illustrated Pipeline Infographic (Presentation / Keynote Style)',
      'Visual overview of the 4-stage Real-to-Sim pipeline from 8 real dVRK endoscopic videos + 100 Hz kinematics to Stage-3 v2 Phase-Aware Expert-Safe control.'),
     ('01_pipeline_infrastructure_vector.png',
-     'Slide 2 / 12 — Technical Vector Infrastructure Diagram (IEEE / Paper Fig. 1 Style)',
+     'Slide 2 / 13 — Technical Vector Infrastructure Diagram (IEEE / Paper Fig. 1 Style)',
      'Exact technical architecture with stage KPIs, zero-sim-frame provenance, and real-surgeon SPARC/LDLJ/slowdown feedback bus.'),
     ('01b_comparison_progression_schema.png',
-     'Slide 3 / 12 — Experimental Comparison Progression: BC Only → Real-Video XIRL/TCC RL → Expert-Safe FT',
+     'Slide 3 / 13 — Experimental Comparison Progression: BC Only → Real-Video XIRL/TCC RL → Expert-Safe FT',
      'Side-by-side explanation of what changes at each experimental stage and the verified end-to-end jump from 0/12 to 12/12 zero-shot, -50% grip force, and -81% roughness.'),
     ('02_multisplit_benchmark_updated.png',
-     'Slide 4 / 12 — Complete Multi-Split Benchmark (Virgin 98701, 98702, Unseen 98751 & Max-DR 1.0mm/5°)',
+     'Slide 4 / 13 — Complete Multi-Split Benchmark (Virgin 98701, 98702, Unseen 98751 & Max-DR 1.0mm/5°)',
      'Stage-3 v2 reaches 34/36 (94.4%) aggregate virgin success (only 1 failure), 12/12 (100%) zero-shot on unseen cross-pairs, and 12/12 (100%) at max physical hole clearance.'),
     ('03_pareto_breakthrough.png',
-     'Slide 5 / 12 — Pareto Breakthrough: Task Generalization vs. Gentle Force & Command Smoothness',
+     'Slide 5 / 13 — Pareto Breakthrough: Task Generalization vs. Gentle Force & Command Smoothness',
      'Shows how Stage-3 v2 breaks the safety-vs-completion trade-off of Stage-3 v1, jumping into the ideal corner (94.4% virgin, 100% unseen, 0.27 N peak force, -81% roughness).'),
     ('04_100hz_synchronized_profiles.png',
-     'Slide 6 / 12 — 100 Hz Synchronized Physics Profiles (Identical L5 → R2 Reset: BC vs. Stage-2 vs. Stage-3 v2)',
+     'Slide 6 / 13 — 100 Hz Synchronized Physics Profiles (Identical L5 → R2 Reset: BC vs. Stage-2 vs. Stage-3 v2)',
      'Direct step-by-step telemetry: BC spikes to 0.54 N (>0.38 N limit), Stage-2 has skill-transition Δu spikes (RMS 0.064), Stage-3 v2 cruises at 0.27 N with flat Δu (RMS 0.012).'),
     ('05_radar_and_force_trajectories.png',
-     'Slide 7 / 12 — 6-Axis Surgical Radar Profile & Force-Colored Top-Down Trajectory Map',
+     'Slide 7 / 13 — 6-Axis Surgical Radar Profile & Force-Colored Top-Down Trajectory Map',
      'Stage-3 v2 encloses every performance, generalization, force, and smoothness axis; top-down map contrasts Stage-3 v2 emerald-green path against BC high-force zones.'),
     ('06_surgical_metrics_distributions.png',
-     'Slide 8 / 12 — Episode-Level Distributions: Force, Command Roughness & Real-Surgeon SPARC Alignment',
+     'Slide 8 / 13 — Episode-Level Distributions: Force, Command Roughness & Real-Surgeon SPARC Alignment',
      'All 11–12 successful episodes of Stage-3 v2 cluster tightly below 0.29 N and 0.017 roughness, aligning SPARC (-215.2 / -216.2) within 0.5% of the real dVRK surgeon (-215.2).'),
     ('07_robustness_generalization_heatmap.png',
-     'Slide 9 / 12 — Comprehensive Robustness & Generalization Matrix Across Policies & Stress Tests',
+     'Slide 9 / 13 — Comprehensive Robustness & Generalization Matrix Across Policies & Stress Tests',
      'Executive heatmap comparing all 6 policies across standard virgin splits, zero-shot unseen cross-pairs, max-clearance DR (1.0mm/5°), and 6-pair full-board video tests.'),
     ('08_pegboard_spatial_map.png',
-     'Slide 10 / 12 — Pegboard Spatial Reachability Audit (CUDA IK) & Multi-Pair Generalization Map',
+     'Slide 10 / 13 — Pegboard Spatial Reachability Audit (CUDA IK) & Multi-Pair Generalization Map',
      'Top-down 12-post board geometry showing verified CUDA IK reachable posts (err=0.000 mm, including R5 & R6), L2 wrist-roll boundary, 12/12 zero-shot cross-pairs, and far-post diagonals.'),
     ('09_domain_gap_and_monotonic_phi.png',
-     'Slide 11 / 12 — Offline Real-to-Sim Domain-Gap Audit & Monotonic Progress Filter',
+     'Slide 11 / 13 — Offline Real-to-Sim Domain-Gap Audit & Monotonic Progress Filter',
      'Why PCA(16) + delta_init + 96×96 + monotonic φ̃_t avoids ResNet18 no-PCA overfitting (-0.674) and HD224 empty-arm shaft reward hacking (0/12 online RL).'),
     ('10_ablation_and_speed.png',
-     'Slide 12 / 12 — Complete Controlled Ablation Ladder (98701) & Execution Speed vs. BC & Real Surgeon',
+     'Slide 12 / 13 — Complete Controlled Ablation Ladder (98701) & Execution Speed vs. BC & Real Surgeon',
      'Every component quantified on identical resets (BC-only 0/12, Pure TCC 0/12, HD224 0/12, Sparse 8/12, Sim-TCC 10/12, Stage-2 11/12, Stage-3 v2 11/12 + 0.27 N + 43% faster than BC).'),
+    ('11_literature_surgical_audit.png',
+     'Slide 13 / 13 — Literature-Grounded Surgical Skill & Safety Audit (FLS, GEARS, Balasubramanian SPARC, FTP)',
+     'Stage-3 v2 cuts Peak Force by -49% and Force-Time Product (FTP) by -63% vs. BC, aligns SPARC (-216) to the real dVRK surgeon (-215), maintains 0.0% Out-of-View and 9.0 mm tool clearance, and highlights bimanual overlap (0.02 vs. 0.34) for future work.'),
 ]
 
 
@@ -118,7 +121,7 @@ def main():
         '--no-pdf-header-footer', f'--print-to-pdf={pdf_p}', html_p.as_uri(),
     ])
     html_p.unlink(missing_ok=True)
-    print('Built 12-slide Professor Review Gallery PDF ->', pdf_p, f'({pdf_p.stat().st_size / 1024:.1f} KiB)')
+    print('Built 13-slide Professor Review Gallery PDF ->', pdf_p, f'({pdf_p.stat().st_size / 1024:.1f} KiB)')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="795.6pt" height="324.864pt" viewBox="0 0 795.6 324.864" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T13:50:55.887548</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324.864 
+L 795.6 324.864 
+L 795.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.078 252.303158 
+L 185.202 252.303158 
+Q 194.13 252.303158 194.13 243.588379 
+L 194.13 78.552253 
+Q 194.13 69.837474 185.202 69.837474 
+L 30.078 69.837474 
+Q 21.15 69.837474 21.15 78.552253 
+L 21.15 243.588379 
+Q 21.15 252.303158 30.078 252.303158 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #cbd5e1; opacity: 0.45"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 222.588 252.303158 
+L 377.712 252.303158 
+Q 386.64 252.303158 386.64 243.588379 
+L 386.64 78.552253 
+Q 386.64 69.837474 377.712 69.837474 
+L 222.588 69.837474 
+Q 213.66 69.837474 213.66 78.552253 
+L 213.66 243.588379 
+Q 213.66 252.303158 222.588 252.303158 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #cbd5e1; opacity: 0.45"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 415.098 252.303158 
+L 570.222 252.303158 
+Q 579.15 252.303158 579.15 243.588379 
+L 579.15 78.552253 
+Q 579.15 69.837474 570.222 69.837474 
+L 415.098 69.837474 
+Q 406.17 69.837474 406.17 78.552253 
+L 406.17 243.588379 
+Q 406.17 252.303158 415.098 252.303158 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #cbd5e1; opacity: 0.45"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 607.608 252.303158 
+L 771.102 252.303158 
+Q 780.03 252.303158 780.03 243.588379 
+L 780.03 78.552253 
+Q 780.03 69.837474 771.102 69.837474 
+L 607.608 69.837474 
+Q 598.68 69.837474 598.68 78.552253 
+L 598.68 243.588379 
+Q 598.68 252.303158 607.608 252.303158 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #cbd5e1; opacity: 0.45"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 27.288 249.579789 
+L 182.412 249.579789 
+Q 191.34 249.579789 191.34 240.865011 
+L 191.34 75.828884 
+Q 191.34 67.114105 182.412 67.114105 
+L 27.288 67.114105 
+Q 18.36 67.114105 18.36 75.828884 
+L 18.36 240.865011 
+Q 18.36 249.579789 27.288 249.579789 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #f0f6ff; stroke: #93c5fd; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 219.798 249.579789 
+L 374.922 249.579789 
+Q 383.85 249.579789 383.85 240.865011 
+L 383.85 75.828884 
+Q 383.85 67.114105 374.922 67.114105 
+L 219.798 67.114105 
+Q 210.87 67.114105 210.87 75.828884 
+L 210.87 240.865011 
+Q 210.87 249.579789 219.798 249.579789 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 412.308 249.579789 
+L 567.432 249.579789 
+Q 576.36 249.579789 576.36 240.865011 
+L 576.36 75.828884 
+Q 576.36 67.114105 567.432 67.114105 
+L 412.308 67.114105 
+Q 403.38 67.114105 403.38 75.828884 
+L 403.38 240.865011 
+Q 403.38 249.579789 412.308 249.579789 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 604.818 249.579789 
+L 768.312 249.579789 
+Q 777.24 249.579789 777.24 240.865011 
+L 777.24 75.828884 
+Q 777.24 67.114105 768.312 67.114105 
+L 604.818 67.114105 
+Q 595.89 67.114105 595.89 75.828884 
+L 595.89 240.865011 
+Q 595.89 249.579789 604.818 249.579789 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #f5f3ff; stroke: #c4b5fd; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 25.614 307.859874 
+L 769.986 307.859874 
+Q 776.682 307.859874 776.682 301.323789 
+L 776.682 273.000758 
+Q 776.682 266.464674 769.986 266.464674 
+L 25.614 266.464674 
+Q 18.918 266.464674 18.918 273.000758 
+L 18.918 301.323789 
+Q 18.918 307.859874 25.614 307.859874 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #faf5ff; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #a855f7; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f172a" x="397.8" y="28.437995" transform="rotate(-0 397.8 28.437995)">Real-to-Sim Visual XIRL/TCC &amp; Phase-Aware Expert-Safe Surgical RL Infrastructure</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="397.8" y="46.886811" transform="rotate(-0 397.8 46.886811)">End-to-end architecture from read-only physical dVRK surgeon recordings to autonomous dual-arm manipulation in Isaac Sim</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 26.172 106.330611 
+L 183.528 106.330611 
+Q 191.34 106.330611 191.34 98.705179 
+L 191.34 74.739537 
+Q 191.34 67.114105 183.528 67.114105 
+L 26.172 67.114105 
+Q 18.36 67.114105 18.36 74.739537 
+L 18.36 98.705179 
+Q 18.36 106.330611 26.172 106.330611 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #1d4ed8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 218.682 106.330611 
+L 376.038 106.330611 
+Q 383.85 106.330611 383.85 98.705179 
+L 383.85 74.739537 
+Q 383.85 67.114105 376.038 67.114105 
+L 218.682 67.114105 
+Q 210.87 67.114105 210.87 74.739537 
+L 210.87 98.705179 
+Q 210.87 106.330611 218.682 106.330611 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #047857"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 411.192 106.330611 
+L 568.548 106.330611 
+Q 576.36 106.330611 576.36 98.705179 
+L 576.36 74.739537 
+Q 576.36 67.114105 568.548 67.114105 
+L 411.192 67.114105 
+Q 403.38 67.114105 403.38 74.739537 
+L 403.38 98.705179 
+Q 403.38 106.330611 411.192 106.330611 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #b45309"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 603.702 106.330611 
+L 769.428 106.330611 
+Q 777.24 106.330611 777.24 98.705179 
+L 777.24 74.739537 
+Q 777.24 67.114105 769.428 67.114105 
+L 603.702 67.114105 
+Q 595.89 67.114105 595.89 74.739537 
+L 595.89 98.705179 
+Q 595.89 106.330611 603.702 106.330611 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #6d28d9"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #581c87" x="397.8" y="283.455926" transform="rotate(-0 397.8 283.455926)">Real-dVRK Surgical Style Profile (100 Hz Kinematics):  SPARC = -215.2  •  LDLJ = -21.7  •  Interaction Slowdown = 0.73</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #6b21a8" x="397.8" y="299.201494" transform="rotate(-0 397.8 299.201494)">Calibrates Stage-3 v2 Style &amp; Force Objective  →  Result:  SPARC = -216.2 (within 0.5% of real surgeon),  Fmax = 0.27 N,  Roughness -81%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #e2e8f0" x="104.85" y="81.711131" transform="rotate(-0 104.85 81.711131)">STAGE 0  •  REAL dVRK (NAS)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="104.85" y="97.667182" transform="rotate(-0 104.85 97.667182)">Physical Surgeon Data</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="28.962" y="123.899349" transform="rotate(-0 28.962 123.899349)">• 8 clean endoscopic RGB videos</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="28.962" y="143.507601" transform="rotate(-0 28.962 143.507601)">• 100 Hz dual-PSM kinematics</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="28.962" y="163.115854" transform="rotate(-0 28.962 163.115854)">• Read-only NAS archival mode</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="28.962" y="182.724107" transform="rotate(-0 28.962 182.724107)">• Zero Isaac frames in TCC</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="28.962" y="202.332359" transform="rotate(-0 28.962 202.332359)">• Zero 3D peg labels required</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 31.752 241.954358 
+L 177.948 241.954358 
+Q 183.528 241.954358 183.528 236.507621 
+L 183.528 223.435453 
+Q 183.528 217.988716 177.948 217.988716 
+L 31.752 217.988716 
+Q 26.172 217.988716 26.172 223.435453 
+L 26.172 236.507621 
+Q 26.172 241.954358 31.752 241.954358 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #ffffff; stroke: #1d4ed8; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #e2e8f0" x="297.36" y="81.711131" transform="rotate(-0 297.36 81.711131)">STAGE 1  •  VISUAL REWARD</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="297.36" y="97.707026" transform="rotate(-0 297.36 97.707026)">Visual XIRL / TCC Encoder</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="221.472" y="123.899349" transform="rotate(-0 221.472 123.899349)">• Frozen ResNet18 + board crop</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="221.472" y="143.390789" transform="rotate(-0 221.472 143.390789)">• delta_init: f(I_t) - f(I_0)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="221.472" y="163.115854" transform="rotate(-0 221.472 163.115854)">• aug6 + PCA(16) + 5-seed ens.</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="221.472" y="182.724107" transform="rotate(-0 221.472 182.724107)">• 96×96 suppresses shaft hack</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="221.472" y="202.287078" transform="rotate(-0 221.472 202.287078)">• Monotonic progress φ̃_t (max)</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 224.262 241.954358 
+L 370.458 241.954358 
+Q 376.038 241.954358 376.038 236.507621 
+L 376.038 223.435453 
+Q 376.038 217.988716 370.458 217.988716 
+L 224.262 217.988716 
+Q 218.682 217.988716 218.682 223.435453 
+L 218.682 236.507621 
+Q 218.682 241.954358 224.262 241.954358 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #ffffff; stroke: #047857; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #e2e8f0" x="489.87" y="81.711131" transform="rotate(-0 489.87 81.711131)">STAGE 2  •  ONLINE RL</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="489.87" y="97.667182" transform="rotate(-0 489.87 97.667182)">Independent Skill Policy</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="413.982" y="123.899349" transform="rotate(-0 413.982 123.899349)">• Isaac Sim 5.1 (RTX 6000 Ada)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="413.982" y="143.507601" transform="rotate(-0 413.982 143.507601)">• Live RTX frontal RGB queries</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="413.982" y="163.115854" transform="rotate(-0 413.982 163.115854)">• Discrete SAC + filtered SIL2</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="413.982" y="182.724107" transform="rotate(-0 413.982 182.724107)">• 7 demo-fitted motor skills</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="413.982" y="202.332359" transform="rotate(-0 413.982 202.332359)">• No BC / teacher at inference</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 416.772 241.954358 
+L 562.968 241.954358 
+Q 568.548 241.954358 568.548 236.507621 
+L 568.548 223.435453 
+Q 568.548 217.988716 562.968 217.988716 
+L 416.772 217.988716 
+Q 411.192 217.988716 411.192 223.435453 
+L 411.192 236.507621 
+Q 411.192 241.954358 416.772 241.954358 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #ffffff; stroke: #b45309; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #e2e8f0" x="686.565" y="81.711131" transform="rotate(-0 686.565 81.711131)">STAGE 3 v2  •  SAFETY &amp; STYLE</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="686.565" y="97.707026" transform="rotate(-0 686.565 97.707026)">Phase-Aware Expert-Safe</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="606.492" y="123.899349" transform="rotate(-0 606.492 123.899349)">• 4D continuous modulator head:</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="606.492" y="143.390789" transform="rotate(-0 606.492 143.390789)">   free_speed (1.18×) / near (0.61×)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="606.492" y="162.999041" transform="rotate(-0 606.492 162.999041)">   smooth_alpha (0.36) + ramp</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="606.492" y="182.724107" transform="rotate(-0 606.492 182.724107)">   active gentle grip (0.27 N)</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="606.492" y="202.332359" transform="rotate(-0 606.492 202.332359)">• Primal-Dual Lagrangian SAC</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 609.282 241.954358 
+L 763.848 241.954358 
+Q 769.428 241.954358 769.428 236.507621 
+L 769.428 223.435453 
+Q 769.428 217.988716 763.848 217.988716 
+L 609.282 217.988716 
+Q 603.702 217.988716 603.702 223.435453 
+L 603.702 236.507621 
+Q 603.702 241.954358 609.282 241.954358 
+z
+" clip-path="url(#pc8530fda4c)" style="fill: #ffffff; stroke: #6d28d9; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d4ed8" x="104.85" y="232.111709" transform="rotate(-0 104.85 232.111709)">8 Real Demos  |  0 Sim Frames</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #047857" x="297.36" y="232.206631" transform="rotate(-0 297.36 232.206631)">Zero-Shot Sim ρ = +0.710</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b45309" x="489.87" y="232.111709" transform="rotate(-0 489.87 232.111709)">31/36 Virgin (86.1%)  |  -45% Time</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #6d28d9" x="686.565" y="232.111709" transform="rotate(-0 686.565 232.111709)">34/36 (94.4%)  |  12/12 Unseen</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 104.85 251.038015 
+Q 104.85 258.294009 104.85 263.537543 
+" style="fill: none; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 106.85 259.537543 
+L 104.85 263.537543 
+L 102.85 259.537543 
+z
+" style="fill: #7c3aed; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 686.844 265.551122 
+Q 686.844 258.295128 686.844 253.051594 
+" style="fill: none; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 684.844 257.051594 
+L 686.844 253.051594 
+L 688.844 257.051594 
+z
+" style="fill: #7c3aed; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 194.453547 156.985263 
+Q 201.104538 156.985263 205.800941 156.985263 
+" style="fill: none; stroke: #334155; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 201.300941 153.485263 
+L 205.800941 156.985263 
+L 201.300941 160.485263 
+z
+" style="fill: #334155; stroke: #334155; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 386.963547 156.985263 
+Q 393.614538 156.985263 398.310941 156.985263 
+" style="fill: none; stroke: #334155; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 393.810941 153.485263 
+L 398.310941 156.985263 
+L 393.810941 160.485263 
+z
+" style="fill: #334155; stroke: #334155; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 579.473547 156.985263 
+Q 586.124538 156.985263 590.820941 156.985263 
+" style="fill: none; stroke: #334155; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 586.320941 153.485263 
+L 590.820941 156.985263 
+L 586.320941 160.485263 
+z
+" style="fill: #334155; stroke: #334155; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc8530fda4c">
+   <rect x="7.2" y="7.2" width="781.2" height="310.464"/>
+  </clipPath>
+ </defs>
+</svg>

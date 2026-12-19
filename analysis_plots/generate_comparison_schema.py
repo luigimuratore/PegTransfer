@@ -21,6 +21,7 @@ def draw_comparison_schema():
     plt.rcParams.update({
         'font.family': 'DejaVu Sans',
         'axes.edgecolor': '#CBD5E1',
+        'svg.fonttype': 'none',
     })
 
     fig, ax = plt.subplots(figsize=(15.4, 8.2))
@@ -238,10 +239,12 @@ def draw_comparison_schema():
     fig.tight_layout(pad=0.35)
     out_png = OUT_DIR / '01b_comparison_progression_schema.png'
     out_pdf = OUT_DIR / '01b_comparison_progression_schema.pdf'
+    out_svg = OUT_DIR / '01b_comparison_progression_schema.svg'
     fig.savefig(out_png, dpi=300, bbox_inches='tight', facecolor='white')
     fig.savefig(out_pdf, bbox_inches='tight', facecolor='white')
+    fig.savefig(out_svg, bbox_inches='tight', facecolor='white')
     plt.close(fig)
-    print(f'Saved {out_png} and {out_pdf}')
+    print(f'Saved {out_png}, {out_pdf}, and {out_svg}')
 
 
 if __name__ == '__main__':

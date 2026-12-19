@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1116.2pt" height="597.8pt" viewBox="0 0 1116.2 597.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T13:50:55.338042</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 597.8 
+L 1116.2 597.8 
+L 1116.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 42.257273 476.765854 
+L 333.447273 476.765854 
+Q 344.894545 476.765854 344.894545 465.382439 
+L 344.894545 90.44122 
+Q 344.894545 79.057805 333.447273 79.057805 
+L 42.257273 79.057805 
+Q 30.81 79.057805 30.81 90.44122 
+L 30.81 465.382439 
+Q 30.81 476.765854 42.257273 476.765854 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 412.147273 476.765854 
+L 703.337273 476.765854 
+Q 714.784545 476.765854 714.784545 465.382439 
+L 714.784545 90.44122 
+Q 714.784545 79.057805 703.337273 79.057805 
+L 412.147273 79.057805 
+Q 400.7 79.057805 400.7 90.44122 
+L 400.7 465.382439 
+Q 400.7 476.765854 412.147273 476.765854 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #ecfdf5; stroke: #34d399; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 782.037273 476.765854 
+L 1073.227273 476.765854 
+Q 1084.674545 476.765854 1084.674545 465.382439 
+L 1084.674545 90.44122 
+Q 1084.674545 79.057805 1073.227273 79.057805 
+L 782.037273 79.057805 
+Q 770.59 79.057805 770.59 90.44122 
+L 770.59 465.382439 
+Q 770.59 476.765854 782.037273 476.765854 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 40.826364 572.101951 
+L 1074.658182 572.101951 
+Q 1084.674545 572.101951 1084.674545 562.141463 
+L 1084.674545 503.801463 
+Q 1084.674545 493.840976 1074.658182 493.840976 
+L 40.826364 493.840976 
+Q 30.81 493.840976 30.81 503.801463 
+L 30.81 562.141463 
+Q 30.81 572.101951 40.826364 572.101951 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 42.257273 158.741707 
+L 333.447273 158.741707 
+Q 344.894545 158.741707 344.894545 147.358293 
+L 344.894545 90.44122 
+Q 344.894545 79.057805 333.447273 79.057805 
+L 42.257273 79.057805 
+Q 30.81 79.057805 30.81 90.44122 
+L 30.81 147.358293 
+Q 30.81 158.741707 42.257273 158.741707 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #475569; stroke: #475569; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 31.525455 158.030244 
+L 344.179091 158.030244 
+L 344.179091 142.378049 
+L 31.525455 142.378049 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #475569"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 47.265455 408.465366 
+L 328.439091 408.465366 
+Q 334.878182 408.465366 334.878182 402.062195 
+L 334.878182 301.03439 
+Q 334.878182 294.63122 328.439091 294.63122 
+L 47.265455 294.63122 
+Q 40.826364 294.63122 40.826364 301.03439 
+L 40.826364 402.062195 
+Q 40.826364 408.465366 47.265455 408.465366 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #ffffff; stroke: #e2e8f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 47.265455 466.805366 
+L 328.439091 466.805366 
+Q 334.878182 466.805366 334.878182 460.402195 
+L 334.878182 421.983171 
+Q 334.878182 415.58 328.439091 415.58 
+L 47.265455 415.58 
+Q 40.826364 415.58 40.826364 421.983171 
+L 40.826364 460.402195 
+Q 40.826364 466.805366 47.265455 466.805366 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #fee2e2; stroke: #fca5a5; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 412.147273 158.741707 
+L 703.337273 158.741707 
+Q 714.784545 158.741707 714.784545 147.358293 
+L 714.784545 90.44122 
+Q 714.784545 79.057805 703.337273 79.057805 
+L 412.147273 79.057805 
+Q 400.7 79.057805 400.7 90.44122 
+L 400.7 147.358293 
+Q 400.7 158.741707 412.147273 158.741707 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #047857; stroke: #047857; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 401.415455 158.030244 
+L 714.069091 158.030244 
+L 714.069091 142.378049 
+L 401.415455 142.378049 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #047857"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 417.155455 408.465366 
+L 698.329091 408.465366 
+Q 704.768182 408.465366 704.768182 402.062195 
+L 704.768182 301.03439 
+Q 704.768182 294.63122 698.329091 294.63122 
+L 417.155455 294.63122 
+Q 410.716364 294.63122 410.716364 301.03439 
+L 410.716364 402.062195 
+Q 410.716364 408.465366 417.155455 408.465366 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #ffffff; stroke: #e2e8f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 417.155455 466.805366 
+L 698.329091 466.805366 
+Q 704.768182 466.805366 704.768182 460.402195 
+L 704.768182 421.983171 
+Q 704.768182 415.58 698.329091 415.58 
+L 417.155455 415.58 
+Q 410.716364 415.58 410.716364 421.983171 
+L 410.716364 460.402195 
+Q 410.716364 466.805366 417.155455 466.805366 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #fef3c7; stroke: #fcd34d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 782.037273 158.741707 
+L 1073.227273 158.741707 
+Q 1084.674545 158.741707 1084.674545 147.358293 
+L 1084.674545 90.44122 
+Q 1084.674545 79.057805 1073.227273 79.057805 
+L 782.037273 79.057805 
+Q 770.59 79.057805 770.59 90.44122 
+L 770.59 147.358293 
+Q 770.59 158.741707 782.037273 158.741707 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #5b21b6; stroke: #5b21b6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 771.305455 158.030244 
+L 1083.959091 158.030244 
+L 1083.959091 142.378049 
+L 771.305455 142.378049 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #5b21b6"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 787.045455 408.465366 
+L 1068.219091 408.465366 
+Q 1074.658182 408.465366 1074.658182 402.062195 
+L 1074.658182 301.03439 
+Q 1074.658182 294.63122 1068.219091 294.63122 
+L 787.045455 294.63122 
+Q 780.606364 294.63122 780.606364 301.03439 
+L 780.606364 402.062195 
+Q 780.606364 408.465366 787.045455 408.465366 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #ffffff; stroke: #e2e8f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 787.045455 466.805366 
+L 1068.219091 466.805366 
+Q 1074.658182 466.805366 1074.658182 460.402195 
+L 1074.658182 421.983171 
+Q 1074.658182 415.58 1068.219091 415.58 
+L 787.045455 415.58 
+Q 780.606364 415.58 780.606364 421.983171 
+L 780.606364 460.402195 
+Q 780.606364 466.805366 787.045455 466.805366 
+z
+" clip-path="url(#p733a3168e5)" style="fill: #dcfce7; stroke: #86efac; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #94a3b8" x="50.127273" y="514.678493" transform="rotate(-0 50.127273 514.678493)">END-TO-END IMPACT  (Stage-3 v2 Final Policy vs. Baseline BC &amp; Unmodulated Stage-2)</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 251.885455 560.718537 
+L 251.885455 525.145366 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #334155; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 457.220909 560.718537 
+L 457.220909 525.145366 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #334155; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 662.556364 560.718537 
+L 662.556364 525.145366 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #334155; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 867.891818 560.718537 
+L 867.891818 525.145366 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #334155; stroke-linecap: square"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 14.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f172a" x="558.1" y="38.261672" transform="rotate(-0 558.1 38.261672)">Experimental Progression &amp; Method Comparison: From Imitation to Real-Video Expert-Safe RL</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="558.1" y="63.263944" transform="rotate(-0 558.1 63.263944)">Why each stage is needed: progressive gains in zero-shot generalization, execution speed, contact force safety, and surgical fluidity</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #e2e8f0" x="43.688182" y="101.075905" transform="rotate(-0 43.688182 101.075905)">1. BASELINE  •  IMITATION ONLY</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="43.688182" y="124.846766" transform="rotate(-0 43.688182 124.846766)">Behavioral Cloning (BC Only)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f1f5f9" x="43.688182" y="145.297012" transform="rotate(-0 43.688182 145.297012)">3 specialist policies trained on fixed sim demos</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="45.119091" y="178.245079" transform="rotate(-0 45.119091 178.245079)">How It Works</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="45.119091" y="197.945305" transform="rotate(-0 45.119091 197.945305)">• Supervised imitation (100 Hz motor commands)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="45.119091" y="218.577744" transform="rotate(-0 45.119091 218.577744)">• Separate network per fixed pair (L5→R2, L6→R1, L4→R3)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="45.119091" y="239.210183" transform="rotate(-0 45.119091 239.210183)">• No RL exploration, no real-video reward signal</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="45.119091" y="259.842622" transform="rotate(-0 45.119091 259.842622)">• No safety or fluidity regularization</text>
+   </g>
+   <g id="line2d_5">
+    <path d="M 43.688182 271.86439 
+L 332.016364 271.86439 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #94a3b8; stroke-opacity: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="45.119091" y="289.889648" transform="rotate(-0 45.119091 289.889648)">Verified Evaluation Results</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="49.411818" y="312.435727" transform="rotate(-0 49.411818 312.435727)">Virgin 36-Ep Success</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="326.292727" y="312.490915" transform="rotate(-0 326.292727 312.490915)">24 / 36  (66.7%)</text>
+   </g>
+   <g id="line2d_6">
+    <path d="M 47.980909 320.599634 
+L 327.723636 320.599634 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="49.411818" y="333.068166" transform="rotate(-0 49.411818 333.068166)">Zero-Shot Unseen (98751)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #dc2626" x="326.292727" y="333.123354" transform="rotate(-0 326.292727 333.123354)">0 / 12  (0.0%)</text>
+   </g>
+   <g id="line2d_7">
+    <path d="M 47.980909 341.232073 
+L 327.723636 341.232073 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="49.411818" y="353.700605" transform="rotate(-0 49.411818 353.700605)">Median Episode Time</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b45309" x="326.292727" y="353.755793" transform="rotate(-0 326.292727 353.755793)">65.3 s  (slow)</text>
+   </g>
+   <g id="line2d_8">
+    <path d="M 47.980909 361.864512 
+L 327.723636 361.864512 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="49.411818" y="374.333044" transform="rotate(-0 49.411818 374.333044)">Peak Grip Force (L5→R2)</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #dc2626" x="326.292727" y="374.388232" transform="rotate(-0 326.292727 374.388232)">0.54 N  (&gt; 0.38 N limit)</text>
+   </g>
+   <g id="line2d_9">
+    <path d="M 47.980909 382.496951 
+L 327.723636 382.496951 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="49.411818" y="394.965483" transform="rotate(-0 49.411818 394.965483)">Motion Roughness / SPARC</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b45309" x="326.292727" y="394.926921" transform="rotate(-0 326.292727 394.926921)">0.043  |  -378.4</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #991b1b" transform="translate(92.728523 438.858558)">LIMITATION: Memorizes 3 fixed pairs only;</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #991b1b" transform="translate(102.593523 447.879308)">slow, high grip forces, fails zero-shot.</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #e2e8f0" x="413.578182" y="101.075905" transform="rotate(-0 413.578182 101.075905)">2. REAL-VIDEO RL  •  NO BC IN LOOP</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="413.578182" y="124.891297" transform="rotate(-0 413.578182 124.891297)">Real-dVRK XIRL/TCC + SAC/SIL2</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f1f5f9" x="413.578182" y="145.297012" transform="rotate(-0 413.578182 145.297012)">Frozen real-video progress reward + autonomous skill RL</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #047857" x="415.009091" y="178.210704" transform="rotate(-0 415.009091 178.210704)">What Changes (+XIRL / RL)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="415.009091" y="197.945305" transform="rotate(-0 415.009091 197.945305)">• Visual XIRL/TCC trained on real dVRK surgeon videos</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="415.009091" y="218.577744" transform="rotate(-0 415.009091 218.577744)">• 96×96 crop + Monotonic-φ prevents reward hacking</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="415.009091" y="239.210183" transform="rotate(-0 415.009091 239.210183)">• Discrete SAC + filtered SIL2 over 7 motor skills</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="415.009091" y="259.842622" transform="rotate(-0 415.009091 259.842622)">• 100% autonomous at inference (zero BC / teacher)</text>
+   </g>
+   <g id="line2d_10">
+    <path d="M 413.578182 271.86439 
+L 701.906364 271.86439 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #34d399; stroke-opacity: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="415.009091" y="289.889648" transform="rotate(-0 415.009091 289.889648)">Verified Evaluation Results</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="419.301818" y="312.435727" transform="rotate(-0 419.301818 312.435727)">Virgin 36-Ep Success</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #047857" x="696.182727" y="312.490915" transform="rotate(-0 696.182727 312.490915)">31 / 36  (86.1%, 1F)</text>
+   </g>
+   <g id="line2d_11">
+    <path d="M 417.870909 320.599634 
+L 697.613636 320.599634 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="419.301818" y="333.068166" transform="rotate(-0 419.301818 333.068166)">Zero-Shot Unseen (98751)</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #047857" x="696.182727" y="333.123354" transform="rotate(-0 696.182727 333.123354)">9 / 12  (75.0%)</text>
+   </g>
+   <g id="line2d_12">
+    <path d="M 417.870909 341.232073 
+L 697.613636 341.232073 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="419.301818" y="353.700605" transform="rotate(-0 419.301818 353.700605)">Median Episode Time</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #047857" x="696.182727" y="353.755793" transform="rotate(-0 696.182727 353.755793)">35.2 s  (-45% faster!)</text>
+   </g>
+   <g id="line2d_13">
+    <path d="M 417.870909 361.864512 
+L 697.613636 361.864512 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="419.301818" y="374.333044" transform="rotate(-0 419.301818 374.333044)">Peak Grip Force (98701)</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d97706" x="696.182727" y="374.388232" transform="rotate(-0 696.182727 374.388232)">0.35–0.40 N  (1.01N DR)</text>
+   </g>
+   <g id="line2d_14">
+    <path d="M 417.870909 382.496951 
+L 697.613636 382.496951 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="419.301818" y="394.965483" transform="rotate(-0 419.301818 394.965483)">Motion Roughness / SPARC</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #dc2626" x="696.182727" y="394.926921" transform="rotate(-0 696.182727 394.926921)">0.064 (jerky) | -255.1</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #92400e" transform="translate(461.994773 438.858558)">GAIN &amp; GAP: Fast &amp; generalizes zero-shot,</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #92400e" transform="translate(460.326648 447.879308)">but abrupt skill jumps &amp; higher peak force.</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #e2e8f0" x="783.468182" y="101.075905" transform="rotate(-0 783.468182 101.075905)">3. FINAL POLICY  •  EXPERT-SAFE FT</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="783.468182" y="124.846766" transform="rotate(-0 783.468182 124.846766)">Phase-Aware Fine-Tuning (Stage-3 v2)</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f1f5f9" x="783.468182" y="145.297012" transform="rotate(-0 783.468182 145.297012)">Real-surgeon kinematics &amp; safety modulator over Stage-2</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b21b6" x="784.899091" y="178.210704" transform="rotate(-0 784.899091 178.210704)">What Changes (+Safety Modulator)</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="784.899091" y="197.945305" transform="rotate(-0 784.899091 197.945305)">• 4D continuous modulator head over frozen Stage-2</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="784.899091" y="218.577744" transform="rotate(-0 784.899091 218.577744)">• Phase-aware speed: fast free-space, slow near peg</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="784.899091" y="239.210183" transform="rotate(-0 784.899091 239.210183)">• Smooth filter + 15-step skill ramp + slew limiter</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="784.899091" y="259.842622" transform="rotate(-0 784.899091 259.842622)">• Active gentle grip cap (~0.27 N) + real SPARC target</text>
+   </g>
+   <g id="line2d_15">
+    <path d="M 783.468182 271.86439 
+L 1071.796364 271.86439 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #8b5cf6; stroke-opacity: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="784.899091" y="289.889648" transform="rotate(-0 784.899091 289.889648)">Verified Evaluation Results</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="789.191818" y="312.435727" transform="rotate(-0 789.191818 312.435727)">Virgin 36-Ep Success</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5b21b6" x="1066.072727" y="312.490915" transform="rotate(-0 1066.072727 312.490915)">34 / 36  (94.4%, 1F)</text>
+   </g>
+   <g id="line2d_16">
+    <path d="M 787.760909 320.599634 
+L 1067.503636 320.599634 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="789.191818" y="333.068166" transform="rotate(-0 789.191818 333.068166)">Zero-Shot &amp; Max-DR</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5b21b6" x="1066.072727" y="333.123354" transform="rotate(-0 1066.072727 333.123354)">12/12 (100%) &amp; 12/12!</text>
+   </g>
+   <g id="line2d_17">
+    <path d="M 787.760909 341.232073 
+L 1067.503636 341.232073 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="789.191818" y="353.700605" transform="rotate(-0 789.191818 353.700605)">Median Episode Time</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #047857" x="1066.072727" y="353.755793" transform="rotate(-0 1066.072727 353.755793)">36.9 s  (-43% vs BC)</text>
+   </g>
+   <g id="line2d_18">
+    <path d="M 787.760909 361.864512 
+L 1067.503636 361.864512 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="789.191818" y="374.333044" transform="rotate(-0 789.191818 374.333044)">Peak Grip Force (Succ)</text>
+   </g>
+   <g id="text_60">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #047857" x="1066.072727" y="374.388232" transform="rotate(-0 1066.072727 374.388232)">0.27–0.29 N  (0.0 N·s)</text>
+   </g>
+   <g id="line2d_19">
+    <path d="M 787.760909 382.496951 
+L 1067.503636 382.496951 
+" clip-path="url(#p733a3168e5)" style="fill: none; stroke: #f1f5f9; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="789.191818" y="394.965483" transform="rotate(-0 789.191818 394.965483)">Motion Roughness / SPARC</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #047857" x="1066.072727" y="394.926921" transform="rotate(-0 1066.072727 394.926921)">0.012 (-81%) | -215.2*</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #14532d" transform="translate(820.284773 438.889808)">BREAKTHROUGH: Best success, 100% zero-shot</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #14532d" transform="translate(823.895398 447.848058)">&amp; Max-DR, gentle force, surgeon-level SPARC.</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a78bfa" x="149.217727" y="535.460875" transform="rotate(-0 149.217727 535.460875)">0% → 100%</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(105.853727 552.925576)">Zero-Shot Unseen Pairs</text>
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(94.395868 561.211957)">(0/12 BC → 12/12 Stage-3 v2)</text>
+   </g>
+   <g id="text_66">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #34d399" x="354.553182" y="535.460875" transform="rotate(-0 354.553182 535.460875)">66.7% → 94.4%</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(314.975322 552.925576)">Aggregate Virgin Test</text>
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(297.377197 561.211957)">(24/36 BC → 34/36 Stage-3 v2)</text>
+   </g>
+   <g id="text_68">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #38bdf8" x="559.888636" y="535.460875" transform="rotate(-0 559.888636 535.460875)">-43% Time</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(517.797089 552.925576)">Faster Execution vs BC</text>
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(513.820168 561.211957)">(65.3 s → 36.9 s median)</text>
+   </g>
+   <g id="text_70">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4ade80" x="765.224091" y="535.460875" transform="rotate(-0 765.224091 535.460875)">-50% Force</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(724.790607 552.925576)">Peak Grip Force vs BC</text>
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(714.135185 561.211957)">(0.54 N → 0.27 N, 0 excess)</text>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #fbbf24" x="970.559545" y="535.415562" transform="rotate(-0 970.559545 535.415562)">-81% Roughness</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(909.514749 552.803245)">Smoother Commands vs Stage-2</text>
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; fill: #e2e8f0" transform="translate(910.639202 561.128476)">(0.064 → 0.012 | SPARC -215.2*)</text>
+   </g>
+   <g id="text_74">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #64748b" x="558.1" y="586.977824" transform="rotate(-0 558.1 586.977824)">*Real dVRK human surgeon benchmark SPARC = -215.2 (matched within 0.5% by Stage-3 v2). All simulation policies use locked Isaac physics + assisted guards.</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 348.325705 259.769512 
+Q 372.797746 259.769512 395.071399 259.769512 
+" style="fill: none; stroke: #047857; stroke-width: 3; stroke-linecap: round"/>
+    <path d="M 390.571399 255.569512 
+L 395.071399 259.769512 
+L 390.571399 263.969512 
+z
+" style="fill: #047857; stroke: #047857; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 718.215705 259.769512 
+Q 742.687746 259.769512 764.961399 259.769512 
+" style="fill: none; stroke: #5b21b6; stroke-width: 3; stroke-linecap: round"/>
+    <path d="M 760.461399 255.569512 
+L 764.961399 259.769512 
+L 760.461399 263.969512 
+z
+" style="fill: #5b21b6; stroke: #5b21b6; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="text_75">
+    <g id="patch_20">
+     <path d="M 348.296882 232.511005 
+L 397.297663 232.511005 
+Q 398.815663 232.511005 398.815663 230.993005 
+L 398.815663 208.862117 
+Q 398.815663 207.344117 397.297663 207.344117 
+L 348.296882 207.344117 
+Q 346.778882 207.344117 346.778882 208.862117 
+L 346.778882 230.993005 
+Q 346.778882 232.511005 348.296882 232.511005 
+z
+" style="fill: #ffffff; stroke: #047857; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'DejaVu Sans'; fill: #047857" transform="translate(348.296882 214.105039)">+ Real-dVRK</text>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'DejaVu Sans'; fill: #047857" transform="translate(350.985726 221.83153)">Visual XIRL</text>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'DejaVu Sans'; fill: #047857" transform="translate(354.205007 229.55802)">&amp; Skill RL</text>
+   </g>
+   <g id="text_76">
+    <g id="patch_21">
+     <path d="M 718.859632 232.537958 
+L 766.514913 232.537958 
+Q 768.032913 232.537958 768.032913 231.019958 
+L 768.032913 208.781258 
+Q 768.032913 207.263258 766.514913 207.263258 
+L 718.859632 207.263258 
+Q 717.341632 207.263258 717.341632 208.781258 
+L 717.341632 231.019958 
+Q 717.341632 232.537958 718.859632 232.537958 
+z
+" style="fill: #ffffff; stroke: #5b21b6; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'DejaVu Sans'; fill: #5b21b6" transform="translate(722.317718 214.02418)">+ Surgeon</text>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'DejaVu Sans'; fill: #5b21b6" transform="translate(725.926202 221.804577)">Safety &amp;</text>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'DejaVu Sans'; fill: #5b21b6" transform="translate(718.859632 229.584973)">Smoothness</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p733a3168e5">
+   <rect x="7.2" y="7.2" width="1101.8" height="583.4"/>
+  </clipPath>
+ </defs>
+</svg>
