@@ -1147,20 +1147,34 @@ Evoluzione decisiva dello Stage-3: modulatore continuo 4D *phase-aware* (`free_s
   - **Versione completa 1× real-time (`1280×940`, 25 fps, `368,48 s`)**: [real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr.mp4) (SHA256 `8fe4edb625d9d92632f08abb33d1929fb1678ec1327e2dcc4cc195eec7597de8`), [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr_metadata.json)
   - **Versione griglia 2×3 sincronizzata (`1920×922`, 25 fps, `92,48 s`)**: [real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr_grid2x3.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr_grid2x3.mp4) (SHA256 `2ff7e978a5553137a26fb31d54fd716faa70744e869d9061c7be95cb5444074d`), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr_grid2x3_metadata.json)
 
-- **Galleria completa per revisione con il professore (12 visualizzazioni: infografica pipeline moderna + diagramma vettoriale infrastruttura + schema progressione 3 stadi `BC → XIRL RL → Expert-Safe FT` + 9 plot aggiornati)**:
-  - Slide-deck PDF unico (12 slide landscape): [professor_plot_gallery.pdf](analysis_plots/professor_plot_gallery.pdf) (SHA256 `06d5bdb7012a72a4a310aa51ff11d79c5e673b90b2bbb8ac6bf3b1682548a6ad`)
-  - Schema progressione 3 stadi: [01b_comparison_progression_schema.png](analysis_plots/plots/01b_comparison_progression_schema.png) ([PDF](analysis_plots/plots/01b_comparison_progression_schema.pdf))
-  - Cartella singoli PNG 300 DPI + PDF vettoriali: [analysis_plots/plots/](analysis_plots/plots/) (script: [generate_gallery.py](analysis_plots/generate_gallery.py), [generate_comparison_schema.py](analysis_plots/generate_comparison_schema.py), [build_gallery_pdf.py](analysis_plots/build_gallery_pdf.py))
+## Stage-3 v3 Bimanual-Coordinated Expert-Safe RL (`real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01`), 19 dicembre 2026
 
-Per scaricare i nuovi video `6/6` Stage-3 v2 (griglia 2×3 da 54 s e versione completa 1×), la galleria PDF aggiornata a 12 slide, il confronto 3-colonne v2 e il PDF del paper dal Dell tramite SSH (dal terminale del Mac):
+Nuova estensione bimanuale costruita sopra Stage-3 v2 (`bc_policy_in_loop=false`, `teacher_at_inference=false`, zero modifiche ai file bloccati `SIL2`) per colmare il divario di coordinazione bimanuale emerso dall'audit di letteratura (`GEARS` / `Hung APMs`: `Bimanual Ratio = 0,02` sequenziale vs `0,34` del chirurgo reale dVRK):
+
+- **Meccanismo (`BimanualPhaseAwareSkillExecutor`)**: introduce due sovrapposizioni protette da clearance gate (`≥ 22 mm` pre-handover, `≥ 18 mm` post-handover) — (1) pre-posizionamento anticipato di PSM2 sopra il punto di handover mentre PSM1 solleva e trasporta, e (2) avvio concorrente del transito ad alta quota (`cur_bot ≥ 45 mm`) mentre PSM1 si ritira — seguite da adattamento RL warm-started (`120k` interazioni **esclusivamente su `98507`**, `critic_warmup=150`, modulatore 4D congelato).
+- **Confronto controllato a 3 livelli (`max_abs_error = 0.0`)**:
+  - **Test vergine `98701`**: **Stage-3 v3 Bimanual RL `11/12` (`91,7%`), `0/12` fallimenti fisici** (vs `10/12` plug-in senza RL e `11/12 [1 fail]` Stage-3 v2), tempo medio sui successi **`35,6 s`** (`31,4–33,5 s` su tutti gli 8/8 `L5/L6`, **`−50%` vs BC `71,1 s`** e **`−4,5 s` vs v2**), **`Bimanual Ratio = 0,18`** (**`9×`** vs `0,02`), **`FTP = 6,18 N·s`** (**`−67%` vs BC**, `0,000 N·s` excess), **`SPARC = -180,3`**, forza massima **`0,273 N`**.
+  - **Zero-shot unseen cross-pairs `98751`**: **Stage-3 v3 Plug-in `7/12` (`0` fail) → Stage-3 v3 RL `8/12` (`0` fail, `L5->R1: 4/4` in `31,5–32,5 s`, `L4->R2: 3/4`, `Biman = 0,19`)** — mostra il trade-off scientifico pulito rispetto a **Stage-3 v2 Sequential (`12/12`)** dovuto allo shift di `prox_t1p` su `L6->R2` mai visto.
+- **Checkpoint & Manifest SHA256**: [manifest.json](logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01/manifest.json) (`policy.pt` SHA256 `36bdfcccc0c0489d76429f65f8245f0318da55b61059ba37394babeda858eb7a`).
+- **Video frontale certificato Stage-3 v3 Bimanual RL (`L5->R2`, `32,01 s` [−4,91 s vs v2, −50% vs BC], `Fmax = 0,255 N`, `FTP = 5,69 N·s`, `Biman = 0,17`, `SPARC = -170,9`)**:
+  - Video: [real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01.mp4](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01.mp4) (SHA256 `8899adc4d4007584ba7d6d736d6752970e17e00f795a20ae5c5b9e42c96b2615`), [evaluation.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01.evaluation.json), [metadata.json](logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01_metadata.json)
+- **Video comparativo affiancato 2 colonne (`Stage-3 v2 Sequential` vs `Stage-3 v3 Bimanual RL`, identico reset `L5->R2`, scie di forza + grafico live velocità bimanuale + badge `BOTH ARMS ACTIVE`)**:
+  - Video verificato v2: [comparison_stage3_v2_seq_vs_v3_bimanual_20261219_01_v2.mp4](logs/grasp_v2/videos/comparison_stage3_v2_seq_vs_v3_bimanual_20261219_01_v2.mp4) (SHA256 `d5580b7098d255c4ae0b939c260c012e6e44bea79bc1ecab4bd52267df6b1ad9`), [metadata.json](logs/grasp_v2/videos/comparison_stage3_v2_seq_vs_v3_bimanual_20261219_01_v2_metadata.json)
+
+- **Galleria completa per revisione con il professore (14 visualizzazioni, TUTTI i plot e schemi esportati anche in `.svg` vettoriale puro, inclusi l'audit di letteratura `11_literature_surgical_audit.svg` e il confronto bimanuale `12_bimanual_v3_comparison.svg`)**:
+  - Slide-deck PDF unico (14 slide landscape): [professor_plot_gallery.pdf](analysis_plots/professor_plot_gallery.pdf) (SHA256 `4e485eafa2cd4d2eb52891bb9a4d2612d9b6c40dbc9eee1e31da0aaf1cfefbc9`)
+  - Confronto bimanuale SVG: [12_bimanual_v3_comparison.svg](analysis_plots/plots/12_bimanual_v3_comparison.svg) | Audit letteratura SVG: [11_literature_surgical_audit.svg](analysis_plots/plots/11_literature_surgical_audit.svg) | Schema progressione 3 stadi SVG: [01b_comparison_progression_schema.svg](analysis_plots/plots/01b_comparison_progression_schema.svg)
+  - Cartella singoli `.svg` vettoriali + PNG 300 DPI + PDF: [analysis_plots/plots/](analysis_plots/plots/)
+
+Per scaricare i nuovi video bimanuali (`v2 vs v3` affiancato e `v3` certificato), il video `6/6` Stage-3 v2 (griglia 2×3 da 54 s), la galleria PDF aggiornata a 14 slide e gli `.svg` vettoriali dal Dell tramite SSH (dal terminale del Mac):
 
 ```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_stage3_v2_seq_vs_v3_bimanual_20261219_01_v2.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_6of6_grid2x3.mp4 ~/Downloads/
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_6of6.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/professor_plot_gallery.pdf ~/Downloads/
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/01b_comparison_progression_schema.png ~/Downloads/
+scp "francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/*.svg" ~/Downloads/pegtransfer_svg/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4 ~/Downloads/
-scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01_multipos_maxdr_grid2x3.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/paper/main.pdf ~/Downloads/
 ```
 

@@ -1,0 +1,11 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_stage3_v2_seq_vs_v3_bimanual_20261219_01_v2.mp4",
+  "video_sha256": "d5580b7098d255c4ae0b939c260c012e6e44bea79bc1ecab4bd52267df6b1ad9",
+  "v2_video_sha256": "e01f5dc7ebe285c2060c984abe38c9fd34da3f41122eec87ea4435eedb5f9fb3",
+  "v3_video_sha256": "8899adc4d4007584ba7d6d736d6752970e17e00f795a20ae5c5b9e42c96b2615",
+  "v2_duration_s": 36.91,
+  "v3_duration_s": 32.0,
+  "frames": 985,
+  "duration_s": 39.4,
+  "decoded_full_video": true
+}

@@ -1,0 +1,23 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01.mp4",
+  "video_sha256": "8899adc4d4007584ba7d6d736d6752970e17e00f795a20ae5c5b9e42c96b2615",
+  "report_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01.evaluation.json",
+  "report_sha256": "1cef2b31bcb56165b60101555eff8258f3cb1d81212025daa416eab1f44c4bcc",
+  "decoded_full_video": true,
+  "checkpoint_name": "real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01",
+  "checkpoint_dir": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_bimanual_v3_20261219_01",
+  "checkpoint_manifest_sha256": "ae339863cf739b113833fb716f1cdca5334cad3282cbcc0f32daeb246d89287e",
+  "policy_sha256": "36bdfcccc0c0489d76429f65f8245f0318da55b61059ba37394babeda858eb7a",
+  "config_sha256": "0ee6601b622a07111a1a0409153585ed1c5951efc23f8a5dc3eac81948541e9e",
+  "real_visual_tcc_bundle_sha256": "49f1e936db63e83c19f2936f4fcc14c7876aef38d8080ae19bee7e8944636e4b",
+  "bc_policy_in_loop": false,
+  "teacher_at_inference": false,
+  "bimanual_overlap_enabled": true,
+  "duration_s": 32.01,
+  "peak_force_n": 0.2545914947986603,
+  "bimanual_ratio": 0.17238805970149254,
+  "ftp_total_ns": 5.687364186290652,
+  "sparc_mean": -170.89003900504014,
+  "success": 1,
+  "episodes": 1
+}
