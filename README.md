@@ -1140,9 +1140,14 @@ Evoluzione decisiva dello Stage-3: modulatore continuo 4D *phase-aware* (`free_s
   - Video: [comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4](logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4) (SHA256 `30200b476e35843d25d98a0422f6f52bcc9817dab1a56e9e861839b41b375f17`)
   - Metadati SHA256: [comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01_metadata.json](logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01_metadata.json)
 
-Per scaricare i nuovi video (confronto 3-colonne v2 con tutte le scie + HUD chiaro, Stage-3 v2 certificato, High-DR 6/6 multi-posizione e PDF del paper) dal Dell tramite SSH (dal terminale del Mac):
+- **Galleria completa per revisione con il professore (11 visualizzazioni: infografica pipeline moderna + diagramma vettoriale infrastruttura + 9 plot aggiornati con Stage-3 v2, High-DR, profili 100 Hz, distribuzioni SPARC/forza/roughness, mappa spaziale della board e heatmap robustness)**:
+  - Slide-deck PDF unico (11 slide landscape): [professor_plot_gallery.pdf](analysis_plots/professor_plot_gallery.pdf) (SHA256 `456c4738a63cccf6407ff6e1477594afeba71a0f2fcfdcb9179a62e985e3cc18`)
+  - Cartella singoli PNG 300 DPI + PDF vettoriali: [analysis_plots/plots/](analysis_plots/plots/) (script: [generate_gallery.py](analysis_plots/generate_gallery.py), [build_gallery_pdf.py](analysis_plots/build_gallery_pdf.py))
+
+Per scaricare la galleria PDF (11 slide), i nuovi video (confronto 3-colonne v2 con tutte le scie + HUD chiaro, Stage-3 v2 certificato, High-DR 6/6 multi-posizione) e il PDF del paper dal Dell tramite SSH (dal terminale del Mac):
 
 ```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/professor_plot_gallery.pdf ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_bc_vs_xirl_vs_expertsafe_v2_20261218_01.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_expert_safe_v2_20261218_01.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/real_dvrk_visual_tcc_highdr_multiconfig_rl_20261218_01_v2.mp4 ~/Downloads/

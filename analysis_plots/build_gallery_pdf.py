@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Compile all 11 Professor Review Gallery visuals into a single landscape slide-deck PDF via headless Chrome."""
+import base64
+import subprocess
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+PLOTS = BASE / 'plots'
+
+SLIDES = [
+    ('00_pipeline_infographic_modern.jpg',
+     'Slide 1 / 11 — Modern Illustrated Pipeline Infographic (Presentation / Keynote Style)',
+     'Visual overview of the 4-stage Real-to-Sim pipeline from 8 real dVRK endoscopic videos + 100 Hz kinematics to Stage-3 v2 Phase-Aware Expert-Safe control.'),
+    ('01_pipeline_infrastructure_vector.png',
+     'Slide 2 / 11 — Technical Vector Infrastructure Diagram (IEEE / Paper Fig. 1 Style)',
+     'Exact technical architecture with stage KPIs, zero-sim-frame provenance, and real-surgeon SPARC/LDLJ/slowdown feedback bus.'),
+    ('02_multisplit_benchmark_updated.png',
+     'Slide 3 / 11 — Complete Multi-Split Benchmark (Virgin 98701, 98702, Unseen 98751 & Max-DR 1.0mm/5°)',
+     'Stage-3 v2 reaches 34/36 (94.4%) aggregate virgin success (only 1 failure), 12/12 (100%) zero-shot on unseen cross-pairs, and 12/12 (100%) at max physical hole clearance.'),
+    ('03_pareto_breakthrough.png',
+     'Slide 4 / 11 — Pareto Breakthrough: Task Generalization vs. Gentle Force & Command Smoothness',
+     'Shows how Stage-3 v2 breaks the safety-vs-completion trade-off of Stage-3 v1, jumping into the ideal corner (94.4% virgin, 100% unseen, 0.27 N peak force, -81% roughness).'),
+    ('04_100hz_synchronized_profiles.png',
+     'Slide 5 / 11 — 100 Hz Synchronized Physics Profiles (Identical L5 → R2 Reset: BC vs. Stage-2 vs. Stage-3 v2)',
+     'Direct step-by-step telemetry: BC spikes to 0.54 N (>0.38 N limit), Stage-2 has skill-transition Δu spikes (RMS 0.064), Stage-3 v2 cruises at 0.27 N with flat Δu (RMS 0.012).'),
+    ('05_radar_and_force_trajectories.png',
+     'Slide 6 / 11 — 6-Axis Surgical Radar Profile & Force-Colored Top-Down Trajectory Map',
+     'Stage-3 v2 encloses every performance, generalization, force, and smoothness axis; top-down map contrasts Stage-3 v2 emerald-green path against BC high-force zones.'),
+    ('06_surgical_metrics_distributions.png',
+     'Slide 7 / 11 — Episode-Level Distributions: Force, Command Roughness & Real-Surgeon SPARC Alignment',
+     'All 11–12 successful episodes of Stage-3 v2 cluster tightly below 0.29 N and 0.017 roughness, aligning SPARC (-215.2 / -216.2) within 0.5% of the real dVRK surgeon (-215.2).'),
+    ('07_robustness_generalization_heatmap.png',
+     'Slide 8 / 11 — Comprehensive Robustness & Generalization Matrix Across Policies & Stress Tests',
+     'Executive heatmap comparing all 6 policies across standard virgin splits, zero-shot unseen cross-pairs, max-clearance DR (1.0mm/5°), and 6-pair full-board video tests.'),
+    ('08_pegboard_spatial_map.png',
+     'Slide 9 / 11 — Pegboard Spatial Reachability Audit (CUDA IK) & Multi-Pair Generalization Map',
+     'Top-down 12-post board geometry showing verified CUDA IK reachable posts (err=0.000 mm), L2 wrist-roll boundary, 12/12 zero-shot cross-pairs, and High-DR far-post diagonals (L1→R4, L3→R2).'),
+    ('09_domain_gap_and_monotonic_phi.png',
+     'Slide 10 / 11 — Offline Real-to-Sim Domain-Gap Audit & Monotonic Progress Filter',
+     'Why PCA(16) + delta_init + 96×96 + monotonic φ̃_t avoids ResNet18 no-PCA overfitting (-0.674) and HD224 empty-arm shaft reward hacking (0/12 online RL).'),
+    ('10_ablation_and_speed.png',
+     'Slide 11 / 11 — Complete Controlled Ablation Ladder (98701) & Execution Speed vs. BC & Real Surgeon',
+     'Every component quantified on identical resets (BC-only 0/12, Pure TCC 0/12, HD224 0/12, Sparse 8/12, Sim-TCC 10/12, Stage-2 11/12, Stage-3 v2 11/12 + 0.27 N + 43% faster than BC).'),
+]
+
+
+def data_uri(fname: str) -> str:
+    p = PLOTS / fname
+    mime = 'image/jpeg' if p.suffix.lower() in ('.jpg', '.jpeg') else 'image/png'
+    return f'data:{mime};base64,' + base64.b64encode(p.read_bytes()).decode('ascii')
+
+
+def main():
+    pages_html = []
+    for fname, title, caption in SLIDES:
+        uri = data_uri(fname)
+        pages_html.append(f"""
+        <section class="slide">
+          <div class="slide-header">
+            <div class="slide-title">{title}</div>
+            <div class="slide-tag">luigimuratore/PegTransfer &nbsp;•&nbsp; Professor Review Gallery</div>
+          </div>
+          <div class="slide-img-wrap">
+            <img src="{uri}" alt="{fname}"/>
+          </div>
+          <div class="slide-caption"><b>Takeaway:</b> {caption} &nbsp; <span class="fname">({fname})</span></div>
+        </section>
+        """)
+
+    html = f"""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+  @page {{ size: 13.33in 7.5in; margin: 0; }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; background: white; color: #0F172A; }}
+  .slide {{
+    width: 13.33in; height: 7.5in;
+    padding: 0.32in 0.42in 0.26in 0.42in;
+    display: flex; flex-direction: column; justify-content: space-between;
+    page-break-after: always; break-after: page;
+  }}
+  .slide:last-child {{ page-break-after: auto; break-after: auto; }}
+  .slide-header {{
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px;
+  }}
+  .slide-title {{ font-size: 14.5pt; font-weight: 700; color: #0F172A; }}
+  .slide-tag {{ font-size: 9pt; color: #64748B; font-weight: 600; }}
+  .slide-img-wrap {{
+    flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }}
+  .slide-img-wrap img {{
+    max-width: 100%; max-height: 5.75in; object-fit: contain;
+  }}
+  .slide-caption {{
+    margin-top: 8px; padding: 8px 12px; background: #F8FAFC;
+    border-left: 4px solid #6D28D9; border-radius: 4px;
+    font-size: 9.8pt; line-height: 1.3; color: #1E293B;
+  }}
+  .fname {{ color: #64748B; font-family: monospace; font-size: 8.5pt; }}
+</style>
+</head>
+<body>
+{''.join(pages_html)}
+</body>
+</html>
+"""
+    html_p = BASE / '_gallery_slides.html'
+    pdf_p = BASE / 'professor_plot_gallery.pdf'
+    html_p.write_text(html, encoding='utf-8')
+    subprocess.check_call([
+        'google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox',
+        '--no-pdf-header-footer', f'--print-to-pdf={pdf_p}', html_p.as_uri(),
+    ])
+    html_p.unlink(missing_ok=True)
+    print('Built 11-slide Professor Review Gallery PDF ->', pdf_p, f'({pdf_p.stat().st_size / 1024:.1f} KiB)')
+
+
+if __name__ == '__main__':
+    main()
