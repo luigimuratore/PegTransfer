@@ -1,0 +1,1280 @@
+{
+  "scene_assets": "data/checkpoint14/assets_v7_cadiere_posts25mm",
+  "donor_base_m": [
+    -0.07,
+    0.0,
+    0.2008
+  ],
+  "receiver_base_m": [
+    0.07,
+    0.0,
+    0.15
+  ],
+  "note": "Exact grasped-peg bounded USD-IK audit (rel0_grasp/q0_grasp_rel and rel1_grasp/q1_grasp_rel). Physical scene untouched.",
+  "recommended_shift_mm": -15,
+  "recommended_feasible_posts": 12,
+  "recommended_min_margin_pct": 3.7,
+  "sweep": [
+    {
+      "dx_mm": -30,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 9.4,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 11.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.03,
+          "feasible": true,
+          "min_joint_margin_pct": 9.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 12.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 35.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 35.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.8,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.7,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 18.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 19.3,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": -25,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 12.4,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 14.1,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 12.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 15.5,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.1,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 13.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 14.6,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": -20,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 15.4,
+      "min_right_margin_pct": 0.2,
+      "min_overall_margin_pct": 0.2,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 16.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 15.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 18.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.6,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.1,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 3.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 8.5,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 8.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": -15,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 18.4,
+      "min_right_margin_pct": 3.7,
+      "min_overall_margin_pct": 3.7,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 19.6,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 18.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 40.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.8,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 40.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 4.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 7.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 3.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 3.8,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": -10,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 21.4,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 22.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 21.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 40.4,
+          "limiting_joint": "psm_pitch_end_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.6,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 40.4,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 9.6,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 11.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.7,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 23.8,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": -5,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 24.3,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 25.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 24.3,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 26.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.6,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.6,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.6,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 15.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 16.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 24.1,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 24.1,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 0,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 27.2,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 28.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.03,
+          "feasible": true,
+          "min_joint_margin_pct": 27.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 29.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.7,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.7,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.7,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 21.1,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 21.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 24.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 24.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 5,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 30.2,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 32.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 30.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 32.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.9,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.9,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.9,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 21.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 21.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 25.1,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 24.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 10,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 33.0,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.8,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 33.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.8,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.1,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.1,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.1,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.7,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.7,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 21.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 18.8,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 15,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 35.9,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.6,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 35.9,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.6,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 36.3,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 36.3,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 36.3,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.3,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.3,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 16.6,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 15.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 20,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 35.5,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.3,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 37.8,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 35.5,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 35.5,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 35.5,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.2,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 12.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 9.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 25,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 34.7,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.9,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 38.5,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.9,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.7,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.7,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.7,
+          "limiting_joint": "psm_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.1,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.1,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 8.7,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 4.2,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    },
+    {
+      "dx_mm": 30,
+      "feasible_count": 12,
+      "total_posts": 12,
+      "max_error_mm": 0.0,
+      "min_left_margin_pct": 33.4,
+      "min_right_margin_pct": 0.0,
+      "min_overall_margin_pct": 0.0,
+      "left_grasp": {
+        "L1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 40.3,
+          "limiting_joint": "psm_pitch_end_joint"
+        },
+        "L2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 39.3,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "L3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 40.4,
+          "limiting_joint": "psm_pitch_end_joint"
+        },
+        "L4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 33.4,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "L5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 34.0,
+          "limiting_joint": "psm_yaw_joint"
+        },
+        "L6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 33.5,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      },
+      "right_insert": {
+        "R1": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.3,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R2": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 20.3,
+          "limiting_joint": "psm_main_insertion_joint"
+        },
+        "R3": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 5.3,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R4": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.02,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R5": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        },
+        "R6": {
+          "error_mm": 0.0,
+          "tilt_deg": 0.0,
+          "feasible": true,
+          "min_joint_margin_pct": 0.0,
+          "limiting_joint": "psm_tool_yaw_joint"
+        }
+      }
+    }
+  ]
+}

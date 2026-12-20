@@ -1178,6 +1178,46 @@ scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/gr
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/paper/main.pdf ~/Downloads/
 ```
 
+## Avanzamenti Pre-Gennaio: Stage-3 v3.1 Decoupled Bimanual, Hard Safety Shield CBF-QP, `SafeSurg-Bench` e Kit Chirurgo Esperto (20 dicembre 2026)
+
+Quattro workstream completati senza modificare `paper/` né i 4 sorgenti bloccati `SIL2`, e senza sovrascrivere alcun checkpoint o video precedente:
+
+1. **Stage-3 v3.1 — Fix Gerarchico Obs-Decoupling Bimanuale (`--decouple-pre-handover-obs`, zero retraining)**:
+   - Mantiene `obs_21[18]` (`prox_t1p`) sul riferimento nominale `home_tip1` finché l'actor discreto non seleziona `GRASP_1`, eliminando lo shift indotto dal pre-posizionamento di PSM2 sul checkpoint archiviato `real_dvrk_visual_tcc_expert_safe_v2_20261218_01`.
+   - **Risultati verificati su `n = 36` episodi vergini/unseen (`max_abs_error = 0.0`, `0/36` fallimenti fisici)**:
+     - **Virgin `98701`**: **`12/12` (`100,0%`), `0` fail, `0` TO**, `36,64 s`, `Fmax = 0,278 N`, `FTP = 6,27 N·s`, `Biman = 0,182`, `dMin = 9,11 mm`, `SPARC = -178,5`.
+     - **Cross-Seed Virgin `98702`**: **`11/12` (`91,7%`), `0` fail, `1` TO**, `35,55 s`, `Fmax = 0,275 N`, `FTP = 6,32 N·s`, `Biman = 0,181`, `SPARC = -176,0`.
+     - **Unseen Cross-Pairs `98751`**: **`9/12` (`75,0%`), `0` fail, `3` TO** (da `7/12` plug-in e `8/12` v3 RL; `L5->R1 4/4` in `32,4 s`, `L6->R2 4/4` in `33,6 s`).
+   - Riepilogo SVG vettoriale: [12b_bimanual_v3p1_decoupled_summary.svg](analysis_plots/plots/12b_bimanual_v3p1_decoupled_summary.svg).
+
+2. **Prototipo Paper 2 — Hard Safety Shield CBF-QP a 100 Hz + Ostacolo Anatomico Virtuale 3D + Visibility Barrier (`OOV = 0%`)**:
+   - Modulo deterministico a 100 Hz ([surgical_cbf_shield.py](tools/peg_grasp_v2/surgical_cbf_shield.py), test unitari `4/4` in [test_surgical_cbf_shield.py](tools/peg_grasp_v2/test_surgical_cbf_shield.py)) con solver Dykstra CBF-QP, glide tangenziale goal-aware + dorsale (`+Z`), Inter-Tool CBF e barriera di visibilità endoscopica analitica.
+   - **Confronto controllato su Virgin `98701` (`n = 12`, ostacolo anatomico sferico virtuale `r = 11 mm`, margine `3,5 mm` lungo il corridoio di transito `[22, 2, 64] mm`, zero retraining)** ([paired_cbf_comparison.json](logs/grasp_v2/irl_cbf_obstacle_exp_98701_20261220_03/paired_cbf_comparison.json)):
+     - **Unshielded Stage-3 v3.1**: `12/12` successi ma **`8/12` (`66,7%`) episodi penetrano l'organo virtuale** (fino a **`10,11 mm`** di penetrazione, media `1,32 s` dentro l'organo).
+     - **CBF-QP Shielded Stage-3 v3.1 (100 Hz)**: **`11/12` (`91,7%`) successi (`0` fail)** con **`0/12` (`0,0%`) penetrazioni dell'organo** (`0,00 mm` penetrazione, clearance minima **`+0,79 mm`**, media **`+5,67 mm`**), **`OOV = 0,0%`** (`0` step fuori FOV), overhead temporale solo **`+1,0 s`** (`37,34 s` vs `36,33 s`), `SPARC = -178,8` invariato e intervento medio `11,3%` (`1,2%` sugli episodi lontani `L6->R1`).
+   - **Video comparativo frontale 2 colonne (`Unshielded` vs `CBF-QP Hard Safety Shield`, `L5->R2`, `1290×492`, 25 fps, `32,68 s`, H.264 `yuv420p`, sfera organo 3D calibrata + scie + sparkline clearance live)**:
+     - Video verificato: [comparison_unshielded_vs_cbf_obstacle_20261220_02.mp4](logs/grasp_v2/videos/comparison_unshielded_vs_cbf_obstacle_20261220_02.mp4) (SHA256 `fc475c2448428b560593de39177ac3c9ce68f46bba93306df41eccbe66fdca21`)
+     - Metadati SHA256: [comparison_unshielded_vs_cbf_obstacle_20261220_02.metadata.json](logs/grasp_v2/videos/comparison_unshielded_vs_cbf_obstacle_20261220_02.metadata.json)
+     - Grafico vettoriale SVG: [15_cbf_hard_safety_obstacle.svg](analysis_plots/plots/15_cbf_hard_safety_obstacle.svg)
+
+3. **Kit Preparazione Sessione Chirurgo Esperto (Gennaio 2027)**:
+   - **Audit IK centraggio board su tutti i 12 pioli (`L1–L6, R1–R6`)** ([audit_board_centering_ik.py](tools/peg_grasp_v2/audit_board_centering_ik.py), [board_centering_ik_audit.json](analysis_plots/board_centering_ik_audit.json), [16_board_centering_ik_audit.svg](analysis_plots/plots/16_board_centering_ik_audit.svg)): errore IK `0,00 mm` su `12/12` pioli, ma in posizione nominale (`0 mm`) `R5/R6` lavorano al margine di giunto `0,0%`; uno shift **`Δx = −15 mm`** garantisce margine positivo su tutti i 12 pioli (**`+3,7%` min PSM2**, **`+18,4%` min PSM1**).
+   - **Pipeline automatica 1-click di ingestione dati esperti** ([run_expert_january_pipeline.py](tools/peg_grasp_v2/run_expert_january_pipeline.py), verificata in dry-run `20/20` su `logs/dvrk_fisso_extract_20261104_02`): quality gate → profilo clinico `SafeSurg-Bench` → grafico vettoriale *Pilot vs Expert* → comandi XIRL + Stage-3 v3.1.
+   - **Scheda operativa stampabile 1 pagina (PDF A4)**: [dvrk_expert_recording_protocol_jan2027.pdf](analysis_plots/dvrk_expert_recording_protocol_jan2027.pdf).
+
+4. **`SafeSurg-Bench` — Pacchetto Standalone Open-Source di Metriche Cliniche Chirurgiche** ([safesurg_bench/README.md](safesurg_bench/README.md)):
+   - Calcola in modo uniforme su tracce Isaac 100 Hz (`audit-isaac`) e registrazioni dVRK reali (`profile-dvrk`): Durata, Path Length, Workspace Convex Hull, SPARC, LDLJ, Command Roughness, Peak Force, Force-Time Product (FTP), Bimanual Ratio, Inter-Tool Clearance, Organ Clearance e Out-of-View (`OOV%`). Test unitari `2/2` verificati in [safesurg_bench/test_safesurg_bench.py](safesurg_bench/test_safesurg_bench.py).
+
+Per scaricare il nuovo video comparativo CBF-QP, il protocollo PDF stampabile per gennaio, la roadmap PhD e i nuovi SVG vettoriali sul Mac via SSH:
+
+```bash
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_unshielded_vs_cbf_obstacle_20261220_02.mp4 ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/dvrk_expert_recording_protocol_jan2027.pdf ~/Downloads/
+scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/phd_roadmap_safe_surgical_rl.pdf ~/Downloads/
+scp "francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/{12b_bimanual_v3p1_decoupled_summary,15_cbf_hard_safety_obstacle,16_board_centering_ik_audit}.svg" ~/Downloads/
+```
+
+
 
 
 

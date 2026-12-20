@@ -1,0 +1,1327 @@
+{
+  "complete": true,
+  "method": "Stage-3 v3 Bimanual-Coordinated Phase-Aware Expert-Safe Visual XIRL/TCC (no BC in loop)",
+  "bc_policy_in_loop": false,
+  "teacher_at_inference": false,
+  "bimanual_overlap_enabled": true,
+  "archived_checkpoint": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_v2_20261218_01",
+  "policy_sha256": "155eb6eb805e69c8c9544e093e7153e6efd24d27bb8c10c142ee6995cfa3ed58",
+  "eval_seed": 98751,
+  "custom_dr": false,
+  "jitter_mm": null,
+  "yaw_deg": null,
+  "baseline_initial_max_abs_error": 0.0,
+  "evaluation_initial_max_abs_error": 0.0,
+  "reset_records_verified": true,
+  "evaluation_wall_s": 1345.71,
+  "episodes": 12,
+  "success": 9,
+  "failures": 0,
+  "timeouts": 3,
+  "surgical_safety_summary": {
+    "all_mean_path_m": 0.7808083302329366,
+    "all_mean_cmd_roughness": 0.017376215625687485,
+    "all_mean_jerk_rms": 195.4158298944811,
+    "all_mean_sparc": -261.93106162163093,
+    "all_mean_near_speed": 0.004294724982597534,
+    "all_max_force_n": 0.5355256199836731,
+    "all_mean_force_excess_ns": 0.010828279829025267,
+    "succ_mean_path_m": 0.6714661994393175,
+    "succ_mean_cmd_roughness": 0.018810375315369762,
+    "succ_mean_sparc": -171.66604144063137,
+    "succ_mean_near_speed": 0.005282869853237268,
+    "succ_max_force_n": 0.2750110328197479,
+    "succ_mean_force_excess_ns": 0.0,
+    "succ_mean_duration_s": 35.00888888888889,
+    "succ_mean_bimanual_ratio": 0.17577921665442886,
+    "succ_mean_ftp_total_ns": 6.209684471529585,
+    "succ_min_tool_clearance_mm": 7.826477649476323,
+    "succ_mean_tool_clearance_mm": 9.171362279993227
+  },
+  "cases": [
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3267,
+      "return_": 41.2510986328125,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.17989395558834076,
+      "peak_force_n": 0.264458030462265,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 10748,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.13539665937423706,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.15000000596046448,
+        "torque_peak_nm": 0.0040000006556510925,
+        "absolute_work_j": 0.03524475544691086,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 32,
+        "placement_force_peak_n": 0.15000000596046448,
+        "placement_torque_peak_nm": 0.0020000000949949026,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L5",
+        "target": "R1",
+        "jitter_mm": [
+          -0.013700113631784916,
+          -0.2004416286945343
+        ],
+        "yaw_deg": -0.12853048741817474,
+        "source_post_center_m": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          -0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -1.3700113413506187e-05,
+          -0.00020044163102284074,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          0,
+          0
+        ],
+        "supported_release": 519,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 32.67,
+        "path_psm1_m": 0.30036444438200394,
+        "path_psm2_m": 0.3217665414886792,
+        "path_total_m": 0.6221309858706832,
+        "sparc_mean": -168.14821010085944,
+        "sparc_psm1": -180.28056876275383,
+        "sparc_psm2": -156.0158514389651,
+        "ldlj_mean": -23.417057337593608,
+        "jerk_rms_m_s3": 234.19785008885188,
+        "cmd_roughness_rms": 0.018973934068816724,
+        "near_peg_speed_m_s": 0.005184703241294774,
+        "free_speed_m_s": 0.05261790912726216,
+        "near_slowdown_ratio": 0.09853495373134274,
+        "force_peak_n": 0.2644580602645874,
+        "force_mean_contact_n": 0.23003132321840727,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.17123287671232876,
+        "ftp_total_ns": 6.340243080734508,
+        "min_tool_clearance_mm": 9.404618234950446
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3338,
+      "return_": 41.1114501953125,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.0006725058192387223,
+      "peak_force_n": 0.24695731699466705,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 11301,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.13989655673503876,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.14860418438911438,
+        "torque_peak_nm": 0.00400000112131238,
+        "absolute_work_j": 0.03462451696395874,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 32,
+        "placement_force_peak_n": 0.0044228131882846355,
+        "placement_torque_peak_nm": 0.00013306264008861035,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L6",
+        "target": "R2",
+        "jitter_mm": [
+          -0.015690818428993225,
+          -0.011777893640100956
+        ],
+        "yaw_deg": -0.7798979878425598,
+        "source_post_center_m": [
+          0.0,
+          -0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -1.569081905472558e-05,
+          -0.030011776834726334,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          0,
+          0
+        ],
+        "supported_release": 639,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 33.38,
+        "path_psm1_m": 0.2784841112412215,
+        "path_psm2_m": 0.36686242809953895,
+        "path_total_m": 0.6453465393407605,
+        "sparc_mean": -169.4466512943461,
+        "sparc_psm1": -196.37550889652505,
+        "sparc_psm2": -142.51779369216717,
+        "ldlj_mean": -23.489350472598705,
+        "jerk_rms_m_s3": 231.35110778857702,
+        "cmd_roughness_rms": 0.017958035292369817,
+        "near_peg_speed_m_s": 0.005488466419746967,
+        "free_speed_m_s": 0.057867618166575166,
+        "near_slowdown_ratio": 0.09484521038948088,
+        "force_peak_n": 0.24695731699466705,
+        "force_mean_contact_n": 0.21246366657186716,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.17214563449982326,
+        "ftp_total_ns": 5.980815106201917,
+        "min_tool_clearance_mm": 9.323455852552655
+      }
+    },
+    {
+      "skill": "full",
+      "success": false,
+      "failure": false,
+      "timeout": true,
+      "length": 18000,
+      "return_": -21.213428497314453,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": false,
+      "handover": false,
+      "full_success": false,
+      "hole_error_mm": 36.44032669067383,
+      "peak_force_n": 0.5355256199836731,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 1,
+        "applied_physics_steps": 70057,
+        "acquisitions": 1,
+        "release_baseline_jaw_rad": 0.10839955508708954,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 0,
+        "force_peak_n": 0.40000006556510925,
+        "torque_peak_nm": 0.00400000112131238,
+        "absolute_work_j": 0.5134674906730652,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 0,
+        "placement_force_peak_n": 0.0,
+        "placement_torque_peak_nm": 0.0,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L4",
+        "target": "R2",
+        "jitter_mm": [
+          -0.13511593639850616,
+          -0.24044544994831085
+        ],
+        "yaw_deg": -0.6041563749313354,
+        "source_post_center_m": [
+          0.0,
+          0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -0.00013511592987924814,
+          0.02975955419242382,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          2220,
+          0
+        ],
+        "supported_release": 0,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 180.0,
+        "path_psm1_m": 0.6963508869615809,
+        "path_psm2_m": 0.6231435413758257,
+        "path_total_m": 1.3194944283374066,
+        "sparc_mean": -406.95649901591764,
+        "sparc_psm1": -410.3028403062989,
+        "sparc_psm2": -403.61015772553645,
+        "ldlj_mean": -28.52928360012781,
+        "jerk_rms_m_s3": 98.75257978694867,
+        "cmd_roughness_rms": 0.014605635008534889,
+        "near_peg_speed_m_s": 0.0011507592439751622,
+        "free_speed_m_s": 0.03462751526954254,
+        "near_slowdown_ratio": 0.03323250989906689,
+        "force_peak_n": 0.5355256199836731,
+        "force_mean_contact_n": 0.30522263665945365,
+        "force_excess_impulse_ns": 0.12443005564212797,
+        "force_over_0p45_s": 0.22
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.199375,
+        "ftp_total_ns": 51.331457141265275,
+        "min_tool_clearance_mm": 7.461597288882204
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3193,
+      "return_": 41.36334228515625,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.1405065357685089,
+      "peak_force_n": 0.2750110328197479,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 10456,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.13549672067165375,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.12275160849094391,
+        "torque_peak_nm": 0.003489426337182522,
+        "absolute_work_j": 0.04505549371242523,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 28,
+        "placement_force_peak_n": 0.03916581720113754,
+        "placement_torque_peak_nm": 0.00023652114032302052,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L5",
+        "target": "R1",
+        "jitter_mm": [
+          -0.21745237708091736,
+          -0.022900523617863655
+        ],
+        "yaw_deg": 0.5338180065155029,
+        "source_post_center_m": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          -0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -0.00021745238336734474,
+          -2.2900523617863655e-05,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          3,
+          0
+        ],
+        "supported_release": 515,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 31.93,
+        "path_psm1_m": 0.3008055739235426,
+        "path_psm2_m": 0.3161797891081043,
+        "path_total_m": 0.6169853630316469,
+        "sparc_mean": -165.55590362040047,
+        "sparc_psm1": -176.13415249022898,
+        "sparc_psm2": -154.97765475057196,
+        "ldlj_mean": -23.348992966968332,
+        "jerk_rms_m_s3": 236.88522346891642,
+        "cmd_roughness_rms": 0.01853710807993439,
+        "near_peg_speed_m_s": 0.0053274656225234494,
+        "free_speed_m_s": 0.05245729331761148,
+        "near_slowdown_ratio": 0.101558149221833,
+        "force_peak_n": 0.2750110328197479,
+        "force_mean_contact_n": 0.21867519031856314,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.17595307917888564,
+        "ftp_total_ns": 5.871723935325863,
+        "min_tool_clearance_mm": 9.350353587821004
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3382,
+      "return_": 41.126739501953125,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.0006755138747394085,
+      "peak_force_n": 0.24536973237991333,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 11532,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.14049656689167023,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.11409494280815125,
+        "torque_peak_nm": 0.0040000006556510925,
+        "absolute_work_j": 0.023934030905365944,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 32,
+        "placement_force_peak_n": 0.007620841730386019,
+        "placement_torque_peak_nm": 0.0001278355048270896,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L6",
+        "target": "R2",
+        "jitter_mm": [
+          0.1271284818649292,
+          -0.2147475928068161
+        ],
+        "yaw_deg": -0.26705700159072876,
+        "source_post_center_m": [
+          0.0,
+          -0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          0.00012712848547380418,
+          -0.030214747413992882,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          0,
+          0
+        ],
+        "supported_release": 674,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 33.82,
+        "path_psm1_m": 0.27992691767611416,
+        "path_psm2_m": 0.3667537271159086,
+        "path_total_m": 0.6466806447920228,
+        "sparc_mean": -171.22406962651706,
+        "sparc_psm1": -198.2792636893408,
+        "sparc_psm2": -144.16887556369335,
+        "ldlj_mean": -23.52910152126151,
+        "jerk_rms_m_s3": 229.8899980290783,
+        "cmd_roughness_rms": 0.017853774776638656,
+        "near_peg_speed_m_s": 0.005393658293207124,
+        "free_speed_m_s": 0.05781986082957249,
+        "near_slowdown_ratio": 0.09328383389066355,
+        "force_peak_n": 0.24536973237991333,
+        "force_mean_contact_n": 0.2126880183188347,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.17073170731707318,
+        "ftp_total_ns": 6.097555147741223,
+        "min_tool_clearance_mm": 9.320406162837271
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 5113,
+      "return_": 38.35753631591797,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.0020661100279539824,
+      "peak_force_n": 0.2684747576713562,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 18088,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.13989655673503876,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.14667460322380066,
+        "torque_peak_nm": 0.00400000112131238,
+        "absolute_work_j": 0.04324736446142197,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 32,
+        "placement_force_peak_n": 0.007753176614642143,
+        "placement_torque_peak_nm": 0.00015350928879342973,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L4",
+        "target": "R2",
+        "jitter_mm": [
+          -0.03921501338481903,
+          0.05373463034629822
+        ],
+        "yaw_deg": -0.7836869955062866,
+        "source_post_center_m": [
+          0.0,
+          0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -3.921501411241479e-05,
+          0.03005373477935791,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          120,
+          0
+        ],
+        "supported_release": 512,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 51.13,
+        "path_psm1_m": 0.3426266207397554,
+        "path_psm2_m": 0.6398513014224121,
+        "path_total_m": 0.9824779221621676,
+        "sparc_mean": -193.865188232587,
+        "sparc_psm1": -253.42329506943176,
+        "sparc_psm2": -134.30708139574227,
+        "ldlj_mean": -24.76427388898287,
+        "jerk_rms_m_s3": 186.8486772320707,
+        "cmd_roughness_rms": 0.022594521338573276,
+        "near_peg_speed_m_s": 0.004842390928721469,
+        "free_speed_m_s": 0.039994390628213514,
+        "near_slowdown_ratio": 0.12107675233099985,
+        "force_peak_n": 0.2684747576713562,
+        "force_mean_contact_n": 0.2184282738511432,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.20163427561837455,
+        "ftp_total_ns": 7.703222496073577,
+        "min_tool_clearance_mm": 7.826477649476323
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3264,
+      "return_": 41.24635314941406,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.04659869521856308,
+      "peak_force_n": 0.2621775269508362,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 10712,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.1365966498851776,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.12731866538524628,
+        "torque_peak_nm": 0.0040000006556510925,
+        "absolute_work_j": 0.033621251583099365,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 28,
+        "placement_force_peak_n": 0.03241962939500809,
+        "placement_torque_peak_nm": 0.00021481644944287837,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L5",
+        "target": "R1",
+        "jitter_mm": [
+          0.030759841203689575,
+          0.06619995832443237
+        ],
+        "yaw_deg": 0.16813325881958008,
+        "source_post_center_m": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          -0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          3.075984204770066e-05,
+          6.619995838264003e-05,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          3,
+          0
+        ],
+        "supported_release": 517,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 32.64,
+        "path_psm1_m": 0.3004504604563438,
+        "path_psm2_m": 0.3217880221384348,
+        "path_total_m": 0.6222384825947787,
+        "sparc_mean": -168.02743234098284,
+        "sparc_psm1": -180.11071872850115,
+        "sparc_psm2": -155.94414595346456,
+        "ldlj_mean": -23.415008469085784,
+        "jerk_rms_m_s3": 234.31176700196812,
+        "cmd_roughness_rms": 0.018908932227729547,
+        "near_peg_speed_m_s": 0.005178538878348572,
+        "free_speed_m_s": 0.05088873729493807,
+        "near_slowdown_ratio": 0.10176198415643699,
+        "force_peak_n": 0.2621774971485138,
+        "force_mean_contact_n": 0.2138868174704903,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.17194244604316547,
+        "ftp_total_ns": 5.895008460166864,
+        "min_tool_clearance_mm": 9.351089786046774
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3335,
+      "return_": 41.11397171020508,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.001101577770896256,
+      "peak_force_n": 0.24550186097621918,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 11309,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.1393965184688568,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.15090630948543549,
+        "torque_peak_nm": 0.00400000112131238,
+        "absolute_work_j": 0.056689418852329254,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 32,
+        "placement_force_peak_n": 0.006034085992723703,
+        "placement_torque_peak_nm": 0.00014796253526583314,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L6",
+        "target": "R2",
+        "jitter_mm": [
+          -0.12299716472625732,
+          -0.2092801183462143
+        ],
+        "yaw_deg": -0.21708999574184418,
+        "source_post_center_m": [
+          0.0,
+          -0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -0.00012299716763664037,
+          -0.03020927868783474,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          0,
+          0
+        ],
+        "supported_release": 641,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 33.35,
+        "path_psm1_m": 0.278901905149856,
+        "path_psm2_m": 0.3656309952752196,
+        "path_total_m": 0.6445329004250756,
+        "sparc_mean": -169.39433750993447,
+        "sparc_psm1": -195.86417129090313,
+        "sparc_psm2": -142.9245037289658,
+        "ldlj_mean": -23.4869491048242,
+        "jerk_rms_m_s3": 231.48727462220086,
+        "cmd_roughness_rms": 0.017791406512009934,
+        "near_peg_speed_m_s": 0.005536258585983505,
+        "free_speed_m_s": 0.058095236883531576,
+        "near_slowdown_ratio": 0.09529625633651362,
+        "force_peak_n": 0.24550186097621918,
+        "force_mean_contact_n": 0.20469991596879325,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.1736036997509783,
+        "ftp_total_ns": 5.797871102525387,
+        "min_tool_clearance_mm": 9.219160055185212
+      }
+    },
+    {
+      "skill": "full",
+      "success": false,
+      "failure": false,
+      "timeout": true,
+      "length": 18000,
+      "return_": -7.650319576263428,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": false,
+      "full_success": false,
+      "hole_error_mm": 5.393276214599609,
+      "peak_force_n": 0.4348869323730469,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 1,
+        "applied_physics_steps": 69097,
+        "acquisitions": 1,
+        "release_baseline_jaw_rad": 0.10839955508708954,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 0,
+        "force_peak_n": 0.40000006556510925,
+        "torque_peak_nm": 0.00400000112131238,
+        "absolute_work_j": 0.428661972284317,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 0,
+        "placement_force_peak_n": 0.0,
+        "placement_torque_peak_nm": 0.0,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L4",
+        "target": "R2",
+        "jitter_mm": [
+          -0.04971536993980408,
+          -0.007031440734863281
+        ],
+        "yaw_deg": 0.40547966957092285,
+        "source_post_center_m": [
+          0.0,
+          0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -4.971537055098452e-05,
+          0.0299929678440094,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          1800,
+          0
+        ],
+        "supported_release": 0,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 180.0,
+        "path_psm1_m": 0.4520120951284542,
+        "path_psm2_m": 0.5729972174671066,
+        "path_total_m": 1.0250093125955608,
+        "sparc_mean": -558.6204865676123,
+        "sparc_psm1": -627.7172393804564,
+        "sparc_psm2": -489.52373375476816,
+        "ldlj_mean": -28.516638625500438,
+        "jerk_rms_m_s3": 98.1658066802873,
+        "cmd_roughness_rms": 0.012547133230135071,
+        "near_peg_speed_m_s": 0.001377509123688503,
+        "free_speed_m_s": 0.03663726895988922,
+        "near_slowdown_ratio": 0.03759857551600288,
+        "force_peak_n": 0.4348869323730469,
+        "force_mean_contact_n": 0.3029124791582029,
+        "force_excess_impulse_ns": 0.005509302306175231,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.139247311827957,
+        "ftp_total_ns": 51.43000499329151,
+        "min_tool_clearance_mm": 7.674523476095607
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3242,
+      "return_": 41.318115234375,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.09576130658388138,
+      "peak_force_n": 0.2720410227775574,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 10652,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.13539668917655945,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.1185818463563919,
+        "torque_peak_nm": 0.004000000189989805,
+        "absolute_work_j": 0.04996746405959129,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 28,
+        "placement_force_peak_n": 0.03547338768839836,
+        "placement_torque_peak_nm": 0.00025149641442112625,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L5",
+        "target": "R1",
+        "jitter_mm": [
+          0.046963099390268326,
+          -0.14013932645320892
+        ],
+        "yaw_deg": -0.05731159448623657,
+        "source_post_center_m": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          -0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          4.696309770224616e-05,
+          -0.00014013932377565652,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          0,
+          0
+        ],
+        "supported_release": 517,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 32.42,
+        "path_psm1_m": 0.300556910344725,
+        "path_psm2_m": 0.3175670939068045,
+        "path_total_m": 0.6181240042515295,
+        "sparc_mean": -167.8075142915987,
+        "sparc_psm1": -179.0483080362264,
+        "sparc_psm2": -156.56672054697097,
+        "ldlj_mean": -23.394817899603616,
+        "jerk_rms_m_s3": 235.09267671044918,
+        "cmd_roughness_rms": 0.018869559706984344,
+        "near_peg_speed_m_s": 0.00515406750894379,
+        "free_speed_m_s": 0.05254266288870906,
+        "near_slowdown_ratio": 0.09809300148834581,
+        "force_peak_n": 0.2720410227775574,
+        "force_mean_contact_n": 0.2282411050332142,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.1730909090909091,
+        "ftp_total_ns": 6.240501075979555,
+        "min_tool_clearance_mm": 9.43877654174666
+      }
+    },
+    {
+      "skill": "full",
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "length": 3374,
+      "return_": 41.1104621887207,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": true,
+      "hole_error_mm": 0.0011988318292424083,
+      "peak_force_n": 0.24885569512844086,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 0,
+        "applied_physics_steps": 11467,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.14059653878211975,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 1,
+        "force_peak_n": 0.1414269059896469,
+        "torque_peak_nm": 0.0040000006556510925,
+        "absolute_work_j": 0.04232727736234665,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 33,
+        "placement_force_peak_n": 0.0036866816226392984,
+        "placement_torque_peak_nm": 0.00012924896145705134,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L6",
+        "target": "R2",
+        "jitter_mm": [
+          -0.20030750334262848,
+          0.04362666606903076
+        ],
+        "yaw_deg": 0.9550989270210266,
+        "source_post_center_m": [
+          0.0,
+          -0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          -0.00020030750602018088,
+          -0.02995637245476246,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          0,
+          0
+        ],
+        "supported_release": 675,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 33.74,
+        "path_psm1_m": 0.2790537657860892,
+        "path_psm2_m": 0.36562518669910327,
+        "path_total_m": 0.6446789524851925,
+        "sparc_mean": -171.5250659484562,
+        "sparc_psm1": -198.2636181281412,
+        "sparc_psm2": -144.78651376877121,
+        "ldlj_mean": -23.52176171728876,
+        "jerk_rms_m_s3": 230.13722633427477,
+        "cmd_roughness_rms": 0.01780610583527119,
+        "near_peg_speed_m_s": 0.005440279200365755,
+        "free_speed_m_s": 0.057784755752195625,
+        "near_slowdown_ratio": 0.0941473080494771,
+        "force_peak_n": 0.24885569512844086,
+        "force_mean_contact_n": 0.20799514497858243,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.17167832167832167,
+        "ftp_total_ns": 5.960219839017372,
+        "min_tool_clearance_mm": 9.30792264932271
+      }
+    },
+    {
+      "skill": "full",
+      "success": false,
+      "failure": false,
+      "timeout": true,
+      "length": 18000,
+      "return_": -18.46795082092285,
+      "grasp_psm1": true,
+      "lift_stable": true,
+      "grasp_psm2": true,
+      "handover": true,
+      "full_success": false,
+      "hole_error_mm": 0.12027989327907562,
+      "peak_force_n": 0.2733897566795349,
+      "assisted_grasp": true,
+      "grasp_support": {
+        "type": "bounded_grasp_spring",
+        "strength": 1.0,
+        "assisted_grasp": true,
+        "profile": "anchored",
+        "stiffness_n_m": 300.0,
+        "damping_ns_m": 1.5,
+        "rotation_stiffness_nm_rad": 0.06,
+        "rotation_damping_nm_s_rad": 0.0006,
+        "holder": 2,
+        "applied_physics_steps": 70065,
+        "acquisitions": 2,
+        "release_baseline_jaw_rad": 0.13289636373519897,
+        "opening_reference": "Minimum commanded jaw angle since measured grasp acquisition",
+        "transfer_trigger": "Current opposed receiver contacts stable0.4s and donor opening intent above0.0001rad; temporary spring only",
+        "releases": 0,
+        "force_peak_n": 0.18964019417762756,
+        "torque_peak_nm": 0.00400000112131238,
+        "absolute_work_j": 0.3039340674877167,
+        "force_limit_n": 0.4,
+        "torque_limit_nm": 0.004,
+        "placement_guide_enabled": true,
+        "placement_guide_active": false,
+        "placement_guide_steps": 0,
+        "placement_force_peak_n": 0.0,
+        "placement_torque_peak_nm": 0.0,
+        "object_pose_writes": false,
+        "object_velocity_writes": false,
+        "teacher_stage_inputs": false
+      },
+      "reset": {
+        "source": "L4",
+        "target": "R2",
+        "jitter_mm": [
+          0.14483773708343506,
+          0.023387404158711433
+        ],
+        "yaw_deg": 0.3137105703353882,
+        "source_post_center_m": [
+          0.0,
+          0.029999999329447746,
+          0.009999999776482582
+        ],
+        "target_post_center_m": [
+          0.041999999433755875,
+          0.014999999664723873,
+          0.009999999776482582
+        ],
+        "initial_hole_center_m": [
+          0.000144837744301185,
+          0.03002338670194149,
+          0.009999999776482582
+        ],
+        "reset_only_randomization": true,
+        "board_and_posts_unchanged": true
+      },
+      "guard_interventions": {
+        "secure_release": [
+          120,
+          11929
+        ],
+        "supported_release": 1519,
+        "load_relief": [
+          0,
+          0
+        ]
+      },
+      "surgical_safety": {
+        "duration_s": 180.0,
+        "path_psm1_m": 0.3301067173206501,
+        "path_psm2_m": 0.6518937095877653,
+        "path_total_m": 0.9820004269084154,
+        "sparc_mean": -632.601380910359,
+        "sparc_psm1": -922.4881083070005,
+        "sparc_psm2": -342.7146535137174,
+        "ldlj_mean": -28.502719780510205,
+        "jerk_rms_m_s3": 97.86977099015003,
+        "cmd_roughness_rms": 0.012068441431251962,
+        "near_peg_speed_m_s": 0.0014626027443713342,
+        "free_speed_m_s": 0.03841214408345384,
+        "near_slowdown_ratio": 0.038076571336234134,
+        "force_peak_n": 0.2733897566795349,
+        "force_mean_contact_n": 0.1576876750557373,
+        "force_excess_impulse_ns": 0.0,
+        "force_over_0p45_s": 0.0
+      },
+      "bimanual_metrics": {
+        "bimanual_ratio": 0.16353349151304983,
+        "ftp_total_ns": 26.560515217447247,
+        "min_tool_clearance_mm": 7.503080969842988
+      }
+    }
+  ]
+}

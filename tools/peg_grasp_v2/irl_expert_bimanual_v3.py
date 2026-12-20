@@ -246,6 +246,9 @@ def main():
     p.add_argument('--eval-seed-override', type=int, default=None)
     p.add_argument('--capture-front-video', action='store_true')
     p.add_argument('--record-traces', action='store_true')
+    p.add_argument('--decouple-pre-handover-obs', action='store_true',
+                   help='Maintain hierarchical abstraction boundary: keep obs_21[18] (prox_t1p) at nominal start-pose '
+                        'reference until GRASP_1 is first selected, preventing low-level pre-positioning obs-shift.')
     a = p.parse_args()
 
     a.output = a.output.resolve()
@@ -350,13 +353,31 @@ def main():
             active = np.ones(n, dtype=bool)
             ev_env.active_mask = active
             rows = [None] * n
+            # Capture nominal start-pose tip1 per env for clean hierarchical abstraction boundary
+            home_tip1 = np.asarray(obs_110[:, 41:44], dtype=np.float32) * 0.1
+            grasp1_started = np.zeros(n, dtype=bool)
 
             def det_select(obs_batch):
+                obs_use = np.asarray(obs_batch, dtype=np.float32).copy()
+                if a.decouple_pre_handover_obs:
+                    ready_ids = np.flatnonzero(ev_env.needs_action & active)
+                    for idx_b, eid in enumerate(ready_ids.tolist()):
+                        if not grasp1_started[eid]:
+                            peg_e = ev_env._last_obs_110[eid, 82:85] * 0.1
+                            f1_e = float(np.linalg.norm(ev_env._last_obs_110[eid, 62:68].reshape(2, 3), axis=-1).max())
+                            if f1_e < 0.01:
+                                obs_use[idx_b, 18] = float(np.exp(-np.linalg.norm(home_tip1[eid] - peg_e) / 0.05))
                 with torch.no_grad():
-                    on = torch.clamp((torch.as_tensor(obs_batch, device='cuda:0', dtype=torch.float32) - mean_t) / std_t, -10.0, 10.0)
+                    on = torch.clamp((torch.as_tensor(obs_use, device='cuda:0', dtype=torch.float32) - mean_t) / std_t, -10.0, 10.0)
                     sk = base_actor.act_deterministic(on)
                     raw = mod_actor.act_deterministic(on, sk).cpu().numpy()
-                    return sk.cpu().numpy(), raw
+                    sk_np = sk.cpu().numpy()
+                    if a.decouple_pre_handover_obs:
+                        ready_ids = np.flatnonzero(ev_env.needs_action & active)
+                        for idx_b, eid in enumerate(ready_ids.tolist()):
+                            if int(sk_np[idx_b]) == 3:
+                                grasp1_started[eid] = True
+                    return sk_np, raw
 
             t_ev0 = time.monotonic()
             while active.any():

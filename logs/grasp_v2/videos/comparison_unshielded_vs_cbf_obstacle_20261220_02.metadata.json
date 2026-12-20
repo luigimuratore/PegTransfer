@@ -1,0 +1,35 @@
+{
+  "video_path": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_unshielded_vs_cbf_obstacle_20261220_02.mp4",
+  "video_sha256": "fc475c2448428b560593de39177ac3c9ce68f46bba93306df41eccbe66fdca21",
+  "policy_sha256": "155eb6eb805e69c8c9544e093e7153e6efd24d27bb8c10c142ee6995cfa3ed58",
+  "archived_checkpoint": "/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/checkpoints/real_dvrk_visual_tcc_expert_safe_v2_20261218_01",
+  "obstacle": {
+    "name": "virtual_delicate_vessel",
+    "center_m": [
+      0.022,
+      0.002,
+      0.064
+    ],
+    "radius_m": 0.011,
+    "margin_m": 0.0035,
+    "gamma": 5.0
+  },
+  "unshielded_summary": {
+    "episodes_with_penetration": 8,
+    "mean_penetration_time_s": 1.315,
+    "worst_penetration_mm": 10.11,
+    "min_phys_clearance_mm": -10.11,
+    "mean_min_clearance_mm": -0.6,
+    "mean_cbf_intervention_pct": 0.0,
+    "total_oov_steps": 0
+  },
+  "shielded_summary": {
+    "episodes_with_penetration": 0,
+    "mean_penetration_time_s": 0.0,
+    "worst_penetration_mm": 0.0,
+    "min_phys_clearance_mm": 0.79,
+    "mean_min_clearance_mm": 5.67,
+    "mean_cbf_intervention_pct": 11.33,
+    "total_oov_steps": 0
+  }
+}
