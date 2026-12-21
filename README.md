@@ -1214,7 +1214,12 @@ Per scaricare il nuovo video comparativo CBF-QP, il protocollo PDF stampabile pe
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/logs/grasp_v2/videos/comparison_unshielded_vs_cbf_obstacle_20261220_02.mp4 ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/dvrk_expert_recording_protocol_jan2027.pdf ~/Downloads/
 scp francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/phd_roadmap_safe_surgical_rl.pdf ~/Downloads/
-scp "francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/{12b_bimanual_v3p1_decoupled_summary,15_cbf_hard_safety_obstacle,16_board_centering_ik_audit}.svg" ~/Downloads/
+scp \
+  francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/12b_bimanual_v3p1_decoupled_summary.svg \
+  francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/15_cbf_hard_safety_obstacle.svg \
+  francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/16_board_centering_ik_audit.svg \
+  francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/17_reward_function_anatomy.svg \
+  ~/Downloads/
 ```
 
 
