@@ -1219,8 +1219,24 @@ scp \
   francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/15_cbf_hard_safety_obstacle.svg \
   francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/16_board_centering_ik_audit.svg \
   francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/17_reward_function_anatomy.svg \
+  francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/18_training_reward_curves_professor.svg \
+  francesco@100.77.29.104:/home/francesco/Documents/GIGI/i4h-workflows/analysis_plots/plots/19_full_component_ablation.svg \
   ~/Downloads/
 ```
+
+## Curve Reward nel Tempo & Suite Completa di 6 Ablazioni Controllate su Virgin `98701` (21 dicembre 2026)
+
+- **Anatomia Reward & Curve di Training nel Tempo (pure-vector SVG per revisione col professore)**:
+  - Forma analitica di ogni termine + profilo 100 Hz su episodio reale: [17_reward_function_anatomy.svg](analysis_plots/plots/17_reward_function_anatomy.svg) ([script](analysis_plots/generate_reward_anatomy_svg.py))
+  - Dinamica di convergenza over-time (Stage-1 `TCC Dense` vs `Sparse`/`TCC Pure`, Stage-2 `Monotonic φ` vs `Raw φ`, Stage-3 v2 specializzazione `free_speed`/`near_speed`/`Δu_rms` e moltiplicatori Lagrangiani $\lambda_F, \lambda_R$): [18_training_reward_curves_professor.svg](analysis_plots/plots/18_training_reward_curves_professor.svg) ([script](analysis_plots/generate_training_reward_curves_svg.py))
+- **Suite di 6 Ablazioni Controllate su Virgin Test `98701` (`n = 12` ciascuna, zero retraining, reset `max_abs_error = 0.0`)** ([irl_full_component_ablation.py](tools/peg_grasp_v2/irl_full_component_ablation.py), [full_ablation_summary.json](logs/grasp_v2/irl_full_component_ablation_98701_20261221_01/full_ablation_summary.json), [19_full_component_ablation.svg](analysis_plots/plots/19_full_component_ablation.svg)):
+  - **w/o Active Force Ceiling**: `6/12` (`1` fail, `5` TO), `Fmax = 0,419 N` (+55%, fino a `0,683 N`), `FTP = 8,67 N·s` → dimostra che il tetto forza evita il blocco in handover oltre a dimezzare le forze.
+  - **w/o Smoothness Filter / Slew Limiter**: `11/12` (`0` fail, `1` TO), `cmdRms` esplode **`3,8×`** (`0,0120 → 0,0456`), `Fmax = 0,281 N` invariata (effetto ortogonale).
+  - **w/o Phase-Aware Speed Split**: `10/12` (`0` fail, `2` TO), `SPARC` peggiora (`-216,2 → -228,6`), `FTP = 7,27 N·s`.
+  - **Bimanual Window 1 Only (Pre-Handover)**: `11/12` (`0` fail, `1` TO), `38,5 s`, `Biman = 0,124`, `FTP = 6,42 N·s`.
+  - **Bimanual Window 2 Only (Post-Handover)**: `11/12` (`1` fail, `0` TO), `36,9 s`, `Biman = 0,079`, `FTP = 6,56 N·s` → insieme in **Full Stage-3 v3.1** raggiungono **`12/12` (`0` fail), `36,6 s`, `Biman = 0,182`, `FTP = 6,27 N·s`**.
+  - **CBF-QP w/o Tangential Glide**: **`0/12` penetrazioni organo** (`minClr = +3,3 mm`), `10/12` (`0` fail, `2` TO per stallo locale) vs **Full CBF-QP (+Glide) `11/12` (`0/12` penetrazioni)**.
+
 
 
 
